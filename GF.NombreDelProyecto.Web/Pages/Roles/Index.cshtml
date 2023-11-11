@@ -1,0 +1,169 @@
+﻿@page
+@model GF.NombreDelProyecto.Web.Pages.Roles.IndexModel
+@{
+    ViewData["Title"] = "Roles";
+    var claims = User.Identity as System.Security.Claims.ClaimsIdentity;
+    var Id_Usuario = claims.FindFirst("Email").Value;
+    //var Id_Usuario = "desarrollo.t3@grupofransun.com.mx";
+    var ControllerName = "Roles";
+    var nuevo = false;
+    var eliminar = false;
+    var editar = false;
+    if (claims.HasClaim(ControllerName, "btn-nuevo"))
+    {
+        nuevo = true;
+    }
+    if (claims.HasClaim(ControllerName, "btn-eliminar"))
+    {
+        eliminar = true;
+    }
+    if (claims.HasClaim(ControllerName, "btn-editar"))
+    {
+        editar = true;
+    }
+}
+
+<div id="context" class="container-fluid mt-4">
+    <div class="row">
+        <div class="col-12">
+            <div class="card shadow-1dp mb-4">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between mb-4">
+                        <div class="d-flex align-items-center">
+                            <a href="@Url.Action("Index", "Home")" class="btn border-red-600"><i class="fas fa-home"></i> Inicio</a>
+                        </div>
+                        <div class="row text-center">
+                            <div class="col-12">
+                                <h4>@ViewBag.Title</h4>
+                                <p class="text-muted mb-0">Módulo de alta, edición y eliminación de roles.</p>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-center">
+                            @if (nuevo)
+                            {
+                                <a href="@Url.Action("Add", "Roles")" class="btn btn-sm btn-link"><i class="fas fa-plus mx-2"></i>Nuevo rol</a>
+                            }
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-12">
+                            <h4 class="text-muted">Listado de roles</h4>
+                            <div class="form-row mb-2" data-bind="visible: TableProcess" style="display: none">
+                                <div class="col-12 d-flex justify-content-center">
+                                    <div class="spinner-border text-primary" role="status">
+                                        <span class="sr-only">Cargando...</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="table-responsive-lg">
+                                <table id="TableUsers" class="table table-sm table-hover table-striped" data-bind="visible: TableUsers">
+                                    <thead>
+                                        <tr>
+                                            <th class="text-muted"><b>Id</b></th>
+                                            <th class="text-muted"><b>Nombre</b></th>
+                                            <th class="text-muted text-center"><i class="fas fa-cog"></i></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script>
+        const repository = new Repository();
+        const Id_Usuario = "@Id_Usuario";
+        var search = "";
+        var DataUsuarios = null;
+        const nuevo = ("@nuevo" == "True" ? true : false);
+        const editar = ("@editar" == "True" ? true : false);
+        const eliminar = ("@eliminar" == "True" ? true : false);
+
+        const controller = {
+            TableProcess: ko.observable(true),
+            TableUsers: ko.observable(false)
+        }
+
+        function DeleteRolClick(Id, Nombre) {
+            if (eliminar) {
+                Func_DespliegaConfirmacion("Eliminar rol", "¿Deseas eliminar el rol " + Nombre + "?", "warning", "Aceptar", "Cancelar", function (result) {
+                    if (result) {
+                        const request = {
+                            Id: Id,
+                            Nombre: Nombre,
+                            Id_Permiso: 0,
+                            Log_Accion: "D",
+                            Log_Quien: Id_Usuario
+                        };
+                        Func_Cargando();
+                        repository.Roles.DeleteRol(request)
+                            .then(HandleAddRolResponse);
+                    }
+                });
+            }
+        }
+
+        function HandleAddRolResponse(response) {
+            swal.close();
+            pie = "<button class='btn btn-secondary' data-bs-dismiss='modal'>Cerrar</button>";
+            if (!response.success) {
+                Func_ModalNotificaciones(response.error.title, response.error.message, pie);
+            } else {
+                Func_ModalNotificaciones("¡Correcto!", "La información ha sido guardada correctamente.", pie);
+                GetRoles();
+            }
+        }
+
+        function EditRolClick(Id) {
+            window.location.href = '/Roles/Edit/' + Id;
+        }
+
+        function GetRoles() {
+            repository.Roles.GetRoles()
+                .then(HandleRolesRequest);
+        }
+
+        function HandleRolesRequest(response) {
+            if (!response.success) {
+                Func_Aviso("Anomalía", "Ha ocurrido una anomalía al obtener la información, favor de intentarlo de nuevo.", "error");
+            } else {
+                DataUsuarios = response.data;
+                controller.TableProcess(false);
+                controller.TableUsers(true);
+                LoadTable(response.data);
+            }
+        }
+
+        function LoadTable(data) {
+            DestroyDataTable("TableUsers");
+            $("#TableUsers > tbody > tr").remove();
+            for (i = 0; i < data.length; i++) {
+                $("#TableUsers > tbody").append(`
+                    <tr>
+                        <td>`+ data[i].id +`</td>
+                        <td>`+ data[i].nombre +`</td>
+                        <td class="text-center">
+                            <button class="btn btn-sm btn-primary" onclick="EditRolClick('` + data[i].id + `')"><i class="fas fa-edit"></i></button>
+                            ` + (eliminar ? `<button class="btn btn-sm btn-danger" onclick="DeleteRolClick('` + data[i].id + `', '` + data[i].nombre +`')"><i class="fas fa-trash-alt"></i></button>` : ``) + `
+                        </td>
+                    </tr>
+                `);
+            }
+            Func_DataTable("TableUsers", true, true, true);
+        }
+
+        $(function () {
+            ko.applyBindings(controller, window.context);
+            GetRoles();
+        });
+    </script>
+}
+
+
+

@@ -1,0 +1,296 @@
+﻿@page "{id?}"
+@model GF.NombreDelProyecto.Web.Pages.Roles.EditModel
+@{
+    ViewData["Title"] = "Editar rol";
+    var Id = Model.Id;
+    var claims = User.Identity as System.Security.Claims.ClaimsIdentity;
+    var Id_Usuario = claims.FindFirst("Email").Value;
+    //var Id_Usuario = "desarrollo.t3@grupofransun.com.mx";
+    var ControllerName = "Roles";
+    var nuevo = false;
+    var eliminar = false;
+    var editar = false;
+    if (claims.HasClaim(ControllerName, "btn-nuevo"))
+    {
+        nuevo = true;
+    }
+    if (claims.HasClaim(ControllerName, "btn-eliminar"))
+    {
+        eliminar = true;
+    }
+    if (claims.HasClaim(ControllerName, "btn-editar"))
+    {
+        editar = true;
+    }
+}
+
+<div id="context" class="container-fluid mt-4">
+    <div class="row">
+        <div class="col-12">
+            <div class="card shadow-1dp mb-4">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between mb-4">
+                        <div class="d-flex align-items-center">
+                            <a href="@Url.Action("Index", "Roles")" class="btn border-red-600"><i class="fas fa-chevron-left"></i> Regresar</a>
+                        </div>
+                        <div class="row text-center">
+                            <div class="col-12">
+                                <h4>@ViewBag.Title</h4>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-center">
+                            &nbsp;
+                        </div>
+                    </div>
+                    <div class="form-row mb-2" data-bind="visible: LoginProcess" style="display: none">
+                        <div class="col-12 d-flex justify-content-center">
+                            <div class="spinner-border text-primary" role="status">
+                                <span class="sr-only">Cargando...</span>
+                            </div>
+                        </div>
+                    </div>
+                    <form data-bind="submit: Guardar" autocomplete="off">
+                        <div class="row">
+                            <div class="col-12 col-md-6">
+                                <div class="form-group">
+                                    <label>Id</label>
+                                    <input type="text" name="Id_Rol" class="form-control" disabled data-bind="textInput: Id" required maxlength="5" readonly />
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6">
+                                <div class="form-group">
+                                    <label>Nombre</label>
+                                    <input type="text" name="Nombre_Rol" class="form-control" data-bind="textInput: Nombre" required maxlength="50" />
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                <div id="htmlCategoriasYPermisos"></div>
+                            </div>
+                            @if (editar)
+                            {
+                                <div class="col-12 text-center">
+                                    <input type="submit" class="btn btn-primary" value="Guardar" />
+                                </div>
+                            }
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script>
+        const repository = new Repository();
+        const Id = "@Id";
+        const Id_Usuario = "@Id_Usuario";
+        var DataAcciones = null;
+        const nuevo = ("@nuevo" == "True" ? true : false);
+        const editar = ("@editar" == "True" ? true : false);
+        const eliminar = ("@eliminar" == "True" ? true : false);
+
+        const controller = {
+            Id: ko.observable(),
+            Nombre: ko.observable(),
+            LoginProcess: ko.observable(true),
+            Guardar: function () {
+                if (editar) {
+                    const request = {
+                        Id: this.Id(),
+                        Nombre: this.Nombre(),
+                        Id_Permiso: GetSelectedPermisos(),
+                        Log_Accion: "C",
+                        Log_Quien: Id_Usuario
+                    };
+
+                    Func_Cargando();
+                    repository.Roles.SaveRol(request)
+                        .then(HandleAddRolResponse);
+                }
+            }
+        }
+
+        function HandleAddRolResponse(response) {
+            swal.close();
+            pie = "<button class='btn btn-secondary' data-bs-dismiss='modal'>Cerrar</button>";
+            if (!response.success) {
+                Func_ModalNotificaciones(response.error.title, response.error.message, pie);
+            } else {
+                Func_ModalNotificaciones("¡Correcto!", "La información ha sido guardada correctamente.", pie);
+            }
+        }
+
+        function LoadUsuario(data) {
+            controller.Id(data.Id);
+            controller.Nombre(data.Nombre);
+        }
+
+        function GetSelectedPermisos() {
+            var Permisos = new Array();
+            $('input[name="checkPermisos"]:checked').each(function () {
+                var Nombre = this.dataset.nombrecategoria;
+                var Id_Permiso = this.value;
+                var Acciones = [];
+                $('input[name="check' + Nombre + 'Acciones"]:checked').each(function () {
+                    Id_Accion = this.value;
+                    Acciones.push({ Id: Id_Accion});
+                });
+                Permisos.push({ Id_Permiso: Id_Permiso, Acciones: Acciones });
+            });
+            return Permisos;
+        }
+
+        function GetRol() {
+            repository.Roles.GetRol(Id)
+                .then(HandleGetRolResponse);
+        }
+
+        function HandleGetRolResponse(response) { 
+            if (!response.success) {
+                pie = "<button class='btn btn-secondary' data-bs-dismiss='modal'>Cerrar</button>";
+                Func_Aviso("Anomalía", "Ha ocurrido una anomalía al obtener la información, favor de intentarlo de nuevo.", pie);
+            } else {
+                if (response.data == null) {
+                    pie = `<button class="btn btn-secondary" data-bs-dismiss="modal" onclick="window.location.href = '/@ControllerName/'">Cerrar</button>`;
+                    Func_ModalNotificaciones("¡Atención!", "El Id buscado no ha sido encontrado.", pie);
+                } else {
+                    controller.LoginProcess(false);
+                    LoadDataPermisos(response.data);
+                }
+            }
+        }
+
+        function LoadDataPermisos(data) {
+            controller.Id(data.Id);
+            controller.Nombre(data.Nombre);
+            for (var i = 0; i < data.Permisos.length; i++) {
+                $('input[name=checkPermisos][value=' + data.Permisos[i].Id + ']').prop('checked', true);
+            }
+        }
+
+        function GetAcciones() {
+            repository.Acciones.GetAcciones()
+                .then(HandleGetAccionesResponse);
+        }
+
+        function HandleGetAccionesResponse(response) {
+            if (!response.success) {
+                pie = "<button class='btn btn-secondary' data-bs-dismiss='modal'>Cerrar</button>";
+                Func_ModalNotificaciones("¡Atención!", "No ha sido posible cargar la información del catálogo de acciones, favor de intentarlo de nuevo.", pie);
+            } else {
+                DataAcciones = response.data;
+                GetCategoriasYPermisos();
+            }
+        }
+
+        function GetCategoriasYPermisos() {
+            repository.Roles.GetCategoriasYPermisos()
+                .then(HandleGetCategoriasYPermisosResponse);
+        }
+
+        function HandleGetCategoriasYPermisosResponse(response) {
+            if (!response.success) {
+                pie = "<button class='btn btn-secondary' data-bs-dismiss='modal'>Cerrar</button>";
+                Func_ModalNotificaciones("¡Atención!", "No ha sido posible cargar la información del catálogo de permisos, favor de intentarlo de nuevo.", pie);
+            } else {
+                LoadCategoriasYPermisos(response.data);
+            }
+        }
+
+        function LoadCategoriasYPermisos(data) {
+            html = "";
+            html += `
+                        <div class="col-12">
+                            <ul class="nav nav-tabs mt-3">
+                `;
+            
+            for (var i = 0; i < data.length; i++) {
+                html += `
+                                <li class="nav-item" onclick="SetActiveNav($('#nav` + data[i].nombre + `'), $('#form` + data[i].nombre + `'))">
+                                    <a id="nav` + data[i].nombre + `" class="nav-link ` + (i == 0 ? `active` : ``) + ` navForm">` + data[i].nombre + `</a>
+                `;
+            }
+            html += `
+                            </ul>
+                        </div>
+                `;
+
+            for (var i = 0; i < data.length; i++) {
+
+                html += `
+                <div class="col-12">
+                <div id="form` + data[i].nombre + `" class="p-3 ` + (i == 0 ? `` : `d-none`) + ` contractForm">
+                    <div class="row">`;
+
+                for (var j = 0; j < data[i].permisos.length; j++) {
+                    console.log(data[i].permisos[j].id)
+                    html += `
+                    <div class="col-xl-3 col-lg-4 col-md-6 col-sm-12 col-xs-12 mb-2">
+                        <div class="card">
+                            <div class="card-body">
+                                <div class="form-check my-1 mr-sm-2 text-center">
+                                    <input type="checkbox" class="form-check-input" id="customControlInline` + data[i].permisos[j].controlador + `" value="` + data[i].permisos[j].id + `" name="checkPermisos" data-nombrecategoria="` + data[i].permisos[j].controlador + `">
+                                    <label class="form-check-label" for="customControlInline` + data[i].permisos[j].controlador + `">` + data[i].permisos[j].nombre + `</label>
+                                </div>
+                                <hr>
+                                `;
+                    for (var k = 0; k < DataAcciones.length; k++) {
+                        html += `
+                                <div class="form-check">
+                                    <input type="checkbox" class="form-check-input" id="custom` + data[i].permisos[j].controlador + DataAcciones[k].nombre + `" name="check` + data[i].permisos[j].controlador + `Acciones" value="` + DataAcciones[k].id + `">
+                                    <label class="form-check-label" for="custom` + data[i].permisos[j].controlador + DataAcciones[k].nombre + `">` + DataAcciones[k].nombre + `</label>
+                                </div>
+                        `;
+                    }
+                    html += `
+                            </div>
+                        </div>
+                    </div>
+                    `;
+                }
+
+                html += `
+                    </div>
+                </div>
+                </div>`;
+            }
+            $("#htmlCategoriasYPermisos").html(html);
+            GetRolesPermisosAcciones();
+        }
+
+        function GetRolesPermisosAcciones() {
+            repository.Roles.GetRolesPermisosAcciones(Id)
+                .then(HandleGetRolesPermisosAccionesResponse);
+        }
+
+        function HandleGetRolesPermisosAccionesResponse(response) {
+            if (!response.success) {
+                pie = "<button class='btn btn-secondary' data-bs-dismiss='modal'>Cerrar</button>";
+                Func_Aviso("Anomalía", "Ha ocurrido una anomalía al obtener la información, favor de intentarlo de nuevo.", pie);
+            } else {
+                controller.LoginProcess(false);
+                LoadDataRolesPermisosAcciones(response.data);
+            }
+        }
+
+        function LoadDataRolesPermisosAcciones(data) {
+            controller.Id(data.id);
+            controller.Nombre(data.nombre);
+            for (var i = 0; i < data.id_Permiso.length; i++) {
+                console.log(data.id_Permiso[i].id_Permiso)
+                $('input[name=checkPermisos][value=' + data.id_Permiso[i].id_Permiso + ']').prop('checked', true);
+                //console.log(`$('input[name=checkPermisos][value=` + data.id_Permiso[i].id_Permiso + `]').prop('checked', true);`);
+                for (var j = 0; j < data.id_Permiso[i].acciones.length; j++) {
+                    $('input[name=check' + data.id_Permiso[i].controlador + 'Acciones][value=' + data.id_Permiso[i].acciones[j].id + ']').prop('checked', true);
+                }
+            }
+        }
+
+        $(function () {
+            ko.applyBindings(controller, window.context);
+            GetAcciones();
+        });
+    </script>
+}
+

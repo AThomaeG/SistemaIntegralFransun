@@ -1,0 +1,229 @@
+﻿@page
+@model GF.NombreDelProyecto.Web.Pages.Usuarios.AddModel
+@{
+    ViewData["Title"] = "Nuevo usuario";
+    var claims = User.Identity as System.Security.Claims.ClaimsIdentity;
+    var Id_Usuario = claims.FindFirst("Email").Value;
+    //var Id_Usuario = "desarrollo.t3@grupofransun.com.mx";
+    var ControllerName = "Usuarios";
+    var nuevo = false;
+    var eliminar = false;
+    var editar = false;
+    if (claims.HasClaim(ControllerName, "btn-nuevo"))
+    {
+        nuevo = true;
+    }
+    if (claims.HasClaim(ControllerName, "btn-eliminar"))
+    {
+        eliminar = true;
+    }
+    if (claims.HasClaim(ControllerName, "btn-editar"))
+    {
+        editar = true;
+    }
+}
+
+<div id="context" class="container-fluid mt-4">
+    <div class="row">
+        <div class="col-12">
+            <div class="card shadow-1dp mb-4">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between mb-4">
+                        <div class="d-flex align-items-center">
+                            <a href="@Url.Action("Index", "Usuarios")" class="btn border-red-600"><i class="fas fa-chevron-left"></i> Regresar</a>
+                        </div>
+                        <div class="row text-center">
+                            <div class="col-12">
+                                <h4>@ViewBag.Title</h4>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-center">
+                            &nbsp;
+                        </div>
+                    </div>
+                    <div class="form-row mb-2" data-bind="visible: LoginProcess" style="display: none">
+                        <div class="col-12 d-flex justify-content-center">
+                            <div class="spinner-border text-primary" role="status">
+                                <span class="sr-only">Cargando...</span>
+                            </div>
+                        </div>
+                    </div>
+                    <form data-bind="submit: Guardar" autocomplete="off">
+                        <div class="row">
+                            <div class="col-12 col-md-6 mb-3">
+                                <div class="form-group">
+                                    <label for="Id_Usuario" class="form-label text-start">Usuario</label>
+                                    <select id="Id_Usuario" name="Id_Usuario" class="form-control" onchange="Func_GetNuevoUsuario()" data-bind="value: SelectedUsuario, options: Id_Usuario, optionsValue: 'usuario', optionsText: 'nombre', optionsCaption: 'Seleccione...'" required>
+                                        <option value="">Seleccione...</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6 mb-3">
+                                <div class="form-group">
+                                    <label for="Nombre_Usuario" class="form-label text-start">Nombre</label>
+                                    <input type="text" name="Nombre_Usuario" class="form-control" disabled data-bind="textInput: Nombre" readonly />
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6 mb-3">
+                                <div class="form-group">
+                                    <label for="Correo_Usuario" class="form-label text-start">Correo</label>
+                                    <input type="text" name="Correo_Usuario" class="form-control" disabled data-bind="textInput: Correo" readonly />
+                                </div>
+                            </div>
+                            <div class="col-12 col-md-6 mb-3">
+                                <div class="form-group">
+                                    <label for="Id_Inicio" class="form-label text-start">Inicio</label>
+                                    <select name="Id_Inicio" class="form-control" data-bind="value: SelectedInicio, options: Id_Inicio, optionsValue: 'id', optionsText: 'nombre', optionsCaption: 'Seleccione...'" required>
+                                        <option value="">Seleccione...</option>
+                                    </select>
+                                </div>
+                            </div>
+                            @if (nuevo)
+                            {
+                                <div class="col-12 text-center">
+                                    <input type="submit" class="btn btn-primary" value="Guardar" />
+                                </div>
+                            }
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script>
+        const repository = new Repository();
+        const Id_Usuario = "@Id_Usuario";
+        const nuevo = ("@nuevo" == "True" ? true : false);
+        const editar = ("@editar" == "True" ? true : false);
+        const eliminar = ("@eliminar" == "True" ? true : false);
+        var usuarios_actuales = null;
+
+        const controller = {
+            Nombre: ko.observable(),
+            Correo: ko.observable(),
+            Id_Usuario: ko.observableArray(),
+            SelectedUsuario: ko.observable(),
+            CheckAdministrador: ko.observable(false),
+            Id_Inicio: ko.observableArray(),
+            SelectedInicio: ko.observable(),
+            LoginProcess: ko.observable(true),
+            Guardar: function () {
+                if (nuevo) {
+                    const request = {
+                        Id: 0,
+                        Usuario: this.Correo(),
+                        Id_Inicio: this.SelectedInicio(),
+                        Log_Accion: "A",
+                        Log_Quien: Id_Usuario
+                    };
+
+                    Func_Cargando();
+                    repository.Usuarios.SaveUsuario(request)
+                        .then(HandleAddUsuarioResponse);
+                }
+            }
+        }
+
+        function HandleAddUsuarioResponse(response) {
+            swal.close();
+            pie = `<button class="btn btn-secondary" data-bs-dismiss="modal" onclick="window.location.href = '/Usuarios/Index/'">Cerrar</button>`;
+            if (!response.success) {
+                Func_ModalNotificaciones(response.error.title, response.error.message, pie);
+            } else {
+                GetNuevosUsuarios();
+                controller.SelectedUsuario("");
+                controller.Correo("");
+                controller.Nombre("");
+                controller.SelectedInicio("");
+                controller.CheckAdministrador(false);
+                Func_ModalNotificaciones("¡Correcto!", "La información ha sido guardada correctamente.", pie);
+            }
+        }
+
+        function Func_GetNuevoUsuario() {
+            Correo = $("#Id_Usuario option:selected").val()
+            Nombre = $("#Id_Usuario option:selected").text();
+            controller.Correo(Correo);
+            controller.Nombre(Nombre);
+        }
+
+        function GetInicios() {
+            repository.Inicio.GetInicios()
+                .then(HandleGetInicioRequest);
+        }
+
+        function HandleGetInicioRequest(response) {
+            if (!response.success) {
+                Func_Aviso("Anomalía", "Ha ocurrido una anomalía al obtener la información, favor de intentarlo de nuevo.", "error");
+            } else {
+                controller.LoginProcess(false);
+                controller.Id_Inicio(response.data);
+                GetUsuarios();
+            }
+        }
+
+        function GetUsuarios() {
+            repository.Usuarios.GetUsuarios()
+                .then(HandleUsuariosRequest);
+        }
+
+        function HandleUsuariosRequest(response) {
+            if (!response.success) {
+                Func_Aviso("Anomalía", "Ha ocurrido una anomalía al obtener la información, favor de intentarlo de nuevo.", "error");
+            } else {
+                usuarios_actuales = response.data;
+                GetNuevosUsuarios();
+            }
+        }
+
+        function GetNuevosUsuarios() {
+            repository.Usuarios.GetNuevosUsuarios()
+                .then(HandleGetNuevosUsuariosRequest);
+        }
+
+        function HandleGetNuevosUsuariosRequest(response) {
+            if (!response.success) {
+                Func_Aviso("Anomalía", "Ha ocurrido una anomalía al obtener la información, favor de intentarlo de nuevo.", "error");
+            } else {
+                const usuarios_registrados = response.data;
+                var usuarios_finales = response.data;
+
+                for (var i = 0; i < usuarios_finales.length; i++) {
+                    usuario_final = usuarios_finales[i].usuario;
+                    for (var j = 0; j < usuarios_actuales.length; j++){
+                        if (usuarios_actuales[j].correo == usuario_final){
+                            delete usuarios_finales[i];
+                        }
+                    }
+                }
+
+                const usuarios = usuarios_finales.filter(element => {
+                  if (Object.keys(element).length !== 0) {
+                    return true;
+                  }
+
+                  return false;
+                });
+
+                controller.Id_Usuario(usuarios);
+            }
+        }
+
+        function arrayRemove(arr, value) {
+            return arr.filter(function(ele){ 
+                return ele != value; 
+            });
+        }
+
+        $(function () {
+            ko.applyBindings(controller, window.context);
+            GetInicios();
+        });
+    </script>
+}
+
+
+

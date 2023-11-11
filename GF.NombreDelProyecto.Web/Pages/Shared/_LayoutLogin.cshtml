@@ -1,0 +1,27 @@
+﻿@{
+    string Host = Context.Request.Host.ToString();
+}
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head lang="es-Mx">
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8, shrink-to-fit=no" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Cálculo de Comisiones EMI</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+</head>
+<body class="bg-light">
+    @RenderBody()
+    
+    <script src="https://inntekweb.com:8250/Script/Component/Repository"></script>
+    <script src="https://inntekweb.com:8250/Script/Component/Login"></script>
+    <script src="https://inntekweb.com:8250/Script/Component/Waves"></script>
+
+    <script src="~/lib/jquery/dist/jquery.js"></script>
+    <script src="~/js/Repository.js" asp-append-version="true"></script>
+    <script src="~/lib/swal2/sweatalert2.all.min.js" asp-append-version="true"></script>
+    <script src="~/js/knockout-3.5.1.js" asp-append-version="true"></script>
+    <script src="~/js/Generals.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

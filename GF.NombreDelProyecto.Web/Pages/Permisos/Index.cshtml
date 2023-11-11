@@ -1,0 +1,310 @@
+﻿@page
+@model GF.NombreDelProyecto.Web.Pages.Permisos.IndexModel
+@{
+    ViewData["Title"] = "Permisos";
+    var claims = User.Identity as System.Security.Claims.ClaimsIdentity;
+    var Id_Usuario = claims.FindFirst("Email").Value;
+    //var Id_Usuario = "desarrollo.t3@grupofransun.com.mx";
+    var ControllerName = "Acciones";
+    var nuevo = false;
+    var eliminar = false;
+    var editar = false;
+    if (claims.HasClaim(ControllerName, "btn-nuevo"))
+    {
+        nuevo = true;
+    }
+    if (claims.HasClaim(ControllerName, "btn-eliminar"))
+    {
+        eliminar = true;
+    }
+    if (claims.HasClaim(ControllerName, "btn-editar"))
+    {
+        editar = true;
+    }
+}
+
+<div id="context" class="container-fluid mt-4">
+    <div class="row">
+        <div class="col-12">
+            <div class="card shadow-1dp mb-4">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between mb-4">
+                        <div class="d-flex align-items-center">
+                            <a href="/" class="btn border-red-600"><i class="fas fa-home"></i> Inicio</a>
+                        </div>
+                        <div class="row text-center">
+                            <div class="col-12">
+                                <h4>@ViewBag.Title</h4>
+                                <p class="text-muted mb-0">Configuración de alta, edición y eliminación de permisos.</p>
+                            </div>
+                        </div>
+                        @if (nuevo)
+                        {
+                            <div class="d-flex align-items-center">
+                                <a class="btn btn-sm btn-link" data-bind="click: Nuevo"><i class="fas fa-plus mx-2"></i>Nuevo permiso</a>
+                            </div>
+                        }
+                    </div>
+                    <div class="row">
+                        <div class="col-12">
+                            <h4 class="text-muted">Listado de permisos</h4>
+                            <div class="form-row mb-2" data-bind="visible: TableProcess" style="display: none">
+                                <div class="col-12 d-flex justify-content-center">
+                                    <div class="spinner-border text-primary" role="status">
+                                        <span class="sr-only">Cargando...</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="table-responsive-lg">
+                                <table id="TableUsers" class="table table-sm table-hover table-striped" data-bind="visible: TableUsers">
+                                    <thead>
+                                        <tr>
+                                            <th class="text-muted"><b>Id</b></th>
+                                            <th class="text-muted"><b>Nombre</b></th>
+                                            <th class="text-muted"><b>Descripción</b></th>
+                                            <th class="text-muted text-center"><i class="fas fa-cog"></i></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="ModalPermiso" data-backdrop="static" data-keyboard="false" tabindex="-1" role="dialog" aria-labelledby="ModalPermiso" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content text-center">
+                <div class="modal-header bg-primary text-white">
+                    <h5><span data-bind="text: TituloPermiso"></span></h5>
+                </div>
+                <form data-bind="submit: Guardar">
+                    <div class="modal-body text-left" style=" min-height: 100px;">
+                        <div class="row">
+                            <div class="col-md-6 col-12 mb-3">
+                                <label for="Id_Permiso" class="form-label text-start">Id</label>
+                                <input type="text" id="Id_Permiso" class="form-control" data-bind="textInput: Id_Permiso" disabled autocomplete="off" />
+                            </div>
+                            <div class="col-md-6 col-12 mb-3">
+                                <label for="Nombre_Permiso" class="form-label text-start">Nombre</label>
+                                <input type="text" id="Nombre_Permiso" class="form-control" data-bind="textInput: Nombre_Permiso" required autocomplete="off" maxlength="50" />
+                            </div>
+                            <div class="col-12 mb-3">
+                                <label for="Descripcion_Permiso" class="form-label text-start">Descripción</label>
+                                <input type="text" id="Descripcion_Permiso" class="form-control" data-bind="textInput: Descripcion_Permiso" required autocomplete="off" maxlength="100" />
+                            </div>
+                            <div class="col-md-6 col-12">
+                                <label for="Vista_Permiso" class="form-label text-start">Vista</label>
+                                <input type="text" id="Vista_Permiso" class="form-control" data-bind="textInput: Vista_Permiso" required autocomplete="off" maxlength="100" />
+                            </div>
+                            <div class="col-md-6 col-12">
+                                <label for="Controlador_Permiso" class="form-label text-start">Controlador</label>
+                                <input type="text" id="Controlador_Permiso" class="form-control" data-bind="textInput: Controlador_Permiso" required autocomplete="off" maxlength="100" />
+                            </div>
+                            <div class="col-12 mt-3">
+                                <div id="RadioPermisosCategorias"></div>
+                            </div>
+                        </div>                    
+                    </div>
+                    <div class="modal-footer">
+                        <label class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</label>
+                        <input type="submit" class="btn btn-primary" value="Guardar" />
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+
+
+
+@section scripts {
+    <script>
+        const repository = new Repository();
+        var search = "";
+        var Data_Info = null;
+        const Id_Usuario = "@Id_Usuario";
+        const nuevo = ("@nuevo" == "True" ? true : false);
+        const editar = ("@editar" == "True" ? true : false);
+        const eliminar = ("@eliminar" == "True" ? true : false);
+
+        const controller = {
+            TableProcess: ko.observable(true),
+            TableUsers: ko.observable(false),
+            TituloPermiso: ko.observable(""),
+            Id_Permiso: ko.observable(),
+            Nombre_Permiso: ko.observable(),
+            Descripcion_Permiso: ko.observable(),
+            Vista_Permiso: ko.observable(),
+            Controlador_Permiso: ko.observable(),
+            RadioPermisosCategorias: ko.observable(""),
+            PermisosCategorias: ko.observable(""),
+            Nuevo: function() {
+                controller.TituloPermiso("Alta de acción");
+                controller.Id_Permiso("");
+                $('input[name="customRadioInline"]').prop('checked', false);
+                controller.Nombre_Permiso("");
+                controller.Descripcion_Permiso("");
+                controller.Controlador_Permiso("");
+                controller.Vista_Permiso("");
+                $("#ModalPermiso").modal("show");
+            },
+            Guardar: function() {
+                var accion = (controller.Id_Permiso() == "" ? "A" : "C");
+
+                if (accion == "A"){
+                    if (nuevo) {
+                        Guardar();
+                    }else{
+                        $("#ModalPermiso").modal("hide");
+                        Func_Aviso("Atención", "No cuentas con los permisos suficientes para ejecutar esta acción", "info");
+                    }
+                }else {
+                    if (editar) {
+                        Guardar();
+                    }else{
+                        $("#ModalPermiso").modal("hide");
+                        Func_Aviso("Atención", "No cuentas con los permisos suficientes para ejecutar esta acción", "info");
+                    }
+                }
+            }
+        }
+
+        function Guardar() {
+            Func_DespliegaConfirmacion("Guardar acción", "¿Deseas guardar la información?", "question", "Aceptar", "Cancelar", function (result) {
+                if (result) {
+                    $("#ModalPermiso").modal("hide");
+                    const request = {
+                        Id: (controller.Id_Permiso() == "" ? 0 : controller.Id_Permiso()),
+                        Id_PermisoCategoria: $('input:radio[name=customRadioInline]:checked').val(),
+                        Nombre: controller.Nombre_Permiso(),
+                        Descripcion: controller.Descripcion_Permiso(),
+                        Controlador: controller.Controlador_Permiso(),
+                        Vista: controller.Vista_Permiso(),
+                        Log_Accion: (controller.Id_Permiso() == "" ? "A" : "C"),
+                        Log_Quien: Id_Usuario
+                    };
+                    //console.log(request);
+                    Func_Cargando();
+                    repository.Permisos.SavePermiso(request)
+                        .then(HandleAddPermisoResponse);
+                }
+            });
+        }
+
+        function GetPermisosCategorias(){
+            repository.PermisosCategorias.GetPermisosCategorias()
+                .then(HandlePermisosCategoriasRequest);
+        }
+
+        function HandlePermisosCategoriasRequest(response) {
+            if (!response.success) {
+                Func_Aviso("Anomalía", "Ha ocurrido una anomalía al obtener la información para el alta de permisos, favor de intentarlo de nuevo.", "error");
+            } else {
+                html = "";
+                for (var i = 0; i < response.data.length; i++) {
+                    html += `
+                    <div class="form-check form-check-inline">
+                        <input type="radio" id="customRadioInline` + response.data[i].id + `" value="` + response.data[i].id + `" name="customRadioInline" class="form-check-input">
+                        <label class="form-check-label" for="customRadioInline` + response.data[i].id + `">` + response.data[i].nombre + `</label>
+                    </div>`
+                }
+                $("#RadioPermisosCategorias").html(html);
+                GetPermisos()
+            }
+        }
+
+        function GetPermisos() {
+            repository.Permisos.GetPermisos()
+                .then(HandlePermisosRequest);
+        }
+
+        function HandlePermisosRequest(response) {
+            if (!response.success) {
+                Func_Aviso("Anomalía", "Ha ocurrido una anomalía al obtener la información, favor de intentarlo de nuevo.", "error");
+            } else {
+                DataUsuarios = response.Data;
+                controller.TableProcess(false);
+                controller.TableUsers(true);
+                LoadTable(response.data);
+            }
+        }
+
+        function LoadTable(data) {
+            Data_Info = data;
+            DestroyDataTable("TableUsers");
+            $("#TableUsers > tbody > tr").remove();
+            for (i = 0; i < data.length; i++) {
+                $("#TableUsers > tbody").append(`
+                    <tr>
+                        <td>`+ data[i].id +`</td>
+                        <td>`+ data[i].nombre +`</td>
+                        <td>`+ data[i].descripcion +`</td>
+                        <td class="text-center">
+                            <button class="btn btn-sm btn-primary" onclick="EditPermisoClick('` + i + `')"><i class="fas fa-edit"></i></button> 
+                            ` + (eliminar ? `<button class="btn btn-sm btn-danger" onclick="DeletePermisoClick('` + data[i].id + `', '` + data[i].nombre + `')"><i class="fas fa-trash-alt"></i></button>` : ``) + `
+                        </td>
+                    </tr>
+                `);
+            }
+            Func_DataTable("TableUsers", true, true, true);
+        }
+
+        function EditPermisoClick(index) {
+            var index = index;
+            controller.TituloPermiso("Editar acción");
+            controller.Id_Permiso(Data_Info[index].id);
+            controller.Nombre_Permiso(Data_Info[index].nombre);
+            controller.Descripcion_Permiso(Data_Info[index].descripcion);
+            controller.Vista_Permiso(Data_Info[index].vista);
+            controller.Controlador_Permiso(Data_Info[index].controlador);
+            $('input[name="customRadioInline"][value="' + Data_Info[index].id_PermisoCategoria + '"]').prop('checked', true);
+            $("#ModalPermiso").modal("show");
+        }
+
+        function DeletePermisoClick(Id, Nombre) {
+            if (eliminar) {
+                Func_DespliegaConfirmacion("Eliminar permiso", "¿Deseas eliminar el permiso " + Nombre + "?", "warning", "Aceptar", "Cancelar", function (result) {
+                    if (result) {
+                        const request = {
+                            Id: Id,
+                            Nombre: Nombre,
+                            Log_Accion: "D",
+                            Log_Quien: Id_Usuario
+                        };
+                        Func_Cargando();
+                        repository.Permisos.SavePermiso(request)
+                            .then(HandleAddPermisoResponse);
+                    }
+                });
+            }
+        }
+
+        function HandleAddPermisoResponse(response) {
+            swal.close();
+            pie = "<button class='btn btn-secondary' data-bs-dismiss='modal'>Cerrar</button>";
+            if (!response.success) {
+                Func_ModalNotificaciones(response.error.title, response.error.message, pie);
+            } else {
+                Func_Aviso("Exito", "La información ha sido guardada correctamente.", "success");
+                GetPermisos();
+            }
+        }
+
+        $(function () {
+            ko.applyBindings(controller, window.context);
+            GetPermisosCategorias();
+        });
+    </script>
+}
+
+
+
+
+
+

@@ -1,0 +1,247 @@
+﻿async function Requests(method = '', url = '', data = null) {
+
+	const options = {
+		method: method,
+		mode: 'cors',
+		cache: 'no-cache',
+		credentials: 'same-origin',
+		headers: {
+			'Content-Type': 'application/json'
+		},
+		redirect: 'follow',
+		referrer: 'no-referrer'
+	};
+
+	if (data) {
+		options.body = JSON.stringify(data);
+	}
+
+	const response = await fetch(url, options);
+	const info = await response.json();
+
+	return info;
+}
+
+class Repository {
+
+	constructor() {
+		this.Url = `https://${window.location.host}/api/`;
+		this._login = null;
+		this._acciones = null;
+		this._inicio = null;
+		this._permisos = null;
+		this._permisosCategorias = null;
+		this._sistema = null;
+		this._roles = null;
+		this._usuarios = null;
+	}
+
+	get Login() {
+		if (!this._login) {
+			this._login = new LoginController(this.Url);
+		}
+
+		return this._login;
+	}
+
+	get Acciones() {
+		if (!this._acciones) {
+			this._acciones = new AccionesController(this.Url);
+		}
+
+		return this._acciones;
+	}
+
+	get Inicio() {
+		if (!this._inicio) {
+			this._inicio = new InicioController(this.Url);
+		}
+
+		return this._inicio;
+	}
+
+	get Permisos() {
+		if (!this._permisos) {
+			this._permisos = new PermisosController(this.Url);
+		}
+
+		return this._permisos;
+	}
+
+	get PermisosCategorias() {
+		if (!this._permisosCategorias) {
+			this._permisosCategorias = new PermisosCategoriasController(this.Url);
+		}
+
+		return this._permisosCategorias;
+	}
+
+	get Sistema() {
+		if (!this._sistema) {
+			this._sistema = new SistemaController(this.Url);
+		}
+
+		return this._sistema;
+	}
+
+	get Roles() {
+		if (!this._roles) {
+			this._roles = new RolesController(this.Url);
+		}
+
+		return this._roles;
+	}
+
+	get Usuarios() {
+		if (!this._usuarios) {
+			this._usuarios = new UsuariosController(this.Url);
+		}
+
+		return this._usuarios;
+	}
+
+}
+
+class LoginController {
+	constructor(url = '') {
+		this.Url = url + 'Login';
+	}
+
+	Login(request) {
+		return Requests('POST', this.Url + "/Login", request);
+	}
+
+	Logout() {
+		return Requests('GET', this.Url + "/Logout");
+	}
+}
+
+class AccionesController {
+	constructor(url = '') {
+		this.Url = url + 'Acciones';
+	}
+
+	GetAcciones() {
+		return Requests('GET', this.Url + "/GetAcciones");
+	}
+
+	SaveAccion(request) {
+		return Requests('POST', this.Url + "/SaveAccion", request);
+	}
+}
+
+class InicioController {
+	constructor(url = '') {
+		this.Url = url + 'Inicio';
+	}
+
+	GetInicios() {
+		return Requests('GET', this.Url + "/GetInicios");
+	}
+
+	SaveInicio(request) {
+		return Requests('POST', this.Url + "/SaveInicio", request);
+	}
+}
+
+class PermisosController {
+	constructor(url = '') {
+		this.Url = url + 'Permisos';
+	}
+
+	GetPermisos() {
+		return Requests('GET', this.Url + "/GetPermisos");
+	}
+
+	SavePermiso(request) {
+		return Requests('POST', this.Url + "/SavePermiso", request);
+	}
+}
+
+class PermisosCategoriasController {
+	constructor(url = '') {
+		this.Url = url + 'PermisosCategorias';
+	}
+
+	GetPermisosCategorias() {
+		return Requests('GET', this.Url + "/GetPermisosCategorias");
+	}
+
+	SavePermisoCategoria(request) {
+		return Requests('POST', this.Url + "/SavePermisoCategoria", request);
+	}
+}
+
+class SistemaController {
+	constructor(url = '') {
+		this.Url = url + 'Sistema';
+	}
+
+	GetSistema() {
+		return Requests('GET', this.Url + "/GetSistema");
+	}
+
+	SaveSistema(request) {
+		return Requests('POST', this.Url + "/SaveSistema", request);
+	}
+}
+
+class RolesController {
+	constructor(url = '') {
+		this.Url = url + 'Roles';
+	}
+
+	GetRoles() {
+		return Requests('GET', this.Url + "/GetRoles");
+	}
+
+	GetRol(Id) {
+		return Requests('POST', this.Url + "/GetRol", Id);
+	}
+
+	GetRolesPermisosAcciones(Id) {
+		return Requests('POST', this.Url + "/GetRolesPermisosAcciones", Id);
+	}
+
+	SaveRol(request) {
+		return Requests('POST', this.Url + "/SaveRol", request);
+	}
+
+	DeleteRol(request) {
+		return Requests('POST', this.Url + "/DeleteRol", request);
+	}
+
+	GetCategoriasYPermisos() {
+		return Requests('GET', this.Url + "/GetCategoriasYPermisos");
+	}
+}
+
+class UsuariosController {
+	constructor(url = '') {
+		this.Url = url + 'Usuarios';
+	}
+
+	GetUsuarios() {
+		return Requests('GET', this.Url + "/GetUsuarios");
+	}
+
+	GetUsuario(Id) {
+		return Requests('POST', this.Url + "/GetUsuario", Id);
+	}
+
+	GetNuevosUsuarios() {
+		return Requests('GET', this.Url + "/GetNuevosUsuarios");
+	}
+
+	GetRolesDisponibles(Id) {
+		return Requests('POST', this.Url + "/GetRolesDisponibles", Id);
+	}
+
+	SaveUsuario(request) {
+		return Requests('POST', this.Url + "/SaveUsuario", request);
+	}
+
+	SaveRolUsuario(request) {
+		return Requests('POST', this.Url + "/SaveRolUsuario", request);
+	}
+}

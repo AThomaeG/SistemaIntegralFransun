@@ -1,0 +1,206 @@
+﻿@{
+    var claims = User.Identity as System.Security.Claims.ClaimsIdentity;
+    ViewData["Project"] = "Cálculo de Comisiones EMI";
+    string Host = Context.Request.Host.ToString();
+}
+<!DOCTYPE html>
+<html lang="es-mx">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - @ViewData["Project"]</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.css">
+    <link rel="stylesheet" href="~/css/Colores.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/Shadows.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/lib/fontawesome-free/css/all.min.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/lib/DataTables/datatables.min.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/CalculoComisiones.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/lib/ios-switch/css/component-custom-switch.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/lib/tippy-js/dist/tippy.css" asp-append-version="true" />
+    <style>
+        .breadcrumb .breadcrumb-item a {
+	        text-decoration: none;
+        }
+    </style>
+</head>
+<body class="bg-light">
+    @if (Host != "inntekweb.net:8634"){
+        <div class="alert alert-danger alert-dismissible mb-0"><strong>Modo desarrollo!</strong></div>
+    }
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-light bg-g-blue mb-3 shadow-6dp">
+            <div class="container-fluid">
+                <a class="navbar-brand text-white" href="/">
+                    <span class="filter-shadow"><i class="far fa-list-alt"></i></span>
+                    <span class="text-shadow">@ViewData["Project"]</span>
+                </a>
+                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse text-white" id="navbarCollapse">
+                    <div class="navbar-nav ms-auto">
+                        <ul class="navbar-nav">
+                            <li class="nav-item dropdown">
+                                <a class="nav-link text-white dropdown-toggle" href="#" id="navbarScrollingDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    <span class="filter-shadow"><i class="fas fa-user mx-2"></i></span>
+                                    <span class="text-shadow">Bienvenido @claims.Name</span>
+                                </a>
+                                <ul class="dropdown-menu" aria-labelledby="navbarScrollingDropdown">
+                                    <li class="dropleft">
+                                        @if (claims.HasClaim("Categorias", "Catálogos"))
+                                        {
+                                            <a class="dropdown-item dropdown-toggle text-muted" href="#">
+                                                Catálogos
+                                            </a>
+                                        }
+                                    </li>
+                                    @*<li class="dropleft">
+                                        @if (claims.HasClaim("Categorias", "Procesos"))
+                                        {
+                                            <a class="dropdown-item dropdown-toggle text-muted" href="#">
+                                                Procesos
+                                            </a>
+                                        }
+                                    </li>*@
+                                    <li class="btn-group dropstart">
+                                        @if (claims.HasClaim("Categorias", "Configuraciones"))
+                                        {
+                                            <a class="dropdown-item dropdown-toggle text-muted">
+                                                Configuraciones
+                                            </a>
+                                        }
+                                        <ul class="dropdown-menu scrollable-menu">
+                                            @if (claims.HasClaim("Permisos", "Acciones"))
+                                            {
+                                                <li><a href="@Url.Action("Index", "Acciones")" class="dropdown-item text-muted">Acciones</a></li>
+                                            }
+                                            @if (claims.HasClaim("Permisos", "Correos"))
+                                            {
+                                                <li><a href="@Url.Action("Index", "Correos")" class="dropdown-item text-muted">Correos del sistema</a></li>
+                                            }
+                                            @if (claims.HasClaim("Permisos", "Inicio"))
+                                            {
+                                                <li><a href="@Url.Action("Index", "Inicio")" class="dropdown-item text-muted">Inicios</a></li>
+                                            }
+                                            @if (claims.HasClaim("Permisos", "Permisos"))
+                                            {
+                                                <li><a href="@Url.Action("Index", "Permisos")" class="dropdown-item text-muted">Permisos</a></li>
+                                            }
+                                            @if (claims.HasClaim("Permisos", "PermisosCategorias"))
+                                            {
+                                                <li><a href="@Url.Action("Index", "PermisosCategorias")" class="dropdown-item text-muted">Permisos categorías</a></li>
+                                            }
+                                            @if (claims.HasClaim("Permisos", "Roles"))
+                                            {
+                                                <li><a href="@Url.Action("Index", "Roles")" class="dropdown-item text-muted">Roles</a></li>
+                                            }
+                                            @if (claims.HasClaim("Permisos", "Sistema"))
+                                            {
+                                                <li><a href="@Url.Action("Index", "Sistema")" class="dropdown-item text-muted">Sistema</a></li>
+                                            }
+                                            @if (claims.HasClaim("Permisos", "Usuarios"))
+                                            {
+                                                <li><a href="@Url.Action("Index", "Usuarios")" class="dropdown-item text-muted">Usuarios</a></li>
+                                            }
+                                        </ul>
+                                    </li>
+                                    <li class="dropdown-divider"></li>
+                                    <li>
+                                        <a id="logout" class="dropdown-item text-muted" style="cursor: pointer;">
+                                            <i class="fas fa-sign-out-alt"></i><span class="mx-4">Salir</span>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <div class="bg-white position-sticky top-0 blue-shadow d-print-none" style="z-index: 15">
+		@await RenderSectionAsync("Actions", required: false)
+	</div>
+    <div class="container-fluid body-content mb-3">
+        
+        @RenderBody()
+
+        <hr />
+        <footer>
+            <div class="row">
+                <div class="col text-start">
+                    <span id="siteseal">
+                        <script async type="text/html" src="https://seal.godaddy.com/getSeal?sealID=cm1J6bJAPUSxWmHzxi5r3D65THkVnkvmTSQE0JDenYsr4zxOvfBtyxkoxqkr">
+                        </script>
+                    </span>
+                </div>
+                <div class="col text-end">
+                    <span class="text-muted">
+                        &copy; @DateTime.Now.Year - Listas de precios EMI - Inntek GF
+                    </span>
+                </div>
+            </div>
+        </footer>
+        
+    </div>
+
+    <div class="modal fade" id="ModalNotificaciones" data-backdrop="static" data-keyboard="false" tabindex="-1" role="dialog" aria-labelledby="ModalNotificaciones" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content text-center">
+                <div class="modal-header bg-primary text-white">
+                    <h5><span id="TituloNotificacion"></span></h5>
+                </div>
+                <div class="modal-body text-start" style=" min-height: 100px;">
+                    <div id="CuerpoNotificacion"></div>
+                </div>
+                <div class="modal-footer" id="PieNotificacion"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.js"></script>
+    <script src="~/js/knockout-3.5.1.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.js"></script>
+    <script src="~/lib/swal2/sweatalert2.all.min.js" asp-append-version="true"></script>
+    <script src="~/lib/DataTables/datatables.min.js" asp-append-version="true"></script>
+    <script src="~/lib/jquery-mask/jquery.mask.min.js" asp-append-version="true"></script>
+    <script src="~/lib//tippy-js/dist/tippy.umd.min.js" asp-append-version="true"></script>
+    <script src="~/js/Repository.js" asp-append-version="true"></script>
+    <script src="~/js/Generals.js" asp-append-version="true"></script>
+    <script>
+
+        var repo = new Repository();
+        $(function () {
+            $("#logout").click(function () {
+                repo.Login.Logout()
+                    .then(HandleLogoutRequest);
+            });
+            NumberFormat();
+        });
+
+        function HandleLogoutRequest(response) {
+            console.log(response)
+            if (response.success) {
+                window.location.href = '/';
+            }
+        }
+
+        $('.dropdown-menu a.dropdown-toggle').on('click', function (e) {
+            if (!$(this).next().hasClass('show')) {
+                $(this).parents('.dropdown-menu').first().find('.show').removeClass("show");
+            }
+            var $subMenu = $(this).next(".dropdown-menu");
+            $subMenu.toggleClass('show');
+
+
+            $(this).parents('li.nav-item.dropdown.show').on('hidden.bs.dropdown', function (e) {
+                $('.dropdown-submenu .show').removeClass("show");
+            });
+
+
+            return false;
+        });
+    </script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

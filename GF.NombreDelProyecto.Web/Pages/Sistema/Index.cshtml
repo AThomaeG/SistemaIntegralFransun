@@ -1,0 +1,218 @@
+﻿@page
+@model GF.NombreDelProyecto.Web.Pages.Sistema.IndexModel
+@{
+    ViewData["Title"] = "Sistema";
+    var claims = User.Identity as System.Security.Claims.ClaimsIdentity;
+    var Id_Usuario = claims.FindFirst("Email").Value;
+    //var Id_Usuario = "desarrollo.t3@grupofransun.com.mx";
+    var ControllerName = "Acciones";
+    var nuevo = false;
+    var eliminar = false;
+    var editar = false;
+    if (claims.HasClaim(ControllerName, "btn-nuevo"))
+    {
+        nuevo = true;
+    }
+    if (claims.HasClaim(ControllerName, "btn-eliminar"))
+    {
+        eliminar = true;
+    }
+    if (claims.HasClaim(ControllerName, "btn-editar"))
+    {
+        editar = true;
+    }
+}
+
+<div id="context" class="container-fluid mt-4">
+    <div class="row">
+        <div class="col-12">
+            <div class="card shadow-1dp mb-4">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between mb-4">
+                        <div class="d-flex align-items-center">
+                            <a href="/" class="btn border-red-600"><i class="fas fa-home"></i> Inicio</a>
+                        </div>
+                        <div class="row text-center">
+                            <div class="col-12">
+                                <h4>@ViewBag.Title</h4>
+                                <p class="text-muted mb-0">Configuración de parametros del sistema.</p>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-center">
+                            &nbsp;
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-12">
+                            <form data-bind="submit: Guardar" autocomplete="off">
+                                <div class="row">
+                                    <div class="col-12 col-md-3 mb-3">
+                                        <label for="Id_Sistema" class="form-label text-start">Id sistema</label>
+                                        <input type="number" min="1" max="9999" step="1" id="Id_Sistema" name="Id_Sistema" class="form-control" data-bind="textInput: Id_Sistema" required onkeypress="return Func_SoloNumeros(event);" />
+                                    </div>
+                                    <div class="col-12 col-md-2 mb-3">
+                                        <label>Sistema activo</label><br />
+                                        <div class="form-check form-check-inline">
+                                            <input type="radio" id="radioSistemaActivo1" name="radioSistemaActivo" class="form-check-input" value="1" data-bind="checked: radioSistemaActivo">
+                                            <label class="form-check-label" for="radioSistemaActivo1">Si</label>
+                                        </div>
+                                        <div class="form-check form-check-inline">
+                                            <input type="radio" id="radioSistemaActivo2" name="radioSistemaActivo" class="form-check-input" value="0" data-bind="checked: radioSistemaActivo">
+                                            <label class="form-check-label" for="radioSistemaActivo2">No</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-12 col-md-2 mb-3">
+                                        <label class="form-label text-start">Modo productivo</label><br />
+                                        <div class="form-check form-check-inline">
+                                            <input type="radio" id="radioModoProductivo1" name="radioModoProductivo" class="form-check-input" value="1" data-bind="checked: radioModoProductivo">
+                                            <label class="form-check-label" for="radioModoProductivo1">Si</label>
+                                        </div>
+                                        <div class="form-check form-check-inline">
+                                            <input type="radio" id="radioModoProductivo2" name="radioModoProductivo" class="form-check-input" value="0" data-bind="checked: radioModoProductivo">
+                                            <label class="form-check-label" for="radioModoProductivo2">No</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-12 col-md-2 mb-3">
+                                        <label class="form-label text-start">Envio de correos</label><br />
+                                        <div class="form-check form-check-inline">
+                                            <input type="radio" id="radioEnvioCorreos1" name="radioEnvioCorreos" class="form-check-input" value="1" data-bind="checked: radioEnvioCorreos">
+                                            <label class="form-check-label" for="radioEnvioCorreos1">Si</label>
+                                        </div>
+                                        <div class="form-check form-check-inline">
+                                            <input type="radio" id="radioEnvioCorreos2" name="radioEnvioCorreos" class="form-check-input" value="0" data-bind="checked: radioEnvioCorreos">
+                                            <label class="form-check-label" for="radioEnvioCorreos2">No</label>
+                                        </div>
+                                    </div>
+                                    <div class="col-12 col-md-3 mb-3">
+                                        <label for="Nombre_Portal" class="form-label text-start">Nombre portal</label>
+                                        <input type="text" maxlength="100" id="Nombre_Portal" name="Nombre_Portal" class="form-control" data-bind="textInput: Nombre_Portal" required />
+                                    </div>
+                                    <div class="col-12 col-md-2 mb-3">
+                                        <label for="Pefil_Correo" class="form-label text-start">Perfil de correo</label>
+                                        <input type="text" maxlength="100" id="Pefil_Correo" name="Pefil_Correo" class="form-control" data-bind="textInput: Pefil_Correo" required />
+                                    </div>
+                                    <div class="col-12 col-md-4 mb-3">
+                                        <label for="Url_AccesosApi" class="form-label text-start">Url api accesos</label>
+                                        <input type="text" maxlength="100" id="Url_AccesosApi" name="Url_AccesosApi" class="form-control" data-bind="textInput: Url_AccesosApi" required />
+                                    </div>
+                                    @*<div class="col-12 col-md-3 mb-3">
+                                        <label for="Correo_Consultor">Token api accesos</label>
+                                        <input type="text" maxlength="100" id="Token_ApiAcceso" name="Token_ApiAcceso" class="form-control" data-bind="textInput: Token_ApiAcceso" required />
+                                    </div>*@
+                                    <div class="col-12 col-md-3 mb-3">
+                                        <label for="Correo_Consultor" class="form-label text-start">Correo consultor</label>
+                                        <input type="text" maxlength="100" id="Correo_Consultor" name="Correo_Consultor" class="form-control" data-bind="textInput: Correo_Consultor" required />
+                                    </div>
+                                    @if (Id_Usuario == "desarrollo.ti3@grupofransun.com.mx")
+                                    {
+                                        <div class="col-12 col-md-3">
+                                            <div class="form-group" class="form-label text-start">
+                                                <label for="Correo_Programador">Correo programador</label>
+                                                <input type="text" maxlength="100" id="Correo_Programador" name="Correo_Programador" class="form-control" data-bind="textInput: Correo_Programador" required />
+                                            </div>
+                                        </div>
+                                    }
+                                    @if (editar)
+                                    {
+                                        <div class="col-12 text-center">
+                                            <input type="submit" class="btn btn-primary" value="Guardar" />
+                                        </div>
+                                    }
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@section scripts {
+    <script>
+        const repository = new Repository();
+        const Id_Usuario = "@Id_Usuario";
+        const nuevo = ("@nuevo" == "True" ? true : false);
+        const editar = ("@editar" == "True" ? true : false);
+        const eliminar = ("@eliminar" == "True" ? true : false);
+
+        const controller = {
+            Id_Sistema: ko.observable(),
+            radioSistemaActivo: ko.observable(),
+            radioModoProductivo: ko.observable(),
+            radioEnvioCorreos: ko.observable(),
+            Dias_Seguro: ko.observable(),
+            Nombre_Portal: ko.observable(),
+            Pefil_Correo: ko.observable(),
+            Url_AccesosApi: ko.observable(),
+            //Token_ApiAcceso: ko.observable(),
+            Correo_Programador: ko.observable(),
+            Correo_Consultor: ko.observable(),
+            LoginProcess: ko.observable(true),
+            Guardar: function () {
+                if (editar) {
+                    const request = {
+                        Id_Sistema: this.Id_Sistema(),
+                        Envio_Correos: (this.radioEnvioCorreos() == 1 ? true : false),
+                        Sistema_Activo: (this.radioSistemaActivo() == 1 ? true : false),
+                        Modo_Productivo: (this.radioModoProductivo() == 1 ? true : false),
+                        Nombre_Portal: this.Nombre_Portal(),
+                        Perfil_Correo: this.Pefil_Correo(),
+                        Url_AccesosApi: this.Url_AccesosApi(),
+                        //Token_ApiAcceso: this.Token_ApiAcceso(),
+                        Correo_Programador: this.Correo_Programador(),
+                        Correo_Consultor: this.Correo_Consultor(),
+                        Log_Accion: "C",
+                        Log_Quien: Id_Usuario
+                    };
+                    Func_Cargando();
+                    repository.Sistema.SaveSistema(request)
+                        .then(HandleAddSistemaRequest);
+                }
+            }
+        }
+
+        function HandleAddSistemaRequest(response) {
+            swal.close();
+            pie = "<button class='btn btn-secondary' data-bs-dismiss='modal'>Cerrar</button>";
+            if (!response.success) {
+                Func_ModalNotificaciones(response.error.title, response.error.message, pie);
+            } else {
+                Func_ModalNotificaciones("¡Correcto!", "La información ha sido guardada correctamente.", pie);
+            }
+        }
+
+        function GetSistema() {
+            repository.Sistema.GetSistema()
+                .then(HandleSistemaResponse);
+        }
+
+        function HandleSistemaResponse(response) {
+            if (!response.success) {
+                pie = `<button class="btn btn-secondary" data-dismiss="modal" onclick="window.location.href = '/Home/Index/'">Cerrar</button>`;
+                Func_ModalNotificaciones("¡Atención!", "La información no se encuentra disponible, favor de intentarlo nuevamente más tarde..", pie);
+            } else {
+                controller.LoginProcess(false);
+                controller.Id_Sistema(response.data.id_Sistema);
+                controller.radioEnvioCorreos(response.data.envio_Correos ? "1" : "0");
+                controller.radioSistemaActivo(response.data.sistema_Activo ? "1" : "0");
+                controller.radioModoProductivo(response.data.modo_Productivo ? "1" : "0");
+                controller.Nombre_Portal(response.data.nombre_Portal);
+                controller.Pefil_Correo(response.data.perfil_Correo);
+                controller.Url_AccesosApi(response.data.url_AccesosApi);
+                //controller.Token_ApiAcceso(response.Data.Token_ApiAcceso);
+                controller.Correo_Programador(response.data.correo_Programador);
+                controller.Correo_Consultor(response.data.correo_Consultor);
+            }
+        }
+
+        $(function () {
+            ko.applyBindings(controller, window.context);
+            GetSistema();
+        });
+    </script>
+}
+
+
+

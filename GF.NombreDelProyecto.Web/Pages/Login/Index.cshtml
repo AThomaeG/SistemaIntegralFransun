@@ -1,0 +1,66 @@
+﻿@page
+@model GF.NombreDelProyecto.Web.Pages.Login.IndexModel
+@{
+    Layout = "/Pages/Shared/_LayoutLogin.cshtml";
+    ViewData["Title"] = "Iniciar sesión";
+
+    var claims = User.Identity as System.Security.Claims.ClaimsIdentity;
+    if (claims.Name == null || claims.Name.Equals(""))
+    {}
+    else
+    {
+        Response.Redirect("/");
+    }
+
+
+    string Host = HttpContext.Request.Host.ToString();
+    string NombreSistema = "";
+    if (Host != "inntekweb.net:8634")
+    {
+        NombreSistema = "Portal de pruebas - Desarrollo";
+    }
+    else
+    {
+        NombreSistema = "Portal de pruebas";
+    }
+}
+<main id="context">
+    <inntek-login id="login" portal-name="@NombreSistema" portal-id="10053"></inntek-login>
+    <inntek-waves></inntek-waves>
+</main>
+
+@section scripts {
+
+    <script>
+
+        const repository = new Repository();
+
+        window.login.addEventListener('login', function (event) {
+            event.target.start();
+            var response = event.detail;
+
+            if (response != null){
+                try {
+                    //data = "E14F7E76-8B1E-42FF-B76A-F2CA70426C02";
+                    data = response.key;
+                    repository.Login.Login(data)
+                        .then(HandleUserLoginResponse)
+                }
+                catch (e) {
+                    console.log("Error catch: ")
+                    console.error(e);
+                }
+            }
+        });
+
+        function HandleUserLoginResponse(response) {
+            if (response.success){
+                window.location.href = '/';
+            }else{
+                Func_Aviso("Error al iniciar sesión", response.error.message, "info")
+            }
+        }
+
+    </script>
+}
+

@@ -1,0 +1,99 @@
+﻿using Microsoft.Data.SqlClient;
+using Microsoft.Extensions.Configuration;
+
+namespace GF.NombreDelProyecto.Data.Repositories
+{
+    public class DapperContext : IDisposable
+    {
+
+        // Métodos privados
+        private SqlConnection GetConnection()
+        {
+            var connection = new SqlConnection(_connectionString);
+
+            if (connection.State != System.Data.ConnectionState.Open)
+            {
+                connection.Open();
+            }
+
+            return connection;
+        }
+
+        // Propiedades
+        private readonly string _connectionString;
+        private SqlConnection _connection;
+        public SqlConnection Connection
+        {
+            get { return _connection ??= GetConnection(); }
+        }
+
+        // Login
+        private LoginRepository _login;
+        public LoginRepository Login
+        {
+            get { return _login ??= new LoginRepository(Connection); }
+        }
+
+        // Acciones
+        private AccionesRepository _acciones;
+        public AccionesRepository Acciones
+        {
+            get { return _acciones ??= new AccionesRepository(Connection); }
+        }
+
+        // Inicios
+        private InicioRepository _inicios;
+        public InicioRepository Inicios
+        {
+            get { return _inicios ??= new InicioRepository(Connection); }
+        }
+
+        // Permisos
+        private PermisosRepository _permisos;
+        public PermisosRepository Permisos
+        {
+            get { return _permisos ??= new PermisosRepository(Connection); }
+        }
+
+        // Permisos categorias
+        private PermisosCategoriasRepository _permisosCategorias;
+        public PermisosCategoriasRepository PermisosCategorias
+        {
+            get { return _permisosCategorias ??= new PermisosCategoriasRepository(Connection); }
+        }
+
+        // Sistema
+        private SistemaRepository _sistema;
+        public SistemaRepository Sistema
+        {
+            get { return _sistema ??= new SistemaRepository(Connection); }
+        }
+
+        // Roles
+        private RolesRepository _roles;
+        public RolesRepository Roles
+        {
+            get { return _roles ??= new RolesRepository(Connection); }
+        }
+
+        // Usuarios
+        private UsuariosRepository _usuarios;
+        public UsuariosRepository Usuarios
+        {
+            get { return _usuarios ??= new UsuariosRepository(Connection); }
+        }
+
+        // Constructor
+        public DapperContext(IConfiguration options)
+        {
+            _connectionString = options.GetConnectionString("ContextConnection");
+        }
+
+        // Métodos públicos
+        public void Dispose()
+        {
+            Connection?.Dispose();
+        }
+
+    }
+}

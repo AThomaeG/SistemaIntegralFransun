@@ -1,0 +1,384 @@
+﻿@page "{id?}"
+@model GF.NombreDelProyecto.Web.Pages.Usuarios.EditModel
+@{
+    ViewData["Title"] = "Editar usuario";
+    var Id = Model.Id;
+    var claims = User.Identity as System.Security.Claims.ClaimsIdentity;
+    var Id_Usuario = claims.FindFirst("Email").Value;
+    //var Id_Usuario = "desarrollo.t3@grupofransun.com.mx";
+    var ControllerName = "Usuarios";
+    var nuevo = false;
+    var eliminar = false;
+    var editar = false;
+    if (claims.HasClaim(ControllerName, "btn-nuevo"))
+    {
+        nuevo = true;
+    }
+    if (claims.HasClaim(ControllerName, "btn-eliminar"))
+    {
+        eliminar = true;
+    }
+    if (claims.HasClaim(ControllerName, "btn-editar"))
+    {
+        editar = true;
+    }
+}
+
+<div id="context" class="container-fluid mt-4">
+    <div class="row">
+        <div class="col-12">
+            <div class="card shadow-1dp mb-4">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between mb-4">
+                        <div class="d-flex align-items-center">
+                            <a href="@Url.Action("Index", "Usuarios")" class="btn border-red-600"><i class="fas fa-chevron-left"></i> Regresar</a>
+                        </div>
+                        <div class="row text-center">
+                            <div class="col-12">
+                                <h4>@ViewBag.Title</h4>
+                            </div>
+                        </div>
+                        <div class="d-flex align-items-center">
+                            &nbsp;
+                        </div>
+                    </div>
+                    <div class="form-row mb-2" data-bind="visible: LoginProcess" style="display: none">
+                        <div class="col-12 d-flex justify-content-center">
+                            <div class="spinner-border text-primary" role="status">
+                                <span class="sr-only">Cargando...</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-12">
+                            <ul class="nav nav-tabs mt-3">
+                                <li class="nav-item" onclick="SetActiveNav($('#navUsuario'), $('#formUsuario'))">
+                                    <a id="navUsuario" class="nav-link active navForm">Usuario</a>
+                                </li>
+                                <li class="nav-item" onclick="SetActiveNav($('#navRoles'), $('#formRoles'))">
+                                    <a id="navRoles" class="nav-link text-primary navForm">Roles</a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <form data-bind="submit: Guardar" autocomplete="off">
+                        <div id="formUsuario" class="row p-3 contractForm">
+                            <div class="col-12 col-md-6 mb-3">
+                                <label for="Nombre_Usuario" class="form-label text-start">Nombre</label>
+                                <input type="text" name="Nombre_Usuario" class="form-control" disabled data-bind="textInput: Nombre" readonly />
+                            </div>
+                            <div class="col-12 col-md-6 mb-3">
+                                <label for="Correo_Usuario" class="form-label text-start">Correo</label>
+                                <input type="text" name="Correo_Usuario" class="form-control" disabled data-bind="textInput: Correo" readonly />
+                            </div>
+                            <div class="col-12 col-md-6 mb-3">
+                                <label for="Id_Inicio" class="form-label text-start">Inicio</label>
+                                <select name="Id_Inicio" class="form-control" data-bind="value: SelectedInicio, options: Id_Inicio, optionsValue: 'id', optionsText: 'nombre', optionsCaption: 'Seleccione...'" required>
+                                    <option value="">Seleccione...</option>
+                                </select>
+                            </div>
+                            <div class="col-12">
+                                <div class="d-flex justify-content-end">
+                                    @if (editar)
+                                    {
+                                        <button class="btn btn-success" data-bind="click: Func_ActivarUsuario, visible: SectionActivar">Activar</button>
+                                    }
+                                    @if (eliminar)
+                                    {
+                                        <button class="btn btn-danger" data-bind="click: Func_InactivarUsuario, visible: SectionInactivar">Inactivar</button>
+                                    }
+                                </div>
+                            </div>
+                            @if (editar)
+                            {
+                                <div class="col-12 text-center">
+                                    <input type="submit" class="btn btn-primary" value="Guardar" />
+                                </div>
+                            }
+                        </div>
+                    </form>
+                    <div id="formRoles" class="row p-3 contractForm d-none">
+                        <div class="col-12">
+                            @if (editar)
+                            {
+                                <div class="text-end mt-0 mb-0">
+                                    <a onclick="Func_AbrirCatalogo();" class="btn btn-sm btn-link"><i class="fas fa-plus mx-2"></i>Asignar rol</a>
+                                </div>
+                            }
+                            <h4 class="text-muted">Listado de roles asignados</h4>
+                            <table id="TableRoles" class="table table-sm table-hover table-striped" data-bind="visible: TableRoles">
+                                <thead>
+                                    <tr>
+                                        <th class="text-muted"><b>Id</b></th>
+                                        <th class="text-muted"><b>Nombre</b></th>
+                                        <th class="text-muted"><b>Permisos</b></th>
+                                        <th class="text-muted text-center"><i class="fas fa-cog"></i></th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="modal" data-backdrop="static" data-keyboard="false" tabindex="-1" role="dialog" aria-labelledby="modalOkDep" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content text-center">
+            <div class="modal-header bg-primary text-white">
+                <h5>Catálogo <span id="TituloModal"></span></h5>
+            </div>
+            <div class="modal-body">
+                <div class="table-responsive-lg">
+                    <table id="TablaCatalogo" class="table table-sm table-striped text-center">
+                        <thead>
+                            <tr>
+                                <th>Id</th>
+                                <th>Nombre</th>
+                                <th>Permisos</th>
+                                <th><i class="fas fa-cog"></i></th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-modal btn-secondary" data-bs-dismiss="modal">Cerrar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script>
+        const repository = new Repository();
+        const Id = "@Id";
+        const Id_Usuario = "@Id_Usuario";
+        var TablaRoles = null
+        var CatalogoRoles = null;
+        const nuevo = ("@nuevo" == "True" ? true : false);
+        const editar = ("@editar" == "True" ? true : false);
+        const eliminar = ("@eliminar" == "True" ? true : false);
+
+        const controller = {
+            Nombre: ko.observable(),
+            Correo: ko.observable(),
+            CheckAdministrador: ko.observable(false),
+            LoginProcess: ko.observable(true),
+            SectionActivar: ko.observable(false),
+            SectionInactivar: ko.observable(false),
+            TableRoles: ko.observable(true),
+            Id_Inicio: ko.observableArray(),
+            SelectedInicio: ko.observable(),
+            Guardar: function () {
+                if (editar) {
+                    const request = {
+                        Id: Id,
+                        Usuario: this.Correo(),
+                        Administrador: this.CheckAdministrador(),
+                        Id_Inicio: this.SelectedInicio(),
+                        Log_Accion: "C",
+                        Log_Quien: Id_Usuario
+                    };
+                    Func_Cargando();
+                    repository.Usuarios.SaveUsuario(request)
+                        .then(HandleAddUsuarioResponse);
+                }
+            },
+            Func_ActivarUsuario: function () {
+                const request = {
+                    Id: Id,
+                    Usuario: this.Correo(),
+                    Log_Quien: Id_Usuario,
+                    Log_Accion: "C"
+                };
+
+                repository.Usuarios.SaveUsuario(request)
+                    .then(HandleDeleteUsuarioResponse);
+            },
+            Func_InactivarUsuario: function () {
+                const request = {
+                    Id: Id,
+                    Usuario: this.Correo(),
+                    Log_Quien: Id_Usuario,
+                    Log_Accion: "D"
+                };
+
+                repository.Usuarios.SaveUsuario(request)
+                    .then(HandleDeleteUsuarioResponse);
+            }
+        }
+
+        function HandleAddUsuarioResponse(response) {
+            swal.close();
+            pie = "<button class='btn btn-secondary' data-bs-dismiss='modal'>Cerrar</button>";
+            if (!response.success) {
+                Func_ModalNotificaciones(response.error.title, response.error.message, pie);
+            } else {
+                Func_ModalNotificaciones("¡Correcto!", "La información ha sido guardada correctamente.", pie);
+            }
+        }
+
+        function HandleDeleteUsuarioResponse(response) {
+            pie = "<button class='btn btn-secondary' data-bs-dismiss='modal'>Cerrar</button>";
+            if (!response.success) {
+                Func_ModalNotificaciones(response.error.title, response.error.message, pie);
+            } else {
+                pie = `<button class="btn btn-secondary" data-bs-dismiss="modal" onclick="window.location.href = '/Usuarios/Index/'">Cerrar</button>`;
+                Func_ModalNotificaciones("¡Correcto!", "La información ha sido guardada correctamente.", pie);
+            }
+        }
+
+        function HandleGetNuevosUsuariosRequest(response) {
+            if (!response.success) {
+                Func_Aviso("Anomalía", "Ha ocurrido una anomalía al obtener la información, favor de intentarlo de nuevo.", "error");
+            } else {
+                controller.LoginProcess(false);
+                Load(response.data);
+            }
+        }
+
+        function Load(data) {
+            controller.Nombre(data.nombre);
+            controller.Correo(data.correo);
+            controller.CheckAdministrador(data.administrador);
+            controller.SelectedInicio(data.id_Inicio);
+            if (data.activo) {
+                controller.SectionInactivar(true);
+            } else {
+                controller.SectionActivar(true);
+            }
+            TablaRoles = data.rolesYPermisos;
+            $("#TableRoles > tbody > tr").remove();
+            for (var i = 0; i < data.rolesYPermisos.length; i++) {
+                var Permisos = "";
+                for (var j = 0; j < data.rolesYPermisos[i].permisos.length; j++) {
+                    Permisos += data.rolesYPermisos[i].permisos[j].nombre + " | ";
+                }
+
+                $("#TableRoles > tbody").append(`
+                    <tr>
+                        <td>` + data.rolesYPermisos[i].id + `</td>
+                        <td>` + data.rolesYPermisos[i].nombre + `</td>
+                        <td>` + Permisos + `</td>
+                        <td> ` + (editar ? `<button class="btn btn-sm btn-danger" onclick="DeleteRolClick('` + data.rolesYPermisos[i].id + `', '` + data.rolesYPermisos[i].nombre +`')"><i class="fas fa-trash-alt"></i></button>` : ``) + `</td>
+                    </tr>
+                `);
+            }
+            GetRolesDisponibles();
+        }
+
+        function DeleteRolClick(Id, Nombre) {
+            Func_DespliegaConfirmacion("Eliminar rol de usuario", "¿Deseas eliminar el rol del usuario " + Nombre + "?", "warning", "Aceptar", "Cancelar", function (result) {
+                if (result) {
+                    const request = {
+                        Id: Id,
+                        Id_Usuario: controller.Correo(),
+                        Log_Accion: "D",
+                        Log_Quien: Id_Usuario
+                    };
+                    Func_Cargando();
+                    repository.Usuarios.SaveRolUsuario(request)
+                        .then(HandleSaveRolUsuarioResponse);
+                }
+            });
+        }
+
+        function HandleSaveRolUsuarioResponse(response) {
+            swal.close();
+            pie = "<button class='btn btn-secondary' data-bs-dismiss='modal'>Cerrar</button>";
+            if (!response.success) {
+                Func_ModalNotificaciones(response.error.title, response.error.message, pie);
+            } else {
+                GetUsuario();
+                Func_ModalNotificaciones("¡Correcto!", "La información ha sido guardada correctamente.", pie);
+            }
+        }
+
+        function GetUsuario() {
+            repository.Usuarios.GetUsuario(Id)
+                .then(HandleGetNuevosUsuariosRequest);
+        }
+
+        function GetRolesDisponibles() {
+            repository.Usuarios.GetRolesDisponibles(controller.Correo())
+                .then(HandleGetRolesDisponiblesResponse);
+        }
+
+        function HandleGetRolesDisponiblesResponse(response) {
+            if (!response.success) {
+                Func_Aviso("Anomalía", "Ha ocurrido una anomalía al obtener la información, favor de intentarlo de nuevo.", "error");
+            } else {
+                if (response.data == null) {
+                    pie = `<button class="btn btn-secondary" data-bs-dismiss="modal" onclick="window.location.href = '/@ControllerName/'">Cerrar</button>`;
+                    Func_ModalNotificaciones("¡Atención!", "El Id buscado no ha sido encontrado.", pie);
+                } else {
+                    controller.LoginProcess(false);
+                    LoadCatalogo(response.data);
+                }
+            }
+        }
+
+        function LoadCatalogo(data) {
+            CatalogoRoles = data;
+            $("#TablaCatalogo > tbody > tr").remove();
+            for (var i = 0; i < data.length; i++) {
+                Permisos = "";
+                for (var j = 0; j < data[i].permisos.length; j++) {
+                    Permisos += data[i].permisos[j].nombre + " | ";
+                }
+                $("#TablaCatalogo > tbody").append(`
+                    <tr>
+                        <td>` + data[i].id + `</td>
+                        <td>` + data[i].nombre + `</td>
+                        <td>` + Permisos + `</td>
+                        <td><button class="btn btn-sm btn-success" onclick="AddRolUsuario(` + data[i].id + `)" data-bs-dismiss="modal">Seleccionar</button></td>
+                    </tr>
+                `);
+            }
+        }
+
+        function AddRolUsuario(Id_Rol) {
+            const request = {
+                Id: Id_Rol,
+                Id_Usuario: controller.Correo(),
+                Log_Accion: "A",
+                Log_Quien: Id_Usuario
+            };
+
+            Func_Cargando();
+            repository.Usuarios.SaveRolUsuario(request)
+                .then(HandleSaveRolUsuarioResponse);
+        }
+
+        function Func_AbrirCatalogo() {
+            $("#modal").modal("show");
+        }
+
+        function GetInicios() {
+            repository.Inicio.GetInicios()
+                .then(HandleGetInicioRequest);
+        }
+
+        function HandleGetInicioRequest(response) {
+            if (!response.success) {
+                Func_Aviso("Anomalía", "Ha ocurrido una anomalía al obtener la información, favor de intentarlo de nuevo.", "error");
+            } else {
+                controller.LoginProcess(false);
+                controller.Id_Inicio(response.data);
+                GetUsuario();
+            }
+        }
+
+        $(function () {
+            ko.applyBindings(controller, window.context);
+            GetInicios();
+        });
+    </script>
+}
+
+

@@ -1,0 +1,278 @@
+﻿@page
+@model GF.NombreDelProyecto.Web.Pages.Inicios.IndexModel
+@{
+    ViewData["Title"] = "Inicios";
+    var claims = User.Identity as System.Security.Claims.ClaimsIdentity;
+    var Id_Usuario = claims.FindFirst("Email").Value;
+    //var Id_Usuario = "desarrollo.t3@grupofransun.com.mx";
+    var ControllerName = "Inicio";
+    var nuevo = false;
+    var eliminar = false;
+    var editar = false;
+    if (claims.HasClaim(ControllerName, "btn-nuevo"))
+    {
+        nuevo = true;
+    }
+    if (claims.HasClaim(ControllerName, "btn-eliminar"))
+    {
+        eliminar = true;
+    }
+    if (claims.HasClaim(ControllerName, "btn-editar"))
+    {
+        editar = true;
+    }
+}
+
+<div id="context" class="container-fluid mt-4">
+    <div class="row">
+        <div class="col-12">
+            <div class="card shadow-1dp mb-4">
+                <div class="card-body">
+                    <div class="d-flex justify-content-between mb-4">
+                        <div class="d-flex align-items-center">
+                            <a href="/" class="btn border-red-600"><i class="fas fa-home"></i> Inicio</a>
+                        </div>
+                        <div class="row text-center">
+                            <div class="col-12">
+                                <h4>@ViewBag.Title</h4>
+                                <p class="text-muted mb-0">Configuración de alta, edición y eliminación de inicios.</p>
+                            </div>
+                        </div>
+                        @if (nuevo)
+                        {
+                            <div class="d-flex align-items-center">
+                                <a class="btn btn-sm btn-link" data-bind="click: Nuevo"><i class="fas fa-plus mx-2"></i>Nuevo inicio</a>
+                            </div>
+                        }
+                    </div>
+                    <div class="row">
+                        <div class="col-12">
+                            <h4 class="text-muted">Listado de inicios</h4>
+                            <div class="form-row mb-2" data-bind="visible: TableProcess" style="display: none">
+                                <div class="col-12 d-flex justify-content-center">
+                                    <div class="spinner-border text-primary" role="status">
+                                        <span class="sr-only">Cargando...</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="table-responsive-lg">
+                                <table id="TableUsers" class="table table-sm table-hover table-striped" data-bind="visible: TableUsers">
+                                    <thead>
+                                        <tr>
+                                            <th class="text-muted"><b>Id</b></th>
+                                            <th class="text-muted"><b>Nombre</b></th>
+                                            <th class="text-muted"><b>Descripción</b></th>
+                                            <th class="text-muted text-center"><i class="fas fa-cog"></i></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="ModalInicio" data-backdrop="static" data-keyboard="false" tabindex="-1" role="dialog" aria-labelledby="ModalInicio" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content text-center">
+                <div class="modal-header bg-primary text-white">
+                    <h5><span data-bind="text: TituloInicio"></span></h5>
+                </div>
+                <form data-bind="submit: Guardar">
+                    <div class="modal-body text-left" style=" min-height: 100px;">
+                        <div class="row">
+                            <div class="col-md-6 col-12 mb-3">
+                                <label for="Id_Inicio" class="form-label text-start">Id</label>
+                                <input type="text" id="Id_Inicio" class="form-control" data-bind="textInput: Id_Inicio" disabled autocomplete="off" />
+                            </div>
+                            <div class="col-md-6 col-12 mb-3">
+                                <label for="Nombre_Inicio" class="form-label text-start">Nombre</label>
+                                <input type="text" id="Nombre_Inicio" class="form-control" data-bind="textInput: Nombre_Inicio" required autocomplete="off" maxlength="50" />
+                            </div>
+                            <div class="col-12 mb-3">
+                                <label for="Descripcion_Inicio" class="form-label text-start">Descripción</label>
+                                <input type="text" id="Descripcion_Inicio" class="form-control" data-bind="textInput: Descripcion_Inicio" required autocomplete="off" maxlength="100" />
+                            </div>
+                            <div class="col-md-6 col-12">
+                                <label for="Controlador_Inicio" class="form-label text-start">Controlador</label>
+                                <input type="text" id="Controlador_Inicio" class="form-control" data-bind="textInput: Controlador_Inicio" required autocomplete="off" maxlength="100" />
+                            </div>                            
+                            <div class="col-md-6 col-12">
+                                <label for="Vista_Inicio" class="form-label text-start">Vista</label>
+                                <input type="text" id="Vista_Inicio" class="form-control" data-bind="textInput: Vista_Inicio" required autocomplete="off" maxlength="100" />
+                            </div>
+                        </div>                    
+                    </div>
+                    <div class="modal-footer">
+                        <label class="btn btn-secondary" data-bs-dismiss="modal">Cerrar</label>
+                        <input type="submit" class="btn btn-primary" value="Guardar" />
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+
+
+@section scripts {
+    <script>
+        const repository = new Repository();
+        var search = "";
+        var Data_Info = null;
+        const Id_Usuario = "@Id_Usuario";
+        const nuevo = ("@nuevo" == "True" ? true : false);
+        const editar = ("@editar" == "True" ? true : false);
+        const eliminar = ("@eliminar" == "True" ? true : false);
+
+        const controller = {
+            TableProcess: ko.observable(true),
+            TableUsers: ko.observable(false),
+            TituloInicio: ko.observable(""),
+            Id_Inicio: ko.observable(),
+            Nombre_Inicio: ko.observable(),
+            Descripcion_Inicio: ko.observable(),
+            Controlador_Inicio: ko.observable(),            
+            Vista_Inicio: ko.observable(),
+            Nuevo: function() {
+                controller.TituloInicio("Alta de acción");
+                controller.Id_Inicio("");
+                controller.Nombre_Inicio("");
+                controller.Descripcion_Inicio("");
+                controller.Controlador_Inicio("");
+                controller.Vista_Inicio("");
+                $("#ModalInicio").modal("show");
+            },
+            Guardar: function() {
+                var accion = (controller.Id_Inicio() == "" ? "A" : "C");
+
+                if (accion == "A"){
+                    if (nuevo) {
+                        Guardar();
+                    }else{
+                        $("#ModalInicio").modal("hide");
+                        Func_Aviso("Atención", "No cuentas con los permisos suficientes para ejecutar esta acción", "info");
+                    }
+                }else {
+                    if (editar) {
+                        Guardar();
+                    }else{
+                        $("#ModalInicio").modal("hide");
+                        Func_Aviso("Atención", "No cuentas con los permisos suficientes para ejecutar esta acción", "info");
+                    }
+                }
+            }
+        }
+
+        function Guardar() {
+            Func_DespliegaConfirmacion("Guardar acción", "¿Deseas guardar la información?", "question", "Aceptar", "Cancelar", function (result) {
+                if (result) {
+                    $("#ModalInicio").modal("hide");
+                    const request = {
+                        Id: (controller.Id_Inicio() == "" ? 0 : controller.Id_Inicio()),
+                        Nombre: controller.Nombre_Inicio(),
+                        Descripcion: controller.Descripcion_Inicio(),
+                        Controlador: controller.Controlador_Inicio(),
+                        Vista: controller.Vista_Inicio(),
+                        Log_Accion: (controller.Id_Inicio() == "" ? "A" : "C"),
+                        Log_Quien: Id_Usuario
+                    };
+                    //console.log(request);
+                    Func_Cargando();
+                    repository.Inicio.SaveInicio(request)
+                        .then(HandleAddInicioResponse);
+                }
+            });
+        }
+
+        function HandleInicioRequest(response) {
+            if (!response.success) {
+                Func_Aviso("Anomalía", "Ha ocurrido una anomalía al obtener la información, favor de intentarlo de nuevo.", "error");
+            } else {
+                DataUsuarios = response.Data;
+                controller.TableProcess(false);
+                controller.TableUsers(true);
+                LoadTable(response.data);
+            }
+        }
+
+        function LoadTable(data) {
+            Data_Info = data;
+            DestroyDataTable("TableUsers");
+            $("#TableUsers > tbody > tr").remove();
+            for (i = 0; i < data.length; i++) {
+                $("#TableUsers > tbody").append(`
+                    <tr>
+                        <td>`+ data[i].id +`</td>
+                        <td>`+ data[i].nombre +`</td>
+                        <td>`+ data[i].descripcion +`</td>
+                        <td class="text-center">
+                            <button class="btn btn-sm btn-primary" onclick="EditInicioClick('` + data[i].id + `')"><i class="fas fa-edit"></i></button> 
+                            ` + (eliminar ? `<button class="btn btn-sm btn-danger" onclick="DeleteInicioClick('` + data[i].id + `', '` + data[i].nombre + `')"><i class="fas fa-trash-alt"></i></button>` : ``) + `
+                        </td>
+                    </tr>
+                `);
+            }
+            Func_DataTable("TableUsers", true, true, true);
+        }
+
+        function DeleteInicioClick(Id, Nombre) {
+            if (eliminar) {
+                Func_DespliegaConfirmacion("Eliminar inicio", "¿Deseas eliminar el inicio " + Nombre + "?", "warning", "Aceptar", "Cancelar", function (result) {
+                    if (result) {
+                        const request = {
+                            Id: Id,
+                            Nombre: Nombre,
+                            Log_Accion: "D",
+                            Log_Quien: Id_Usuario
+                        };
+                        Func_Cargando();
+                        repository.Inicio.SaveInicio(request)
+                            .then(HandleAddInicioResponse);
+                    }
+                });
+            }
+        }
+
+        function HandleAddInicioResponse(response) {
+            swal.close();
+            pie = "<button class='btn btn-secondary' data-dismiss='modal'>Cerrar</button>";
+            if (!response.success) {
+                Func_ModalNotificaciones(response.error.title, response.error.message, pie);
+            } else {
+                //Func_ModalNotificaciones("¡Correcto!", "La información ha sido guardada correctamente.", pie);
+                Func_Aviso("Exito", "La información ha sido guardada correctamente.", "success");
+                GetInicios();
+            }
+        }
+
+        function EditInicioClick(index) {
+            var index = index - 1;
+            controller.TituloInicio("Editar acción");
+            controller.Id_Inicio(Data_Info[index].id);
+            controller.Nombre_Inicio(Data_Info[index].nombre);
+            controller.Descripcion_Inicio(Data_Info[index].descripcion);
+            controller.Controlador_Inicio(Data_Info[index].controlador);
+            controller.Vista_Inicio(Data_Info[index].vista);
+            $("#ModalInicio").modal("show");
+        }
+
+        function GetInicios() {
+            repository.Inicio.GetInicios()
+                .then(HandleInicioRequest);
+        }
+
+        $(function () {
+            ko.applyBindings(controller, window.context);
+            GetInicios();
+        });
+    </script>
+}
+
+
+
+
