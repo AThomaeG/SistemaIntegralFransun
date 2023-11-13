@@ -1,6 +1,6 @@
 ﻿@{
     var claims = User.Identity as System.Security.Claims.ClaimsIdentity;
-    ViewData["Project"] = "Cálculo de Comisiones EMI";
+    ViewData["Project"] = "Sistema Integral Fransun";
     string Host = Context.Request.Host.ToString();
 }
 <!DOCTYPE html>
@@ -24,15 +24,21 @@
     </style>
 </head>
 <body class="bg-light">
-    @if (Host != "inntekweb.net:8634"){
-        <div class="alert alert-danger alert-dismissible mb-0"><strong>Modo desarrollo!</strong></div>
-    }
     <header>
-        <nav class="navbar navbar-expand-lg navbar-light bg-g-blue mb-3 shadow-6dp">
+        <nav class="navbar navbar-expand-lg navbar-light bg-g-blue mb-3-x shadow-6dp">
             <div class="container-fluid">
+                <div class="far fa-list-altx" style="background-image:url(images/logo_fransun.png);width: 180px;height: 40px;background-size: cover;background-position: center;"></div>
                 <a class="navbar-brand text-white" href="/">
-                    <span class="filter-shadow"><i class="far fa-list-alt"></i></span>
-                    <span class="text-shadow">@ViewData["Project"]</span>
+                    <span class="filter-shadow">
+                        &nbsp;&nbsp;&nbsp;
+                    </span>
+                    <span class="text-shadow">
+                        @ViewData["Project"]
+                        @if (Host != "inntekweb.net:8634")
+                        {
+                            <strong style="color:#842029;"> Modo desarrollo!</strong>
+                        }
+                    </span>
                 </a>
                 <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
                     <span class="navbar-toggler-icon"></span>
@@ -117,6 +123,36 @@
                 </div>
             </div>
         </nav>
+        <!-- Navbar -->
+        <nav class="navbar navbar-expand-lg navbar-light bg-white" style="padding: 0px; border-bottom: 1px solid #c2c4c5;">
+            <!-- Container wrapper -->
+            <div class="container-x justify-content-center-x justify-content-md-between-x">
+                <!-- Left links -->
+                <ul class="navbar-nav flex-row">
+                    <li style="width: 205px; background-image: url(images/logo_ener.png); background-size: contain; background-position: center; background-repeat: no-repeat;">&nbsp;</li>
+                    <li class="nav-item dropdown me-2 me-lg-0 d-none d-md-inline-block">
+                        <a class="nav-link dropdown-toggle" href="#" id="navbarVentasMenu" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            Ventas
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="navbarVentasMenu">
+                            <li><a class="dropdown-item ventas-menu" href="@Url.Action("Index", "Cotizaciones")">Servicios</a></li>
+                            <li><a class="dropdown-item ventas-menu" href="@Url.Action("Index", "Cotizaciones")">Refacciones</a></li>
+                            <li><a class="dropdown-item ventas-menu" href="#">Informes</a></li>
+                            <li><a class="dropdown-item ventas-menu" href="#">Configuración</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item me-2 me-lg-0 d-none d-md-inline-block">
+                        <a class="nav-link" href="#">Mantenimiento</a>
+                    </li>
+                    <li class="nav-item me-2 me-lg-0 d-none d-md-inline-block">
+                        <a class="nav-link" href="#">Arrendamiento</a>
+                    </li>
+                </ul>
+                <!-- Left links -->
+            </div>
+            <!-- Container wrapper -->
+        </nav>
+        <!-- Navbar -->
     </header>
     <div class="bg-white position-sticky top-0 blue-shadow d-print-none" style="z-index: 15">
 		@await RenderSectionAsync("Actions", required: false)

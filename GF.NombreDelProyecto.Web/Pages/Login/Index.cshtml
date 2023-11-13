@@ -17,11 +17,11 @@
     string NombreSistema = "";
     if (Host != "inntekweb.net:8634")
     {
-        NombreSistema = "Portal de pruebas - Desarrollo";
+        NombreSistema = "Sistema Integral Fransun - Desarrollo";
     }
     else
     {
-        NombreSistema = "Portal de pruebas";
+        NombreSistema = "Sistema Integral Fransun";
     }
 }
 <main id="context">
@@ -34,9 +34,10 @@
     <script>
 
         const repository = new Repository();
-
+        let event_target;
         window.login.addEventListener('login', function (event) {
-            event.target.start();
+            event_target = event.target;
+            event_target.start();
             var response = event.detail;
 
             if (response != null){
@@ -57,7 +58,12 @@
             if (response.success){
                 window.location.href = '/';
             }else{
-                Func_Aviso("Error al iniciar sesión", response.error.message, "info")
+                if (event_target && typeof event_target.error !== 'undefined') {
+                    event_target.error();
+                }
+                if (response.error && response.error.message) {
+                    Func_Aviso("Error al iniciar sesión", response.error.message, "info")
+                }
             }
         }
 
