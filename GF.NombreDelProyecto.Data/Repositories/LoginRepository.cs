@@ -75,6 +75,7 @@ namespace GF.NombreDelProyecto.Data.Repositories
                     RestClient restClient = new RestClient(url);
                     restClient.Timeout = -1;
                     RestRequest request = new RestRequest(Method.POST);
+                    
                     IRestResponse result_api = restClient.Execute(request.AddJsonBody(data));
 
                     if (result_api.StatusCode == HttpStatusCode.OK)
@@ -109,8 +110,20 @@ namespace GF.NombreDelProyecto.Data.Repositories
                 }
 
                 // Revisa estatus del usuario en el sistema
-                string query_estatususuario = "SELECT * FROM [dbo].[T_Usrs] WHERE Correo_Usuario = '" + response.Data.Cuenta_Correo + "'";
-                Usuario estatususuario = _connection.QueryFirstOrDefault<Usuario>(query_estatususuario);
+                // La variable RESPONSE en su propiedad data no conetiene la informacion que requiere para hacer el query.
+                // esta info se debe encontrar en otro lado.
+
+                // MOdificacion EDUARDO MENDEZ. 16/11/2023 12:39
+                // Esta vista no existe en la base de datos ([DB_LUS].[dbo].[V_UsuariosSesiones])
+                const string query_lalo = "SELECT [UserId] FROM [DB_LUS].[dbo].[vw_GF_Sesiones] WHERE Code = @token";
+                int userId = _connection.ExecuteScalar<int>(query_lalo, new { token = Token });
+
+                const string query_user_lalo = "SELECT [Cuenta_Correo] FROM [DB_LUS].[dbo].[T_Usuarios] WHERE [Id_Usuario] = @id";
+                string cuentaCorreo = _connection.ExecuteScalar<string>(query_user_lalo, new { id = userId });
+                // FIN
+
+                string query_estatususuario = "SELECT * FROM [dbo].[T_Usrs] WHERE Correo_Usuario = @email";
+                Usuario estatususuario = _connection.QueryFirstOrDefault<Usuario>(query_estatususuario, new { email = cuentaCorreo });
 
                 if (estatususuario == null)
                 {
