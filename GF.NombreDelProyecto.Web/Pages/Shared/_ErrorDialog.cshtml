@@ -1,0 +1,130 @@
+﻿<modal id="dialogModalElement">
+    <div class="modal-header bg-light border-0">
+        <h5 class="modal-title text-muted" v-text="title"></h5>
+    </div>
+    <div class="modal-body shadow-sm" v-html="description"></div>
+    <div class="modal-footer bg-light border-0">
+        <button type="button" v-bind:title="buttonText" name="Submit" class="btn shadow" v-bind:class="'btn-' + color" v-on:click="close" v-text="buttonText"></button>
+        <button type="button" name="Cancelar" title="Cancelar" class="btn shadow btn-secondary" v-show="isCancel" v-on:click="cancel">Cancelar</button>
+    </div>
+</modal>
+<script>
+    const DialogModal = {
+
+        data() {
+            return {
+                description: 'description',
+                buttonText: 'Aceptar',
+                color: 'secondary',
+                isCancel: false,
+                title: 'title',
+                element: null,
+                action: null
+            }
+        },
+
+        methods: {
+
+            show() {
+                this.element.show();
+            },
+
+            hide() {
+                this.element.hide();
+            },
+
+            cancel() {
+
+                this.action = null;
+                this.hide();
+                this.description = null;
+                this.action = null;
+                this.title = null;
+
+                if (this.buttonText !== 'Aceptar') {
+                    this.buttonText = 'Aceptar';
+                }
+            },
+
+            close() {
+
+                if (this.action) {
+                    this.action();
+                }
+
+                this.hide();
+                this.description = null;
+                this.action = null;
+                this.title = null;
+
+                if (this.buttonText !== 'Aceptar') {
+                    this.buttonText = 'Aceptar';
+                }
+            },
+
+            confirm(title, description, action) {
+                this.color = 'primary';
+                this.isCancel = false;
+                this.title = title;
+                this.description = description;
+                this.action = action;
+                this.show();
+            },
+
+            fail(title, description, action) {
+                this.color = 'secondary';
+                this.isCancel = false;
+                this.title = title;
+                this.description = description;
+                this.action = action;
+                this.show();
+            },
+
+            error(title, description, action) {
+                this.color = 'danger';
+                this.isCancel = false;
+                this.title = title;
+                this.description = description;
+                this.action = action;
+                this.show();
+            },
+
+            errorPass(title, description, action) {
+                this.color = 'danger';
+                this.isCancel = true;
+                this.buttonText = 'Facturar de todas formas';
+                this.title = title;
+                this.description = description;
+                this.action = action;
+                this.show();
+            },
+
+            remove(title, description, action) {
+                this.description = description;
+                this.buttonText = 'Eliminar';
+                this.color = 'danger';
+                this.isCancel = true;
+                this.action = action;
+                this.title = title;
+                this.show();
+            },
+
+            authorize(title, description, action) {
+                this.description = description;
+                this.buttonText = 'Autorizar';
+                this.color = 'primary';
+                this.isCancel = true;
+                this.action = action;
+                this.title = title;
+                this.show();
+            }
+        },
+
+        mounted() {
+            this.element = new bootstrap.Modal(document.getElementById('dialogModalElement'), { keyboard: false });
+        }
+    };
+
+    const Dialog = Vue.createApp(DialogModal)
+        .mount('#dialogModalElement');
+</script>

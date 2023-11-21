@@ -93,3 +93,8 @@
 .bg-blue-gray-50 {
     background-color: #ECEFF1;
 }
+.btn-nav-option {
+    color: #6c757d;
+    background-color: transparent;
+    border-color: transparent;
+}
