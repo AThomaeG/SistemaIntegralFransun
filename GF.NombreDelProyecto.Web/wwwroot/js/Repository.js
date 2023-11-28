@@ -34,6 +34,7 @@ class Repository {
 		this._sistema = null;
 		this._roles = null;
 		this._usuarios = null;
+		this._cotizaciones = null;
 	}
 
 	get Login() {
@@ -98,6 +99,14 @@ class Repository {
 		}
 
 		return this._usuarios;
+	}
+
+	get Cotizaciones() {
+		if (!this._cotizaciones) {
+			this._cotizaciones = new CotizacionesController(this.Url);
+		}
+
+		return this._cotizaciones;
 	}
 
 }
@@ -243,5 +252,15 @@ class UsuariosController {
 
 	SaveRolUsuario(request) {
 		return Requests('POST', this.Url + "/SaveRolUsuario", request);
+	}
+}
+
+class CotizacionesController {
+	constructor(url = '') {
+		this.Url = url + 'Cotizaciones';
+	}
+
+	GetServicios() {
+		return Requests('GET', this.Url + "/GetServicios");
 	}
 }

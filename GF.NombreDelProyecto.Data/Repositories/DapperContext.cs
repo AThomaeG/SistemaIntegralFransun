@@ -3,6 +3,8 @@ using Microsoft.Extensions.Configuration;
 
 namespace GF.NombreDelProyecto.Data.Repositories
 {
+    using GF.NombreDelProyecto.Data.Models.Cotizaciones;
+
     public class DapperContext : IDisposable
     {
 
@@ -53,6 +55,13 @@ namespace GF.NombreDelProyecto.Data.Repositories
         public PermisosRepository Permisos
         {
             get { return _permisos ??= new PermisosRepository(Connection); }
+        }
+
+        // Cotizaciones
+        private Cotizaciones _cotizaciones;
+        public Cotizaciones Cotizaciones
+        {
+            get { return _cotizaciones ??= new Cotizaciones(Connection); }
         }
 
         // Permisos categorias

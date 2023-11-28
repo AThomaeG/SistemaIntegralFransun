@@ -1,0 +1,326 @@
+﻿@page
+@model GF.SistemaIntegralFransun.Web.Pages.Cotizaciones.IndexModel
+@{
+    ViewData["Title"] = "Cotizaciones";
+    var claims = User.Identity as System.Security.Claims.ClaimsIdentity;
+    var Id_Usuario = claims.FindFirst("Email").Value;
+    var ControllerName = "Cotizaciones";
+    var nuevo = false;
+    var eliminar = false;
+    var editar = false;
+    if (claims.HasClaim(ControllerName, "btn-nuevo"))
+    {
+        nuevo = true;
+    }
+    if (claims.HasClaim(ControllerName, "btn-eliminar"))
+    {
+        eliminar = true;
+    }
+    if (claims.HasClaim(ControllerName, "btn-editar"))
+    {
+        editar = true;
+    }
+}
+
+@section Actions {
+    <div id="actions_bar" class="container">
+        <div class="row">
+            <div class="col-4">
+                <div class="h-100 ps-1 d-flex align-items-center">
+                    <nav>
+                        <ol class="breadcrumb m-0">
+                            <li class="breadcrumb-item">Ventas</li>
+                            <li class="breadcrumb-item">Servicios</li>
+                            <li class="breadcrumb-item active" aria-current="page">Cotizaciones</li>
+                        </ol>
+                    </nav>
+                </div>
+            </div>
+            <div class="col-8">
+                <div class="d-flex justify-content-end align-items-center gap-3 p-2">
+                    <button title="Agregar cotización" onclick="window.location.href = '/Cotizaciones/Registro'" name="Agregarcotización" class="btn btn-nav-option" type="button">
+                        <svg class="bi" xmlns="http://www.w3.org/2000/svg" fill="currentColor" aria-hidden="true" focusable="false" role="image" viewBox="0 0 16 16" style="width: 16px;">
+                            <path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0zM8.5 4.5a.5.5 0 0 0-1 0v3h-3a.5.5 0 0 0 0 1h3v3a.5.5 0 0 0 1 0v-3h3a.5.5 0 0 0 0-1h-3v-3z"></path>
+                        </svg>
+                        <span class="d-none d-lg-inline-block ms-2">Agregar cotización</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+<script src="~/lib/vue/vue.global.prod.js"></script>
+<main v-cloak id="app" class="my-4">
+    <section class="container-fluid">
+        <div class="row g-3 mb-4" v-if="cardsVisible" style="display: none;">
+            <template v-for="card in cards" v-key="card.id">
+                <div class="col-12 col-sm-6 col-md-6 col-lg-6 col-xl-3">
+                    <button class="shadow btn btn-notification text-white" type="button" v-bind:title="card.title" v-bind:class="'btn-' + card.color">
+                        @*<svg image class="fs-3">
+                        <path d="M9.293 0H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V4.707A1 1 0 0 0 13.707 4L10 .293A1 1 0 0 0 9.293 0zM9.5 3.5v-2l3 3h-2a1 1 0 0 1-1-1zM4.5 9a.5.5 0 0 1 0-1h7a.5.5 0 0 1 0 1h-7zM4 10.5a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 0 1h-7a.5.5 0 0 1-.5-.5zm.5 2.5a.5.5 0 0 1 0-1h4a.5.5 0 0 1 0 1h-4z" />
+                        </svg>*@
+                        <picture>
+                            <source srcset="~/images/fluent/page_with_curl_3d.webp" type="image/webp">
+                            <img class="img-fluid" src="~/images/fluent/page_with_curl_3d.png" style="filter: drop-shadow(0 0.2rem 0.25rem rgba(0, 0, 0, .5));" alt="File" />
+                        </picture>
+                        <p class="m-0 text-end">
+                            <span v-text="card.label"></span>
+                            <badge is-rounded="true" class="px-3 py-2 ms-2 bg-white text-muted" v-text="card.count" v-bind:title="card.title" data-bs-toggle="popover" data-bs-trigger="hover focus" v-bind:data-bs-content="card.description"></badge>
+                        </p>
+                    </button>
+                </div>
+            </template>
+        </div>
+        <div class="row g-3 mb-3">
+            <div class="col-12 col-sm-6 col-md-6 col-lg-6 col-xl-3">
+                <div class="input-group shadow-sm">
+                    <span class="input-group-text bg-white text-muted border-0">
+                        Sucursal:
+                    </span>
+                    <select name="sucursalOptions" title="Sucursal options" v-model="filter.selectedSucursalOptionId" class="form-select border-0 bg-white shadow-none">
+                        <option v-for="sucursal in filter.sucursalOptions" v-bind:value="sucursal.id" v-text="sucursal.name"></option>
+                    </select>
+                </div>
+            </div>
+            <div class="col-12 col-sm-6 col-md-6 col-lg-6 col-xl-3">
+                <div class="input-group shadow-sm">
+                    <span class="input-group-text bg-white text-muted border-0">
+                        Desde:
+                    </span>
+                    <input name="dateFrom" title="Date from" v-model="filter.from" type="date" class="form-control border-0 shadow-none text-center" />
+                </div>
+            </div>
+            <div class="col-12 col-sm-6 col-md-6 col-lg-6 col-xl-3">
+                <div class="input-group shadow-sm">
+                    <span class="input-group-text bg-white text-muted border-0">
+                        Hasta:
+                    </span>
+                    <input name="dateTo" title="Date to" v-model="filter.to" type="date" class="form-control border-0 shadow-none text-center" />
+                </div>
+            </div>
+            <div class="col-12 col-sm-6 col-md-6 col-lg-6 col-xl-3">
+                <div class="input-group shadow-sm">
+                    <span class="input-group-text bg-white text-muted border-0">
+                        Estatus:
+                    </span>
+                    <select name="statusOptions" title="Status options" v-model="filter.selectedStatusOptionId" class="form-select border-0 bg-white shadow-none">
+                        <option v-for="status in filter.statusOptions" v-bind:value="status.id" v-text="status.name"></option>
+                    </select>
+                </div>
+            </div>
+            <!--
+            <div class="col-12 col-sm-6 col-md-6 col-lg-6 col-xl-3">
+                <div class="input-group shadow-sm">
+                    <input name="searchText" title="Search text" v-model.trim="filter.searchText" type="text" class="form-control border-0 shadow-none text-center" maxlength="100" placeholder="Busqueda" />
+                    <span class="input-group-text bg-white text-muted border-0">
+                        <svg image>
+                            <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z" />
+                        </svg>
+                    </span>
+                </div>
+            </div>
+            -->
+        </div>
+        <div class="row">
+            <div class="col-12">
+                <div class="card border-0 shadow-sm mt-1">
+                    <div class="card-body shadow-sm">
+                        <div v-if="isLoading" class="text-center p-3">
+                            <div class="spinner-border text-secondary" role="status">
+                                <span class="visually-hidden">Loading...</span>
+                            </div>
+                        </div>
+                        <div v-else="isLoading" class="table-responsive">
+                            <table class="table table-hover m-0">
+                                <thead>
+                                    <tr>
+                                        <th class="text-muted text-center" scope="col">Cotización</th>
+                                        <th class="text-muted text-center" scope="col">Unidad</th>
+                                        <th class="text-muted text-center" scope="col">Tipo</th>
+                                        <th class="text-muted text-center" scope="col">Requiere TOT</th>
+                                        <th class="text-muted" scope="col">Cliente</th>
+                                        <th class="text-muted text-center" scope="col">Monto MO</th>
+                                        <th class="text-muted" scope="col">Monto Ref</th>
+                                        <th class="text-muted" scope="col">Monto TOT</th>
+                                        <th class="text-muted" scope="col">Total</th>
+                                        <th class="text-muted text-center" scope="col">Estatus</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="border-0" v-for="item in filteredItems">
+                                    <tr class="border-0" v-on:click="onRowClicked(item)" style="cursor:pointer">
+                                        <td class="text-center align-middle" scope="row">{{item.foliocotizacion}}</td>
+                                        <td class="text-center align-middle">{{item.unidad_nombrecorto}}</td>
+                                        <td class="text-center align-middle" scope="row">{{item.clave_servicio}}</td>
+                                        <td class="text-center align-middle" scope="row">{{item.requiere_tot}}</td>
+                                        <td class="text-right align-middle">{{item.cliente}}</td>
+                                        <td class="text-right align-middle">{{item.monto_mo}}</td>
+                                        <td class="text-right align-middle">{{item.monto_ref}}</td>
+                                        <td class="text-right align-middle">{{item.monto_tot}}</td>
+                                        <td class="text-right align-middle">{{item.total}}</td>
+                                        <td class="text-center align-middle">{{item.estatus}}</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="card-footer border-0">
+                        <p class="m-0 text-muted">{{items.length}} registros</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+@section scripts
+    {
+    <script>
+
+        const repository = new Repository();
+
+        /*  Generación de controladores */
+        const WindowController = {
+            data() {
+                return {
+                    cards: [
+                    ],
+                    filter: {
+                        selectedStatusOptionId: -1,
+                        searchText: null,
+                        from: '@(DateTime.Now.Year)-01-01',
+                        to: '@(DateTime.Now.Year)-12-31',
+                        statusOptions: [
+                            { id: -1, name: 'Todos (Activos)' },
+                            { id: 0, name: 'Todos' },
+                            { id: 1, name: 'Creada' },
+                            { id: 2, name: 'En proceso' },
+                            { id: 3, name: 'Autorizada por refacciones' },
+                            { id: 5, name: 'Autorizada por servicio' },
+                            { id: 6, name: 'Aceptada por el cliente' },
+                            { id: 7, name: 'Cancelada' },
+                            { id: 8, name: 'Facturada' },
+                            { id: 9, name: 'Autorizada por crédito' }
+                        ]
+                    },
+                    items: [],
+                    cardsVisible: false,
+                    isLoading: false
+                }
+            },
+            watch: {
+
+                'filter.from': function (newVal, oldVal) {
+                    this.onLoadTable();
+                },
+
+                'filter.to': function (newVal, oldVal) {
+                    this.onLoadTable();
+                }
+
+            },
+            computed: {
+
+                filteredItems() {
+
+                    if (this.items == null || this.items.length === 0) {
+                        return [];
+                    }
+
+                    const option = this.filter.selectedStatusOptionId;
+
+                    let result = this.items;
+
+                    if (option === -1) {
+                        result = this.items.filter(e => e.statusId != 9 && e.statusId != 8);
+                    }
+                    else if (option === 1) {
+                        result = this.items.filter(e => [1].includes(e.statusId));
+                    }
+                    else if (option === 2) {
+                        result = this.items.filter(e => [1, 2].includes(e.statusId));
+                    }
+                    else if (option === 3) {
+                        result = this.items.filter(e => [4].includes(e.statusId));
+                    }
+                    else if (option === 5) {
+                        result = this.items.filter(e => [5].includes(e.statusId));
+                    }
+                    else if (option === 6) {
+                        result = this.items.filter(e => [6].includes(e.statusId));
+                    }
+                    else if (option === 7) {
+                        result = this.items.filter(e => [9].includes(e.statusId));
+                    }
+                    else if (option === 8) {
+                        result = this.items.filter(e => [8].includes(e.statusId));
+                    }
+                    else if (option === 9) {
+                        result = this.items.filter(e => [14].includes(e.statusId));
+                    }
+
+                    const text = this.filter.searchText;
+
+                    if (text && result.length !== 0) {
+                        result = result.filter(e => e.name?.includes(text)
+                            || e.name?.includes(text)
+                            || e.serial?.includes(text)
+                            || e.status.includes(text)
+                            || e.id.toString().includes(text)
+                            || e.workOrderCode?.includes(text)
+                        );
+                    }
+
+                    return result;
+                }
+            },
+            methods: {
+                onRowClicked(row) {
+                    window.location.href = '@Url.Action("Registro", "Cotizaciones")/' + row.nofolio;
+                },
+                onHideCards() {
+                    this.cardsVisible = !(this.cardsVisible);
+                },
+                async onLoadTable() {
+
+                    this.isLoading = true;
+                    let response = null;
+
+                    const filter = {
+                        StartDate: Formatters.stringToDate(this.filter.from),
+                        EndDate: Formatters.stringToDate(this.filter.to)
+                    }
+
+                    try {
+                        response = await repository.Cotizaciones.GetServicios(filter);
+                    }
+                    catch (error) {
+                        console.log(error);
+                        //Dialog.error(error.title, error.Message);
+                        return;
+                    }
+
+                    let regs = (response.success) ? response.data : [];
+                    if (regs) {
+
+                        for (let reg of regs) {
+                            if (reg.date) {
+                                reg.date = new Date(reg.date);
+                            }
+                        }
+
+                        this.items = regs;
+                    }
+                    this.isLoading = false;
+                }
+            },
+            async mounted() {
+                await this.onLoadTable();
+            }
+        };
+
+        /* Inicializar controladores */
+        const controller = Vue
+            .createApp(WindowController)
+            .mount('#app');
+
+    </script>
+}
