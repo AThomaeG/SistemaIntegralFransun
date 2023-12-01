@@ -33,7 +33,7 @@ namespace GF.NombreDelProyecto.Data.Models.Cotizaciones
 
             try
             {
-                string query = "EXEC sp_servicios_listado 0, '20230101', '20231201', 0"; //"select * from Cotizaciones_Mst";
+                string query = "EXEC sp_servicios_listado 2, 0, '20230101', '20231201', 0"; //"select * from Cotizaciones_Mst";
                 acciones = _connection.Query<CotizacionesResponse>(query).ToArray();
             }
             catch (Exception exception)
