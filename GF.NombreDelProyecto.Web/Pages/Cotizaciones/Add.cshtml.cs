@@ -3,8 +3,12 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace GF.SistemaIntegralFransun.Web.Pages.Cotizaciones
 {
+    using GF.NombreDelProyecto.Data.Models.TipoServs;
+    using Microsoft.AspNetCore.Mvc.Rendering;
+    using Microsoft.EntityFrameworkCore.Metadata.Internal;
     public class AddModel : PageModel
     {
+        public string? Tipo_Serv_COt { get; set; }
         public void OnGet()
         {
         }

@@ -13,6 +13,8 @@ namespace GF.NombreDelProyecto.Data.Models.Cotizaciones
 
     public class Cotizaciones
     {
+        public string? Tipo_Serv_COt { get; set; }
+
         string Log_Donde = Dns.GetHostName();
         private readonly ComunesRepository repository;
         private readonly SqlConnection _connection;

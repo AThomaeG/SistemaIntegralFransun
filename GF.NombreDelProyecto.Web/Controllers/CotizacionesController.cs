@@ -6,6 +6,8 @@ namespace GF.SistemaIntegralFransun.Web.Controllers
     using GF.TransferUtilities.Api;
     using GF.NombreDelProyecto.Data.Models;
     using GF.NombreDelProyecto.Data.Models.Cotizaciones;
+    using Microsoft.AspNetCore.Mvc.Rendering;
+    using GF.NombreDelProyecto.Data.Models.TipoServs;
 
     public class CotizacionesController : ControllerBase
     {

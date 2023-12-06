@@ -1,4 +1,5 @@
 ﻿@page
+@using GF.NombreDelProyecto.Data.Models.TipoServs;
 @model GF.SistemaIntegralFransun.Web.Pages.Cotizaciones.AddModel
 @{
     ViewData["Title"] = "Cotizaciones";
@@ -20,6 +21,9 @@
     {
         editar = true;
     }
+
+    var tipoServ  = new TipoServs();
+    var tiposServ = new SelectList(tipoServ.GetListado(), "Tipo_Serv", "Description");
 }
 
 @section Actions {
@@ -200,7 +204,7 @@
                                 </div>
                                 <div class="form-group col-md-2">
                                     <label for="OT_Generada">OT Generada</label>
-                                    <input type="text" class="form-control form-control-sm" id="OT_Generada" placeholder="OT Generada">
+                                    <input type="text" class="form-control form-control-sm" id="OT_Generada" placeholder="OT Generada" readonly>
                                 </div>
                                 <div class="form-group col-md-4">
                                     <label for="Tipo">
@@ -208,10 +212,13 @@
                                             <path d="M2 1a1 1 0 0 0-1 1v4.586a1 1 0 0 0 .293.707l7 7a1 1 0 0 0 1.414 0l4.586-4.586a1 1 0 0 0 0-1.414l-7-7A1 1 0 0 0 6.586 1zm4 3.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0" />
                                         </svg> Tipo *
                                     </label>
+                                    @Html.DropDownListFor(model => model.Tipo_Serv_COt, (SelectList)tiposServ, "Seleccione un tipo", new { @class = "form-select form-select-sm" })
+                                    <!--
                                     <select id="Tipo" class="form-select form-select-sm" required>
                                         <option selected>Choose...</option>
                                         <option>...</option>
                                     </select>
+                                    -->
                                 </div>
                                 <div class="form-group col-md-4">
                                     <label for="Unidad">

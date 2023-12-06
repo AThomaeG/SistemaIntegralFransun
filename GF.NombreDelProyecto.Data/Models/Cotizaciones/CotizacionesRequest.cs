@@ -9,6 +9,7 @@ namespace GF.NombreDelProyecto.Data.Models.Cotizaciones
     public class CotizacionesRequest
     {
         public int nofolio { get; set; }
+        public string? Tipo_Serv_COt { get; set; }
         public string? foliocotizacion { get; set; }
         public string? unidad_nombrecorto { get; set; }
         public string? clave_servicio { get; set; }
