@@ -1,11 +1,13 @@
 ﻿@page
 @using GF.NombreDelProyecto.Data.Models.TipoServs;
+@using GF.NombreDelProyecto.Data.Models.Sucursales;
 @model GF.SistemaIntegralFransun.Web.Pages.Cotizaciones.AddModel
 @{
     ViewData["Title"] = "Cotizaciones";
     var claims = User.Identity as System.Security.Claims.ClaimsIdentity;
-    var Id_Usuario = claims.FindFirst("Email").Value;
     var ControllerName = "Cotizaciones";
+    /*
+    var Id_Usuario = claims.FindFirst("Email").Value;
     var nuevo = false;
     var eliminar = false;
     var editar = false;
@@ -21,9 +23,13 @@
     {
         editar = true;
     }
+    */
 
     var tipoServ  = new TipoServs();
     var tiposServ = new SelectList(tipoServ.GetListado(), "Tipo_Serv", "Description");
+
+    var sucursal   = new Sucursales();
+    var sucursales = new SelectList(sucursal.GetListado(), "id_sucursal", "sucursal");
 }
 
 @section Actions {
@@ -200,11 +206,15 @@
                             <div class="row">
                                 <div class="form-group col-md-2">
                                     <label for="Folio">Folio</label>
-                                    <input type="text" class="form-control form-control-sm" id="Folio" placeholder="Folio">
+                                    <input type="text" class="form-control form-control-sm" id="Folio" placeholder="Folio" readonly>
                                 </div>
                                 <div class="form-group col-md-2">
                                     <label for="OT_Generada">OT Generada</label>
                                     <input type="text" class="form-control form-control-sm" id="OT_Generada" placeholder="OT Generada" readonly>
+                                </div>
+                                <div class="form-group col-md-4">
+                                    <label for="Departamento">Sucursal</label>
+                                    @Html.DropDownListFor(model => model.IDSucursal, (SelectList)sucursales, "Seleccione una sucursal", new { @class = "form-select form-select-sm" })
                                 </div>
                                 <div class="form-group col-md-4">
                                     <label for="Tipo">
@@ -213,13 +223,12 @@
                                         </svg> Tipo *
                                     </label>
                                     @Html.DropDownListFor(model => model.Tipo_Serv_COt, (SelectList)tiposServ, "Seleccione un tipo", new { @class = "form-select form-select-sm" })
-                                    <!--
-                                    <select id="Tipo" class="form-select form-select-sm" required>
-                                        <option selected>Choose...</option>
-                                        <option>...</option>
-                                    </select>
-                                    -->
                                 </div>
+                            </div>
+
+                            <br>
+
+                            <div class="row">
                                 <div class="form-group col-md-4">
                                     <label for="Unidad">
                                         <svg style="margin-top: -3px;" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-truck" viewBox="0 0 16 16">
@@ -233,25 +242,13 @@
                                         </div>
                                     </div>
                                 </div>
-                            </div>
-
-                            <br>
-
-                            <div class="row">
-                                <div class="form-group col-md-4">
-                                    <label for="Departamento">Departamento</label>
-                                    <select id="Departamento" class="form-select form-select-sm">
-                                        <option selected>Choose...</option>
-                                        <option>...</option>
-                                    </select>
-                                </div>
                                 <div class="form-group col-md-4">
                                     <label for="Num_economico">Núm. económico</label>
-                                    <input type="text" class="form-control form-control-sm" id="Num_economico" placeholder="Núm. económico">
+                                    <input type="text" class="form-control form-control-sm" id="Num_economico" placeholder="Núm. económico" readonly>
                                 </div>
                                 <div class="form-group col-md-4">
                                     <label for="VIN">VIN *</label>
-                                    <input type="text" class="form-control form-control-sm" id="VIN" placeholder="VIN" required>
+                                    <input type="text" class="form-control form-control-sm" id="VIN" placeholder="VIN" readonly required>
                                 </div>
                             </div>
                         </div>
@@ -265,7 +262,7 @@
                         <div class="row">
                             <div class="form-group col-md-4">
                                 <label for="Codigo">Código *</label>
-                                <input type="text" class="form-control form-control-sm" id="Codigo" placeholder="Código" required>
+                                <input type="text" class="form-control form-control-sm" id="Codigo" placeholder="Código" required readonly>
                             </div>
                             <div class="form-group col-md-8">
                                 <label for="Cliente">Cliente</label>
@@ -287,15 +284,15 @@
                         <div class="row">
                             <div class="form-group col-md-4">
                                 <label for="Requiere_factura">¿Requiere factura?</label>
-                                <select id="Requiere_factura" class="form-select form-select-sm">
-                                    <option selected>Choose...</option>
+                                <select id="Requiere_factura" class="form-select form-select-sm" required>
+                                    <option selected>Selecciona una opción</option>
                                     <option value="1">Si</option>
                                     <option value="0">No</option>
                                 </select>
                             </div>
                             <div class="form-group col-md-8">
                                 <label for="numero_factura">Número de factura</label>
-                                <input type="text" class="form-control form-control-sm" id="numero_factura" placeholder="Número de factura">
+                                <input type="text" class="form-control form-control-sm" id="numero_factura" placeholder="Número de factura" readonly>
                             </div>
                         </div>
 
