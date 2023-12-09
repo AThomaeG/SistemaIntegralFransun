@@ -3,8 +3,10 @@ using Microsoft.Extensions.Configuration;
 
 namespace GF.NombreDelProyecto.Data.Repositories
 {
+    using GF.NombreDelProyecto.Data.Models.Clientes;
     using GF.NombreDelProyecto.Data.Models.Cotizaciones;
     using GF.NombreDelProyecto.Data.Models.TipoServs;
+    using GF.NombreDelProyecto.Data.Models.Unidades;
 
     public class DapperContext : IDisposable
     {
@@ -65,7 +67,21 @@ namespace GF.NombreDelProyecto.Data.Repositories
             get { return _cotizaciones ??= new Cotizaciones(Connection); }
         }
 
-        // Cotizaciones
+        // Clientes
+        private Clientes _clientes;
+        public Clientes Clientes
+        {
+            get { return _clientes ??= new Clientes(Connection); }
+        }
+
+        // Unidades
+        private Unidades _unidades;
+        public Unidades Unidades
+        {
+            get { return _unidades ??= new Unidades(Connection); }
+        }
+
+        // TipoServs 
         private TipoServs _tiposServs;
         public TipoServs TipoServs
         {

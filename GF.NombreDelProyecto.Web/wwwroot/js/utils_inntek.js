@@ -1,0 +1,156 @@
+var inntek_repository;
+$(document).ready(function(){
+	inntek_repository = new Repository();
+
+	// asignar evento a boton de buscar
+	$(".btnBuscar").on("click", function() {
+		gotoBuscar(this);
+	});
+});
+
+function gotoBuscar(oBtn) {
+	var oInput = $(oBtn.parentNode.parentElement).find('input[type="text"]')[0];
+	if (oInput) {
+		let f2CompDiv = getF2CompDiv();
+		let width     = oBtn.parentNode.parentElement.offsetWidth;
+		let position  = $(oBtn.parentNode.parentElement).position();
+		let height    = oBtn.parentNode.parentElement.offsetHeight;
+		f2CompDiv.setAttribute('input-id', oInput.id);
+		f2CompDiv.setAttribute('input-value', oInput.value);
+		f2CompDiv.setAttribute('input-controller', oBtn.getAttribute('controller'));
+		f2CompDiv.setAttribute('input-set', oBtn.getAttribute('setinputs'));
+		f2CompDiv.setAttribute('input-showcols', oBtn.getAttribute('showcols'));
+		f2CompDiv.style.width = width+'px';
+		f2CompDiv.style.left  = position.left+'px';
+		f2CompDiv.style.top   = (position.top+height)+'px';
+		f2CompDiv.style.display = '';
+		GetF2Listado(f2CompDiv);
+	}
+}
+
+function getF2CompDiv() {
+	let f2CompDiv = $('#f2CompDiv')[0];
+	if (!f2CompDiv) {
+		f2CompDiv = document.createElement('DIV');
+		f2CompDiv.id = 'f2CompDiv';
+		f2CompDiv.className = 'list-group';
+		f2CompDiv.style.position = 'absolute';
+		f2CompDiv.style.zIndex = '10';
+		f2CompDiv.style.overflowY = "auto";
+		f2CompDiv.style.display = "none";
+		f2CompDiv.style.height = "42px";
+		document.body.appendChild(f2CompDiv);
+	}
+
+	f2CompDiv.innerHTML = '<button type="button" class="list-group-item list-group-item-action list-group-item-loading">Buscando... <div class="spinner"></div></button>';
+	return f2CompDiv;
+}
+
+function GetF2Listado(f2CompDiv) {
+	let inputId    = f2CompDiv.getAttribute('input-id');
+	let sLike      = f2CompDiv.getAttribute('input-value');
+	let controller = f2CompDiv.getAttribute('input-controller');
+	let inputsSet  = f2CompDiv.getAttribute('input-set');
+	let showcols   = f2CompDiv.getAttribute('input-showcols');
+	const request  = {
+		controller: controller,
+		sLike: sLike,
+		inputId: inputId,
+		inputsSet: inputsSet,
+		showcols: showcols,
+	};
+    inntek_repository.Items.GetSearchItems(request)
+        .then(HandleF2ListadoResponse);
+}
+
+function HandleF2ListadoResponse(response) {
+	let f2CompDiv = $('#f2CompDiv')[0];
+	if (f2CompDiv) {
+		if (response.success) {
+			let f2CompDiv = getF2CompDiv();
+			let inputId    = f2CompDiv.getAttribute('input-id');
+			let sLike      = f2CompDiv.getAttribute('input-value');
+			let controller = f2CompDiv.getAttribute('input-controller');
+			let inputsSet  = f2CompDiv.getAttribute('input-set');
+			let showcols   = f2CompDiv.getAttribute('input-showcols');
+			if (
+				true || 
+				inputId == response.request.inputId &&
+				sLike == response.request.sLike &&
+				controller == response.request.controller &&
+				inputsSet == response.request.inputsSet &&
+				showcols == response.request.showcols
+			) {
+				let aOptions = [];
+				let ntop = response.data.length;
+				for (let i=0; i<ntop; i++) {
+					let bntValue = ' ';
+					let aAttrs = [];
+					for (let iCol in response.data[i]) {
+						aAttrs.push(iCol+'="'+response.data[i][iCol]+'"');
+						if (showcols == iCol) {
+							bntValue = response.data[i][iCol];
+						}
+					}
+					aOptions.push(
+						'<button type="button" class="list-group-item list-group-item-action" onclick="setF2Comp(this);" '+aAttrs.join(' ')+'>'+
+						bntValue +
+						'</button>'
+					);
+				}
+				if (ntop == 0) {
+					aOptions.push(
+						'<button type="button" class="list-group-item list-group-item-action" onclick="closeF2Comp();" style="color:red;">' +
+						'No se encontraron coincidencias' +
+						'</button>'
+					);
+				}
+				else {
+					f2CompDiv.style.height = "205px";
+				}
+				
+				f2CompDiv.innerHTML =
+					'<svg onclick="closeF2Comp();" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-x-circle-fill" viewBox="0 0 16 16" style="position: absolute;right: 7px;z-index: inherit;top: 6px;">'+
+						'<title>Cerrar</title>'+
+						'<path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0M5.354 4.646a.5.5 0 1 0-.708.708L7.293 8l-2.647 2.646a.5.5 0 0 0 .708.708L8 8.707l2.646 2.647a.5.5 0 0 0 .708-.708L8.707 8l2.647-2.646a.5.5 0 0 0-.708-.708L8 7.293z"></path>'+
+					'</svg>'+
+					aOptions.join('')
+				;
+			}
+			else {
+				f2CompDiv.innerHTML = '';
+				f2CompDiv.style.display = 'none';
+			}
+		}
+		else {
+			f2CompDiv.innerHTML = '';
+			f2CompDiv.style.display = 'none';
+			alert(response.error.title+'\n'+response.error.message);
+		}
+	}
+}
+function closeF2Comp() {
+	let f2CompDiv = $('#f2CompDiv')[0];
+	if (f2CompDiv) {
+		f2CompDiv.innerHTML = '';
+		f2CompDiv.style.display = 'none';
+	}
+}
+function setF2Comp(oOption) {
+	let f2CompDiv = $('#f2CompDiv')[0];
+	if (f2CompDiv) {
+		let inputsSet = f2CompDiv.getAttribute('input-set').split(',');
+		for (let index in inputsSet) {
+			let infoInput = inputsSet[index].split('=');
+			let inputId = infoInput[0];
+			let attrId  = infoInput[1];
+			let oInput  = $('#'+inputId);
+			let attrVal = oOption.getAttribute(attrId);
+			if (attrVal && oInput.length == 1) {
+				oInput.val(attrVal);
+			}
+		}
+		f2CompDiv.innerHTML = '';
+		f2CompDiv.style.display = 'none';
+	}
+}

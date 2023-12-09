@@ -1,23 +1,51 @@
 ﻿async function Requests(method = '', url = '', data = null) {
-
+	let headers = {
+		'Content-Type': 'application/json'
+	};
 	const options = {
 		method: method,
 		mode: 'cors',
 		cache: 'no-cache',
 		credentials: 'same-origin',
-		headers: {
-			'Content-Type': 'application/json'
-		},
 		redirect: 'follow',
 		referrer: 'no-referrer'
 	};
 
 	if (data) {
 		options.body = JSON.stringify(data);
+
+		if (typeof data.controller !== 'undefined') {
+			let formData = new FormData();
+			for (let key in data) {
+				if (typeof data[key] !== 'undefined') {
+					formData.append(key, data[key]);
+				}
+			}
+			options.body = formData;
+			headers = false;
+		}
 	}
 
-	const response = await fetch(url, options);
-	const info = await response.json();
+	if (headers) {
+		options.headers = headers;
+	}
+
+	let response, info;
+	try {
+		response = await fetch(url, options);
+		info = await response.json();
+	} catch (error) {
+		info = {
+			success: false,
+			error: {
+				title: 'Error',
+				message: 'No se puedo obtener la información',
+			}
+		};
+		if (response.status == 404) {
+			info.error.message = 'Page '+response.statusText;
+		}
+	}
 
 	return info;
 }
@@ -35,6 +63,7 @@ class Repository {
 		this._roles = null;
 		this._usuarios = null;
 		this._cotizaciones = null;
+		this._items = null;
 	}
 
 	get Login() {
@@ -107,6 +136,12 @@ class Repository {
 		}
 
 		return this._cotizaciones;
+	}
+
+	get Items() {
+		this._items = new BuscarController(this.Url);
+
+		return this._items;
 	}
 
 }
@@ -262,5 +297,17 @@ class CotizacionesController {
 
 	GetServicios() {
 		return Requests('GET', this.Url + "/GetServicios");
+	}
+}
+
+class BuscarController {
+	constructor(url = '') {
+		this.Url = url;
+	}
+
+	GetSearchItems(request) {
+		let controller = request.controller;
+		
+		return Requests('POST', this.Url + controller + "/GetSearchItems", request);
 	}
 }

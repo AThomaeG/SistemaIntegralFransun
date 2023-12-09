@@ -194,29 +194,29 @@
                         <button class="nav-link active" id="detalle-tab" data-bs-toggle="tab" data-bs-target="#detalle" type="button" role="tab" aria-controls="detalle" aria-selected="true">Detalles</button>
                     </li>
                     <li class="nav-item" role="presentation">
-                        <button class="nav-link" id="actividades-tab" data-bs-toggle="tab" data-bs-target="#actividades" type="button" role="tab" aria-controls="actividades" aria-selected="false">Actividades y MO</button>
+                        <button class="nav-link disabled" id="actividades-tab" data-bs-toggle="tab" data-bs-target="#actividades" type="button" role="tab" aria-controls="actividades" aria-selected="false" disabled>Actividades y MO</button>
                     </li>
                     <li class="nav-item" role="presentation">
-                        <button class="nav-link" id="seguimiento-tab" data-bs-toggle="tab" data-bs-target="#seguimiento" type="button" role="tab" aria-controls="seguimiento" aria-selected="false">Seguimiento</button>
+                        <button class="nav-link disabled" id="seguimiento-tab" data-bs-toggle="tab" data-bs-target="#seguimiento" type="button" role="tab" aria-controls="seguimiento" aria-selected="false" disabled>Seguimiento</button>
                     </li>
                 </ul>
                 <div class="tab-content" id="tabGeneralContent">
                     <div class="tab-pane fade show active" id="detalle" role="tabpanel" aria-labelledby="detalle-tab">
                         <div class="bd-example">
                             <div class="row">
-                                <div class="form-group col-md-2">
+                                <div class="form-group col-md-3">
                                     <label for="Folio">Folio</label>
                                     <input type="text" class="form-control form-control-sm" id="Folio" placeholder="Folio" readonly>
                                 </div>
-                                <div class="form-group col-md-2">
+                                <div class="form-group col-md-3">
                                     <label for="OT_Generada">OT Generada</label>
                                     <input type="text" class="form-control form-control-sm" id="OT_Generada" placeholder="OT Generada" readonly>
                                 </div>
-                                <div class="form-group col-md-4">
-                                    <label for="Departamento">Sucursal</label>
+                                <div class="form-group col-md-3">
+                                    <label for="Departamento">Sucursal *</label>
                                     @Html.DropDownListFor(model => model.IDSucursal, (SelectList)sucursales, "Seleccione una sucursal", new { @class = "form-select form-select-sm" })
                                 </div>
-                                <div class="form-group col-md-4">
+                                <div class="form-group col-md-3">
                                     <label for="Tipo">
                                         <svg style="margin-top: -3px;" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-tag-fill" viewBox="0 0 16 16">
                                             <path d="M2 1a1 1 0 0 0-1 1v4.586a1 1 0 0 0 .293.707l7 7a1 1 0 0 0 1.414 0l4.586-4.586a1 1 0 0 0 0-1.414l-7-7A1 1 0 0 0 6.586 1zm4 3.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0" />
@@ -229,26 +229,30 @@
                             <br>
 
                             <div class="row">
-                                <div class="form-group col-md-4">
+                                <div class="form-group col-md-3">
+                                    <label for="CodigoUnidad">Código Unidad *</label>
+                                    <input type="text" class="form-control form-control-sm" id="CodigoUnidad" placeholder="Código Unidad" required readonly>
+                                </div>
+                                <div class="form-group col-md-3">
                                     <label for="Unidad">
                                         <svg style="margin-top: -3px;" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-truck" viewBox="0 0 16 16">
                                             <path d="M0 3.5A1.5 1.5 0 0 1 1.5 2h9A1.5 1.5 0 0 1 12 3.5V5h1.02a1.5 1.5 0 0 1 1.17.563l1.481 1.85a1.5 1.5 0 0 1 .329.938V10.5a1.5 1.5 0 0 1-1.5 1.5H14a2 2 0 1 1-4 0H5a2 2 0 1 1-3.998-.085A1.5 1.5 0 0 1 0 10.5zm1.294 7.456A1.999 1.999 0 0 1 4.732 11h5.536a2.01 2.01 0 0 1 .732-.732V3.5a.5.5 0 0 0-.5-.5h-9a.5.5 0 0 0-.5.5v7a.5.5 0 0 0 .294.456M12 10a2 2 0 0 1 1.732 1h.768a.5.5 0 0 0 .5-.5V8.35a.5.5 0 0 0-.11-.312l-1.48-1.85A.5.5 0 0 0 13.02 6H12zm-9 1a1 1 0 1 0 0 2 1 1 0 0 0 0-2m9 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2" />
-                                        </svg> Unidad *
+                                        </svg> Unidad
                                     </label>
                                     <div class="input-group">
                                         <input type="text" class="form-control form-control-sm" id="Unidad" placeholder="Unidad" required>
                                         <div class="input-group-append">
-                                            <button class="btn btn-outline-secondary btnBuscar" type="button">Buscar</button>
+                                            <button class="btn btn-outline-secondary btnBuscar" type="button" controller="Unidades" showcols="id_unidad" setinputs="CodigoUnidad=id_unidad,Unidad=n_unidad,Num_economico=no_serie,VIN=n_modelo">Buscar</button>
                                         </div>
                                     </div>
                                 </div>
-                                <div class="form-group col-md-4">
+                                <div class="form-group col-md-3">
                                     <label for="Num_economico">Núm. económico</label>
                                     <input type="text" class="form-control form-control-sm" id="Num_economico" placeholder="Núm. económico" readonly>
                                 </div>
-                                <div class="form-group col-md-4">
-                                    <label for="VIN">VIN *</label>
-                                    <input type="text" class="form-control form-control-sm" id="VIN" placeholder="VIN" readonly required>
+                                <div class="form-group col-md-3">
+                                    <label for="VIN">VIN</label>
+                                    <input type="text" class="form-control form-control-sm" id="VIN" placeholder="VIN" readonly>
                                 </div>
                             </div>
                         </div>
@@ -260,16 +264,16 @@
                         <hr class="hrH5">
 
                         <div class="row">
-                            <div class="form-group col-md-4">
+                            <div class="form-group col-md-3">
                                 <label for="Codigo">Código *</label>
                                 <input type="text" class="form-control form-control-sm" id="Codigo" placeholder="Código" required readonly>
                             </div>
-                            <div class="form-group col-md-8">
+                            <div class="form-group col-md-9">
                                 <label for="Cliente">Cliente</label>
                                 <div class="input-group">
                                     <input type="text" class="form-control form-control-sm" id="Cliente" placeholder="Cliente">
                                     <div class="input-group-append">
-                                        <button class="btn btn-outline-secondary btnBuscar" type="button">Buscar</button>
+                                        <button class="btn btn-outline-secondary btnBuscar" type="button" controller="Clientes" showcols="nombre" setinputs="Codigo=idCliente,Cliente=nombre">Buscar</button>
                                     </div>
                                 </div>
                             </div>
@@ -282,7 +286,7 @@
                         <hr class="hrH5">
 
                         <div class="row">
-                            <div class="form-group col-md-4">
+                            <div class="form-group col-md-3">
                                 <label for="Requiere_factura">¿Requiere factura?</label>
                                 <select id="Requiere_factura" class="form-select form-select-sm" required>
                                     <option selected>Selecciona una opción</option>
@@ -290,7 +294,7 @@
                                     <option value="0">No</option>
                                 </select>
                             </div>
-                            <div class="form-group col-md-8">
+                            <div class="form-group col-md-9">
                                 <label for="numero_factura">Número de factura</label>
                                 <input type="text" class="form-control form-control-sm" id="numero_factura" placeholder="Número de factura" readonly>
                             </div>
@@ -652,6 +656,7 @@
                                 </div>
                             </div>
 
+                            <!--
                             <div class="row">
                                 <div class="form-group col-md-7">
                                     <label class="lbl_costos_desc">Mano de Obra</label>
@@ -678,13 +683,14 @@
                                     <label class="lbl_costos_monto">1,800 MXN</label>
                                 </div>
                             </div>
+                            -->
 
                             <div class="row row_margin row_costo_total">
                                 <div class="form-group col-md-7">
                                     <label class="lbl_costos_desc">Costo Total</label>
                                 </div>
                                 <div class="form-group col-md-5 text-right">
-                                    <label class="lbl_costos_monto">272,850 MXN</label>
+                                    <label class="lbl_costos_monto">0 MXN</label>
                                 </div>
                             </div>
 
@@ -692,7 +698,7 @@
 
                             <div class="row">
                                 <div class="form-group col-md-12">
-                                    <label class="lbl_readonly" style="font-weight: bold; text-align: center;">Fecha de último cambio de estatus: <span id="Fecha_ultimo_estatus">14/Sep/2023</span></label>
+                                    <label class="lbl_readonly" style="font-weight: bold; text-align: center;">Fecha de último cambio de estatus: <span id="Fecha_ultimo_estatus"><!--14/Sep/2023--></span></label>
                                 </div>
                             </div>
                         </div>
