@@ -139,7 +139,7 @@ class Repository {
 	}
 
 	get Items() {
-		this._items = new BuscarController(this.Url);
+		this._items = new UtilsController(this.Url);
 
 		return this._items;
 	}
@@ -300,7 +300,7 @@ class CotizacionesController {
 	}
 }
 
-class BuscarController {
+class UtilsController {
 	constructor(url = '') {
 		this.Url = url;
 	}
@@ -309,5 +309,11 @@ class BuscarController {
 		let controller = request.controller;
 		
 		return Requests('POST', this.Url + controller + "/GetSearchItems", request);
+	}
+
+	Save(request) {
+		let controller = request.controller;
+
+		return Requests('POST', this.Url + controller + "/Save", request);
 	}
 }

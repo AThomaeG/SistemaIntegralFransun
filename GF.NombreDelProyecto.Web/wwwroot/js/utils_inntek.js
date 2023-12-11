@@ -154,3 +154,64 @@ function setF2Comp(oOption) {
 		f2CompDiv.style.display = 'none';
 	}
 }
+function gotoSave() {
+	let save_request = {
+		controller: ControllerName,
+	};
+
+	let ntop = fieldForms.length;
+	for (let i = 0; i < ntop; i++) {
+		let oFForm = $('#' + fieldForms[i]);
+		if (oFForm[0] == undefined) {
+			alert('No se encontró el campo: ' + labelForms[i]);
+			return false;
+		}
+		let value = '';
+		switch (oFForm.prop('tagName')) {
+			case 'INPUT':
+				value = oFForm.val().trim();
+				break;
+			case 'SELECT':
+				value = oFForm.val();
+				break;
+		}
+		if (oFForm.prop('required') && value === '') {
+			alert('Falta asignar un valor en el campo: ' + labelForms[i]);
+			return false;
+		}
+
+		save_request[fieldForms[i]] = value;
+	}
+
+	disableWindow();
+	inntek_repository.Items.Save(save_request)
+		.then(HandleSaveFormResponse);
+}
+function HandleSaveFormResponse(response) {
+	if (response.Mensaje == null || response.success) {
+		alert('Se grabó con éxito el registro');
+		window.location.href = '/' + ControllerName + '/Index'
+	}
+	else {
+		enableWindow();
+		alert(response.error.title + '\n' + response.error.message);
+	}
+}
+function disableWindow() {
+	let fullscreen = $('#fullscreen')[0];
+	if (!fullscreen) {
+		fullscreen = document.createElement('DIV');
+		fullscreen.id = 'fullscreen';
+		fullscreen.className = 'fullscreen';
+		fullscreen.style.display = "none";
+		fullscreen.innerHTML = '<div class="spinner-border text-primary" role="status" style="margin-top: 105px;"><span class="visually-hidden">Loading...</span></div>';
+		document.body.appendChild(fullscreen);
+	}
+	fullscreen.style.display = '';
+}
+function enableWindow() {
+	let fullscreen = $('#fullscreen');
+	if (fullscreen.length > 0) {
+		fullscreen.css('display', 'none');
+	}
+}

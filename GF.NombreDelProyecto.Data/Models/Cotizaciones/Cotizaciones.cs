@@ -49,6 +49,44 @@ namespace GF.NombreDelProyecto.Data.Models.Cotizaciones
 
             return acciones;
         }
+        public ResultadoResponse Save(CotizacionesRequest request)
+        {
+            ResultadoResponse resultado = null; 
+            try
+            {
+                string query = "sp_servicios_inserta";
+                var query_values = new
+                {
+                    @Un_Id = 2,
+                    @IDSucursal = request.IDSucursal,
+                    @Tipo_Item = "S",
+                    @Tipo_Serv_COt = request.Tipo_Serv_COt,
+                    @IDCliente = request.Codigo,
+                    @id_unidad = request.CodigoUnidad,
+                    @Status_COt = 1,
+                    @Depto = "",
+                    @OT_Ref = "",
+                    @ReqTOT = 0,
+                    @ReqFactura = request.Requiere_factura,
+                    @Note = "",
+                    @UserId = 1,
+                    @Error = 0
+                };
+                resultado = _connection.QueryFirstOrDefault<ResultadoResponse>(query, query_values, commandType: CommandType.StoredProcedure);
+
+            }
+            catch (Exception exception)
+            {
+                repository.Exception(_connection, exception);
+                throw exception;
+            }
+            finally
+            {
+                //_connection?.Dispose();
+            }
+
+            return resultado;
+        }
 
         /*
         public CotizacionesResponse GetPermiso(int Id)
@@ -70,40 +108,6 @@ namespace GF.NombreDelProyecto.Data.Models.Cotizaciones
             }
 
             return accion;
-        }
-
-        public ResultadoResponse SavePermiso(CotizacionesRequest request)
-        {
-            ResultadoResponse resultado = null; ;
-            try
-            {
-                string query = "Sp_O_Eprm";
-                var query_values = new
-                {
-                    @Id_Permiso = request.Id,
-                    @Id_PermisoCategoria = request.Id_PermisoCategoria,
-                    @Nombre_Permiso = request.Nombre,
-                    @Descripcion_Permiso = request.Descripcion,
-                    @Vista_Permiso = request.Vista,
-                    @Controlador_Permiso = request.Controlador,
-                    @Log_Accion = request.Log_Accion,
-                    @Log_Quien = request.Log_Quien,
-                    Log_Donde = Log_Donde
-                };
-                resultado = _connection.QueryFirstOrDefault<ResultadoResponse>(query, query_values, commandType: CommandType.StoredProcedure);
-
-            }
-            catch (Exception exception)
-            {
-                repository.Exception(_connection, exception);
-                throw exception;
-            }
-            finally
-            {
-                //_connection?.Dispose();
-            }
-
-            return resultado;
         }
         */
     }

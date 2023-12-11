@@ -38,5 +38,13 @@ namespace GF.SistemaIntegralFransun.Web.Controllers
 
             return response;
         }
+
+        [Route("api/Cotizaciones/Save")]
+        [HttpGet]
+        [HttpPost]
+        public ResultadoResponse Save(CotizacionesRequest request)
+        {
+            return _context.Cotizaciones.Save(request);
+        }
     }
 }

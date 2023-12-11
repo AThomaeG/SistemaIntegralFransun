@@ -31,7 +31,11 @@
     var sucursal   = new Sucursales();
     var sucursales = new SelectList(sucursal.GetListado(), "id_sucursal", "sucursal");
 }
-
+<script>
+    var ControllerName = '@ControllerName';
+    var fieldForms = ['IDSucursal', 'Tipo_Serv_COt', 'CodigoUnidad', 'Codigo', 'Requiere_factura'];
+    var labelForms = ['Sucursal', 'Tipo', 'Unidad', 'Cliente', 'Requiere factura'];
+</script>
 @section Actions {
     <div id="actions_bar" class="container">
         <div class="row">
@@ -48,7 +52,7 @@
             </div>
             <div class="col-8">
                 <div class="d-flex justify-content-end align-items-center gap-3 p-2">
-                    <button title="Agregar cotización" onclick="window.location.href = '/Cotizaciones/Add'" name="Agregarcotización" class="btn btn-nav-option" type="button">
+                    <button title="Guardar cotización" onclick="gotoSave();" name="AgregarCotizacion" class="btn btn-nav-option" type="button">
                         <svg class="bi" xmlns="http://www.w3.org/2000/svg" fill="currentColor" aria-hidden="true" focusable="false" role="image" viewBox="0 0 16 16" style="width: 16px;">
                             <path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0zM8.5 4.5a.5.5 0 0 0-1 0v3h-3a.5.5 0 0 0 0 1h3v3a.5.5 0 0 0 1 0v-3h3a.5.5 0 0 0 0-1h-3v-3z"></path>
                         </svg>
@@ -214,7 +218,7 @@
                                 </div>
                                 <div class="form-group col-md-3">
                                     <label for="Departamento">Sucursal *</label>
-                                    @Html.DropDownListFor(model => model.IDSucursal, (SelectList)sucursales, "Seleccione una sucursal", new { @class = "form-select form-select-sm" })
+                                    @Html.DropDownListFor(model => model.IDSucursal, (SelectList)sucursales, "Seleccione una sucursal", new { @class = "form-select form-select-sm", required = "required" })
                                 </div>
                                 <div class="form-group col-md-3">
                                     <label for="Tipo">
@@ -222,7 +226,7 @@
                                             <path d="M2 1a1 1 0 0 0-1 1v4.586a1 1 0 0 0 .293.707l7 7a1 1 0 0 0 1.414 0l4.586-4.586a1 1 0 0 0 0-1.414l-7-7A1 1 0 0 0 6.586 1zm4 3.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0" />
                                         </svg> Tipo *
                                     </label>
-                                    @Html.DropDownListFor(model => model.Tipo_Serv_COt, (SelectList)tiposServ, "Seleccione un tipo", new { @class = "form-select form-select-sm" })
+                                    @Html.DropDownListFor(model => model.Tipo_Serv_COt, (SelectList)tiposServ, "Seleccione un tipo", new { @class = "form-select form-select-sm", required = "required" })
                                 </div>
                             </div>
 
@@ -289,7 +293,7 @@
                             <div class="form-group col-md-3">
                                 <label for="Requiere_factura">¿Requiere factura?</label>
                                 <select id="Requiere_factura" class="form-select form-select-sm" required>
-                                    <option selected>Selecciona una opción</option>
+                                    <option value='' selected>Selecciona una opción</option>
                                     <option value="1">Si</option>
                                     <option value="0">No</option>
                                 </select>
