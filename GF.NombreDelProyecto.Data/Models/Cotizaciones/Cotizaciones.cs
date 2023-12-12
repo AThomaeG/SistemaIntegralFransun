@@ -88,15 +88,14 @@ namespace GF.NombreDelProyecto.Data.Models.Cotizaciones
             return resultado;
         }
 
-        /*
-        public CotizacionesResponse GetPermiso(int Id)
+        public CotizacionesResponse[] Get(int ? id)
         {
-            CotizacionesResponse accion = null;
+            CotizacionesResponse[] acciones = null;
 
             try
             {
-                string query = "SELECT * FROM [dbo].[V_Eprm] WHERE Id = @Id";
-                accion = _connection.QueryFirstOrDefault<CotizacionesResponse>(query, new { @Id = Id });
+                string query = "EXEC sp_servicios_listado 2, 0, '20230101', '20231201', 0"; //"select * from Cotizaciones_Mst";
+                acciones = _connection.Query<CotizacionesResponse>(query).ToArray();
             }
             catch (Exception exception)
             {
@@ -107,8 +106,7 @@ namespace GF.NombreDelProyecto.Data.Models.Cotizaciones
                 //_connection?.Dispose();
             }
 
-            return accion;
+            return acciones;
         }
-        */
     }
 }

@@ -1,0 +1,696 @@
+﻿@page
+@using GF.NombreDelProyecto.Data.Models.TipoServs;
+@using GF.NombreDelProyecto.Data.Models.Sucursales;
+@model GF.SistemaIntegralFransun.Web.Pages.Cotizaciones.EditModel
+@{
+    ViewData["Title"] = "Cotizaciones";
+    var claims = User.Identity as System.Security.Claims.ClaimsIdentity;
+    var ControllerName = "Cotizaciones";
+    
+    var tipoServ  = new TipoServs();
+    var tiposServ = new SelectList(tipoServ.GetListado(), "Tipo_Serv", "Description");
+
+    var sucursal   = new Sucursales();
+    var sucursales = new SelectList(sucursal.GetListado(), "id_sucursal", "sucursal");
+}
+<script>
+    var ControllerName = '@ControllerName';
+    var fieldForms = ['IDSucursal', 'Tipo_Serv_COt', 'CodigoUnidad', 'Codigo', 'Requiere_factura'];
+    var labelForms = ['Sucursal', 'Tipo', 'Unidad', 'Cliente', 'Requiere factura'];
+</script>
+@section Actions {
+    <div id="actions_bar" class="container">
+        <div class="row">
+            <div class="col-4">
+                <div class="h-100 ps-1 d-flex align-items-center">
+                    <nav>
+                        <ol class="breadcrumb m-0">
+                            <li class="breadcrumb-item">Ventas</li>
+                            <li class="breadcrumb-item">Servicios</li>
+                            <li class="breadcrumb-item active" aria-current="page">Cotizaciones</li>
+                        </ol>
+                    </nav>
+                </div>
+            </div>
+            <div class="col-8">
+                <div class="d-flex justify-content-end align-items-center gap-3 p-2">
+                    <button title="Guardar cotización" onclick="gotoSave();" name="AgregarCotizacion" class="btn btn-nav-option" type="button">
+                        <svg class="bi" xmlns="http://www.w3.org/2000/svg" fill="currentColor" aria-hidden="true" focusable="false" role="image" viewBox="0 0 16 16" style="width: 16px;">
+                            <path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0zM8.5 4.5a.5.5 0 0 0-1 0v3h-3a.5.5 0 0 0 0 1h3v3a.5.5 0 0 0 1 0v-3h3a.5.5 0 0 0 0-1h-3v-3z"></path>
+                        </svg>
+                        <span class="d-none d-lg-inline-block ms-2">Guardar cotización</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+<script src="~/lib/vue/vue.global.prod.js"></script>
+<style>
+    #detalle, #actividades, #seguimiento, #resumen {
+        border-left: 1px solid #dee2e6;
+        border-right: 1px solid #dee2e6;
+        border-bottom: 1px solid #dee2e6;
+        padding: 1.5rem;
+        margin-right: 0;
+        margin-left: 0;
+        border-width: 1px;
+        border-bottom-left-radius: .25rem;
+        border-bottom-right-radius: .25rem;
+        font-size: 14px;
+    }
+
+    .btnBuscar {
+        padding: 3px 12px 3px 12px;
+        border-bottom-left-radius: 0px;
+        border-top-left-radius: 0px;
+    }
+
+    .labelH5 {
+        color: gray;
+    }
+
+    .hrH5 {
+        margin: 5px 0px 10px;
+    }
+
+    .input_readonly {
+        background-color: transparent !important;
+        border: none;
+        border-bottom: 1px solid silver;
+        border-radius: 0px;
+    }
+
+    .lbl_readonly {
+        margin-top: 4px;
+    }
+
+    .row_margin {
+        margin-bottom: 10px;
+    }
+
+    .lbl_costos_monto {
+        font-size: 13px;
+    }
+
+    .lbl_costos_desc {
+        padding-left: 10px;
+        font-size: 13px;
+    }
+
+    .text-right {
+        text-align: right;
+    }
+
+    .row_costo_total {
+        font-weight: bold;
+    }
+
+    .lbl_actividades {
+        font-weight: bold;
+    }
+
+    .table_actividades {
+        font-size: 13px;
+    }
+
+    .onoffswitch {
+        position: relative;
+        width: 45px;
+        -webkit-user-select: none;
+        -moz-user-select: none;
+        -ms-user-select: none;
+        display: inline-block;
+    }
+
+    .onoffswitch-checkbox {
+        display: none;
+    }
+
+    .onoffswitch-label {
+        display: block;
+        overflow: hidden;
+        cursor: pointer;
+        height: 26px;
+        padding: 0;
+        line-height: 26px;
+        border: 2px solid #E3E3E3;
+        border-radius: 26px !important;
+        background-color: #E0E0E0;
+        transition: background-color 0.3s ease-in;
+    }
+
+        .onoffswitch-label:before {
+            content: "";
+            display: block;
+            width: 26px;
+            margin: 0px;
+            background: #FFFFFF;
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            right: 22px;
+            border: 2px solid #E3E3E3;
+            border-radius: 26px !important;
+            transition: all 0.3s ease-in 0s;
+        }
+
+    .onoffswitch-checkbox:checked + .onoffswitch-label {
+        background-color: #2196F3;
+    }
+
+        .onoffswitch-checkbox:checked + .onoffswitch-label, .onoffswitch-checkbox:checked + .onoffswitch-label:before {
+            border-color: #2196F3;
+        }
+
+            .onoffswitch-checkbox:checked + .onoffswitch-label:before {
+                right: 0px;
+            }
+
+    table.table_actividades tbody > tr > th, table.table_actividades tbody > tr > td {
+        line-height: 26px;
+    }
+</style>
+<main v-cloak id="app" class="my-4">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-9">
+                <ul class="nav nav-tabs" id="tabGeneral" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="detalle-tab" data-bs-toggle="tab" data-bs-target="#detalle" type="button" role="tab" aria-controls="detalle" aria-selected="true">Detalles</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="actividades-tab" data-bs-toggle="tab" data-bs-target="#actividades" type="button" role="tab" aria-controls="actividades" aria-selected="false">Actividades y MO</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="seguimiento-tab" data-bs-toggle="tab" data-bs-target="#seguimiento" type="button" role="tab" aria-controls="seguimiento" aria-selected="false">Seguimiento</button>
+                    </li>
+                </ul>
+                <div class="tab-content" id="tabGeneralContent">
+                    <div class="tab-pane fade show active" id="detalle" role="tabpanel" aria-labelledby="detalle-tab">
+                        <div class="bd-example">
+                            <div class="row">
+                                <div class="form-group col-md-3">
+                                    <label for="Folio">Folio</label>
+                                    <input type="text" class="form-control form-control-sm" id="Folio" placeholder="Folio" readonly>
+                                </div>
+                                <div class="form-group col-md-3">
+                                    <label for="OT_Generada">OT Generada</label>
+                                    <input type="text" class="form-control form-control-sm" id="OT_Generada" placeholder="OT Generada" readonly>
+                                </div>
+                                <div class="form-group col-md-3">
+                                    <label for="Departamento">Sucursal *</label>
+                                    @Html.DropDownListFor(model => model.IDSucursal, (SelectList)sucursales, "Seleccione una sucursal", new { @class = "form-select form-select-sm", required = "required" })
+                                </div>
+                                <div class="form-group col-md-3">
+                                    <label for="Tipo">
+                                        <svg style="margin-top: -3px;" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-tag-fill" viewBox="0 0 16 16">
+                                            <path d="M2 1a1 1 0 0 0-1 1v4.586a1 1 0 0 0 .293.707l7 7a1 1 0 0 0 1.414 0l4.586-4.586a1 1 0 0 0 0-1.414l-7-7A1 1 0 0 0 6.586 1zm4 3.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0" />
+                                        </svg> Tipo *
+                                    </label>
+                                    @Html.DropDownListFor(model => model.Tipo_Serv_COt, (SelectList)tiposServ, "Seleccione un tipo", new { @class = "form-select form-select-sm", required = "required" })
+                                </div>
+                            </div>
+
+                            <br>
+
+                            <div class="row">
+                                <div class="form-group col-md-3">
+                                    <label for="CodigoUnidad">Código Unidad *</label>
+                                    <input type="text" class="form-control form-control-sm" id="CodigoUnidad" placeholder="Código Unidad" required readonly>
+                                </div>
+                                <div class="form-group col-md-3">
+                                    <label for="Unidad">
+                                        <svg style="margin-top: -3px;" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-truck" viewBox="0 0 16 16">
+                                            <path d="M0 3.5A1.5 1.5 0 0 1 1.5 2h9A1.5 1.5 0 0 1 12 3.5V5h1.02a1.5 1.5 0 0 1 1.17.563l1.481 1.85a1.5 1.5 0 0 1 .329.938V10.5a1.5 1.5 0 0 1-1.5 1.5H14a2 2 0 1 1-4 0H5a2 2 0 1 1-3.998-.085A1.5 1.5 0 0 1 0 10.5zm1.294 7.456A1.999 1.999 0 0 1 4.732 11h5.536a2.01 2.01 0 0 1 .732-.732V3.5a.5.5 0 0 0-.5-.5h-9a.5.5 0 0 0-.5.5v7a.5.5 0 0 0 .294.456M12 10a2 2 0 0 1 1.732 1h.768a.5.5 0 0 0 .5-.5V8.35a.5.5 0 0 0-.11-.312l-1.48-1.85A.5.5 0 0 0 13.02 6H12zm-9 1a1 1 0 1 0 0 2 1 1 0 0 0 0-2m9 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2" />
+                                        </svg> Unidad
+                                    </label>
+                                    <div class="input-group">
+                                        <input type="text" class="form-control form-control-sm" id="Unidad" placeholder="Unidad" required>
+                                        <div class="input-group-append">
+                                            <button class="btn btn-outline-secondary btnBuscar" type="button" controller="Unidades" showcols="id_unidad" setinputs="CodigoUnidad=id_unidad,Unidad=n_unidad,Num_economico=no_serie,VIN=n_modelo">Buscar</button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="form-group col-md-3">
+                                    <label for="Num_economico">Núm. económico</label>
+                                    <input type="text" class="form-control form-control-sm" id="Num_economico" placeholder="Núm. económico" readonly>
+                                </div>
+                                <div class="form-group col-md-3">
+                                    <label for="VIN">VIN</label>
+                                    <input type="text" class="form-control form-control-sm" id="VIN" placeholder="VIN" readonly>
+                                </div>
+                            </div>
+                        </div>
+
+                        <br>
+
+                        <h5>Datos del cliente</h5>
+                        <label class="labelH5">Información del cliente asignado a la unidad.</label>
+                        <hr class="hrH5">
+
+                        <div class="row">
+                            <div class="form-group col-md-3">
+                                <label for="Codigo">Código *</label>
+                                <input type="text" class="form-control form-control-sm" id="Codigo" placeholder="Código" required readonly>
+                            </div>
+                            <div class="form-group col-md-9">
+                                <label for="Cliente">Cliente</label>
+                                <div class="input-group">
+                                    <input type="text" class="form-control form-control-sm" id="Cliente" placeholder="Cliente">
+                                    <div class="input-group-append">
+                                        <button class="btn btn-outline-secondary btnBuscar" type="button" controller="Clientes" showcols="nombre" setinputs="Codigo=idCliente,Cliente=nombre">Buscar</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <br>
+
+                        <h5>Datos de facturación</h5>
+                        <label class="labelH5">Datos de la factura asociada a esta orden de trabajo.</label>
+                        <hr class="hrH5">
+
+                        <div class="row">
+                            <div class="form-group col-md-3">
+                                <label for="Requiere_factura">¿Requiere factura?</label>
+                                <select id="Requiere_factura" class="form-select form-select-sm" required>
+                                    <option value='' selected>Selecciona una opción</option>
+                                    <option value="1">Si</option>
+                                    <option value="0">No</option>
+                                </select>
+                            </div>
+                            <div class="form-group col-md-9">
+                                <label for="numero_factura">Número de factura</label>
+                                <input type="text" class="form-control form-control-sm" id="numero_factura" placeholder="Número de factura" readonly>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="tab-pane fade" id="actividades" role="tabpanel" aria-labelledby="actividades-tab">
+
+                        <div class="bd-example">
+
+                            <div class="row">
+                                <div class="form-group col-md-4" style="padding-left: 0px;">
+                                    <label class="lbl_readonly lbl_actividades">Actividades a realizar</label>
+                                </div>
+                                <div class="form-group col-md-8 text-end">
+                                    <button type="button" class="btn btn-outline-dark btn-sm" style="font-size: 13px;">
+                                        Agregar
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-plus-circle" viewBox="0 0 16 16">
+                                            <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16" />
+                                            <path d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4" />
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <table class="table table-sm table-hover table_actividades">
+                                    <thead>
+                                        <tr>
+                                            <th scope="col">Línea</th>
+                                            <th scope="col">Código</th>
+                                            <th scope="col">Actividad</th>
+                                            <th scope="col" class="text-end">Hrs Est</th>
+                                            <th scope="col" class="text-end">Precio/Hr</th>
+                                            <th scope="col" class="text-end">Descuento</th>
+                                            <th scope="col" class="text-end">Total Línea</th>
+                                            <th scope="col" class="text-center">Aceptado</th>
+                                            <th scope="col" class="text-center">Acciones</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <th scope="row">1</th>
+                                            <td>M-034</td>
+                                            <td>Afinación Mayor</td>
+                                            <td class="text-end">4</td>
+                                            <td class="text-end">550</td>
+                                            <td class="text-end">0</td>
+                                            <td class="text-end">2,200</td>
+                                            <td class="text-center">
+                                                <div class="onoffswitch">
+                                                    <input type="hidden" name="OrdenesComprasProductos[checkparts][orden_compra_producto]" value="0">
+                                                    <input type="checkbox" class="onoffswitch-checkbox" id="ordenescomprasproductos-checkparts-1"
+                                                           name="OrdenesComprasProductos[checkparts][orden_compra_producto]" value="1"
+                                                           onchange="" price_usd="orden_compra_producto"
+                                                           checkedX>
+                                                    <label id="label-ordenescomprasproductos-checkparts-1" class="onoffswitch-label" for="ordenescomprasproductos-checkparts-1"></label>
+                                                </div>
+                                            </td>
+                                            <td class="text-center">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-trash3-fill" viewBox="0 0 16 16">
+                                                    <path d="M11 1.5v1h3.5a.5.5 0 0 1 0 1h-.538l-.853 10.66A2 2 0 0 1 11.115 16h-6.23a2 2 0 0 1-1.994-1.84L2.038 3.5H1.5a.5.5 0 0 1 0-1H5v-1A1.5 1.5 0 0 1 6.5 0h3A1.5 1.5 0 0 1 11 1.5m-5 0v1h4v-1a.5.5 0 0 0-.5-.5h-3a.5.5 0 0 0-.5.5M4.5 5.029l.5 8.5a.5.5 0 1 0 .998-.06l-.5-8.5a.5.5 0 1 0-.998.06Zm6.53-.528a.5.5 0 0 0-.528.47l-.5 8.5a.5.5 0 0 0 .998.058l.5-8.5a.5.5 0 0 0-.47-.528ZM8 4.5a.5.5 0 0 0-.5.5v8.5a.5.5 0 0 0 1 0V5a.5.5 0 0 0-.5-.5" />
+                                                </svg>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <th scope="row">2</th>
+                                            <td>R-051</td>
+                                            <td>Revisión de frenos</td>
+                                            <td class="text-end">3</td>
+                                            <td class="text-end">550</td>
+                                            <td class="text-end">45</td>
+                                            <td class="text-end">1,650</td>
+                                            <td class="text-center">
+                                                <div class="onoffswitch">
+                                                    <input type="hidden" name="OrdenesComprasProductos[checkparts][orden_compra_producto]" value="0">
+                                                    <input type="checkbox" class="onoffswitch-checkbox" id="ordenescomprasproductos-checkparts-2"
+                                                           name="OrdenesComprasProductos[checkparts][orden_compra_producto]" value="1"
+                                                           onchange="" price_usd="orden_compra_producto"
+                                                           checkedX>
+                                                    <label id="label-ordenescomprasproductos-checkparts" class="onoffswitch-label" for="ordenescomprasproductos-checkparts-2"></label>
+                                                </div>
+                                            </td>
+                                            <td class="text-center">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-trash3-fill" viewBox="0 0 16 16">
+                                                    <path d="M11 1.5v1h3.5a.5.5 0 0 1 0 1h-.538l-.853 10.66A2 2 0 0 1 11.115 16h-6.23a2 2 0 0 1-1.994-1.84L2.038 3.5H1.5a.5.5 0 0 1 0-1H5v-1A1.5 1.5 0 0 1 6.5 0h3A1.5 1.5 0 0 1 11 1.5m-5 0v1h4v-1a.5.5 0 0 0-.5-.5h-3a.5.5 0 0 0-.5.5M4.5 5.029l.5 8.5a.5.5 0 1 0 .998-.06l-.5-8.5a.5.5 0 1 0-.998.06Zm6.53-.528a.5.5 0 0 0-.528.47l-.5 8.5a.5.5 0 0 0 .998.058l.5-8.5a.5.5 0 0 0-.47-.528ZM8 4.5a.5.5 0 0 0-.5.5v8.5a.5.5 0 0 0 1 0V5a.5.5 0 0 0-.5-.5" />
+                                                </svg>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <th scope="row">3</th>
+                                            <td>R-010</td>
+                                            <td>Cambio de aceite y filtro</td>
+                                            <td class="text-end">3</td>
+                                            <td class="text-end">550</td>
+                                            <td class="text-end">15</td>
+                                            <td class="text-end">1,650</td>
+                                            <td class="text-center">
+                                                <div class="onoffswitch">
+                                                    <input type="hidden" name="OrdenesComprasProductos[checkparts][orden_compra_producto]" value="0">
+                                                    <input type="checkbox" class="onoffswitch-checkbox" id="ordenescomprasproductos-checkparts-3"
+                                                           name="OrdenesComprasProductos[checkparts][orden_compra_producto]" value="1"
+                                                           onchange="" price_usd="orden_compra_producto"
+                                                           checkedX>
+                                                    <label id="label-ordenescomprasproductos-checkparts" class="onoffswitch-label" for="ordenescomprasproductos-checkparts-3"></label>
+                                                </div>
+                                            </td>
+                                            <td class="text-center">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-trash3-fill" viewBox="0 0 16 16">
+                                                    <path d="M11 1.5v1h3.5a.5.5 0 0 1 0 1h-.538l-.853 10.66A2 2 0 0 1 11.115 16h-6.23a2 2 0 0 1-1.994-1.84L2.038 3.5H1.5a.5.5 0 0 1 0-1H5v-1A1.5 1.5 0 0 1 6.5 0h3A1.5 1.5 0 0 1 11 1.5m-5 0v1h4v-1a.5.5 0 0 0-.5-.5h-3a.5.5 0 0 0-.5.5M4.5 5.029l.5 8.5a.5.5 0 1 0 .998-.06l-.5-8.5a.5.5 0 1 0-.998.06Zm6.53-.528a.5.5 0 0 0-.528.47l-.5 8.5a.5.5 0 0 0 .998.058l.5-8.5a.5.5 0 0 0-.47-.528ZM8 4.5a.5.5 0 0 0-.5.5v8.5a.5.5 0 0 0 1 0V5a.5.5 0 0 0-.5-.5" />
+                                                </svg>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <br>
+
+                            <div class="row">
+                                <div class="form-group col-md-4" style="padding-left: 0px;">
+                                    <label class="lbl_readonly lbl_actividades">Refacciones por actividad</label>
+                                </div>
+                                <div class="form-group col-md-8 text-end">
+                                    <button type="button" class="btn btn-outline-dark btn-sm" style="font-size: 13px;">
+                                        Agregar
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-plus-circle" viewBox="0 0 16 16">
+                                            <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16" />
+                                            <path d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4" />
+                                        </svg>
+                                    </button>
+                                    &nbsp;
+                                    <button type="button" class="btn btn-outline-dark btn-sm" style="font-size: 13px;">
+                                        Recordar
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-clock-history" viewBox="0 0 16 16">
+                                            <path d="M8.515 1.019A7 7 0 0 0 8 1V0a8 8 0 0 1 .589.022zm2.004.45a7.003 7.003 0 0 0-.985-.299l.219-.976c.383.086.76.2 1.126.342zm1.37.71a7.01 7.01 0 0 0-.439-.27l.493-.87a8.025 8.025 0 0 1 .979.654l-.615.789a6.996 6.996 0 0 0-.418-.302zm1.834 1.79a6.99 6.99 0 0 0-.653-.796l.724-.69c.27.285.52.59.747.91l-.818.576zm.744 1.352a7.08 7.08 0 0 0-.214-.468l.893-.45a7.976 7.976 0 0 1 .45 1.088l-.95.313a7.023 7.023 0 0 0-.179-.483m.53 2.507a6.991 6.991 0 0 0-.1-1.025l.985-.17c.067.386.106.778.116 1.17l-1 .025zm-.131 1.538c.033-.17.06-.339.081-.51l.993.123a7.957 7.957 0 0 1-.23 1.155l-.964-.267c.046-.165.086-.332.12-.501zm-.952 2.379c.184-.29.346-.594.486-.908l.914.405c-.16.36-.345.706-.555 1.038l-.845-.535m-.964 1.205c.122-.122.239-.248.35-.378l.758.653a8.073 8.073 0 0 1-.401.432l-.707-.707z" />
+                                            <path d="M8 1a7 7 0 1 0 4.95 11.95l.707.707A8.001 8.001 0 1 1 8 0z" />
+                                            <path d="M7.5 3a.5.5 0 0 1 .5.5v5.21l3.248 1.856a.5.5 0 0 1-.496.868l-3.5-2A.5.5 0 0 1 7 9V3.5a.5.5 0 0 1 .5-.5" />
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <table class="table table-sm table-hover table_actividades">
+                                    <thead>
+                                        <tr>
+                                            <th scope="col">Línea</th>
+                                            <th scope="col">Código</th>
+                                            <th scope="col">Refacción</th>
+                                            <th scope="col" class="text-end">Cantidad</th>
+                                            <th scope="col" class="text-center">Unidad</th>
+                                            <th scope="col" class="text-end">Precio Unit</th>
+                                            <th scope="col" class="text-end">Total Línea</th>
+                                            <th scope="col" class="text-center">Aceptado</th>
+                                            <th scope="col" class="text-center">Acciones</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <th scope="row">1</th>
+                                            <td>REF-032</td>
+                                            <td>Líquido de frenos</td>
+                                            <td class="text-end">4</td>
+                                            <td class="text-center">Litros</td>
+                                            <td class="text-end">550</td>
+                                            <td class="text-end">2,200</td>
+                                            <td class="text-center">
+                                                <div class="onoffswitch">
+                                                    <input type="hidden" name="OrdenesComprasProductos[checkparts][orden_compra_producto]" value="0">
+                                                    <input type="checkbox" class="onoffswitch-checkbox" id="ordenescomprasproductos-checkparts-4"
+                                                           name="OrdenesComprasProductos[checkparts][orden_compra_producto]" value="1"
+                                                           onchange="" price_usd="orden_compra_producto"
+                                                           checked>
+                                                    <label id="label-ordenescomprasproductos-checkparts" class="onoffswitch-label" for="ordenescomprasproductos-checkparts-4"></label>
+                                                </div>
+                                            </td>
+                                            <td class="text-center">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-trash3-fill" viewBox="0 0 16 16">
+                                                    <path d="M11 1.5v1h3.5a.5.5 0 0 1 0 1h-.538l-.853 10.66A2 2 0 0 1 11.115 16h-6.23a2 2 0 0 1-1.994-1.84L2.038 3.5H1.5a.5.5 0 0 1 0-1H5v-1A1.5 1.5 0 0 1 6.5 0h3A1.5 1.5 0 0 1 11 1.5m-5 0v1h4v-1a.5.5 0 0 0-.5-.5h-3a.5.5 0 0 0-.5.5M4.5 5.029l.5 8.5a.5.5 0 1 0 .998-.06l-.5-8.5a.5.5 0 1 0-.998.06Zm6.53-.528a.5.5 0 0 0-.528.47l-.5 8.5a.5.5 0 0 0 .998.058l.5-8.5a.5.5 0 0 0-.47-.528ZM8 4.5a.5.5 0 0 0-.5.5v8.5a.5.5 0 0 0 1 0V5a.5.5 0 0 0-.5-.5" />
+                                                </svg>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <th scope="row">2</th>
+                                            <td>REF-102</td>
+                                            <td>Balatas</td>
+                                            <td class="text-end">3</td>
+                                            <td class="text-center">Pieza</td>
+                                            <td class="text-end">45</td>
+                                            <td class="text-end">1,650</td>
+                                            <td class="text-center">
+                                                <div class="onoffswitch">
+                                                    <input type="hidden" name="OrdenesComprasProductos[checkparts][orden_compra_producto]" value="0">
+                                                    <input type="checkbox" class="onoffswitch-checkbox" id="ordenescomprasproductos-checkparts-5"
+                                                           name="OrdenesComprasProductos[checkparts][orden_compra_producto]" value="1"
+                                                           onchange="" price_usd="orden_compra_producto"
+                                                           checkedX>
+                                                    <label id="label-ordenescomprasproductos-checkparts" class="onoffswitch-label" for="ordenescomprasproductos-checkparts-5"></label>
+                                                </div>
+                                            </td>
+                                            <td class="text-center">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-trash3-fill" viewBox="0 0 16 16">
+                                                    <path d="M11 1.5v1h3.5a.5.5 0 0 1 0 1h-.538l-.853 10.66A2 2 0 0 1 11.115 16h-6.23a2 2 0 0 1-1.994-1.84L2.038 3.5H1.5a.5.5 0 0 1 0-1H5v-1A1.5 1.5 0 0 1 6.5 0h3A1.5 1.5 0 0 1 11 1.5m-5 0v1h4v-1a.5.5 0 0 0-.5-.5h-3a.5.5 0 0 0-.5.5M4.5 5.029l.5 8.5a.5.5 0 1 0 .998-.06l-.5-8.5a.5.5 0 1 0-.998.06Zm6.53-.528a.5.5 0 0 0-.528.47l-.5 8.5a.5.5 0 0 0 .998.058l.5-8.5a.5.5 0 0 0-.47-.528ZM8 4.5a.5.5 0 0 0-.5.5v8.5a.5.5 0 0 0 1 0V5a.5.5 0 0 0-.5-.5" />
+                                                </svg>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <th scope="row">3</th>
+                                            <td>REF-012</td>
+                                            <td>Arandelas</td>
+                                            <td class="text-end">2</td>
+                                            <td class="text-center">Pieza</td>
+                                            <td class="text-end">550</td>
+                                            <td class="text-end">1,650</td>
+                                            <td class="text-center">
+                                                <div class="onoffswitch">
+                                                    <input type="hidden" name="OrdenesComprasProductos[checkparts][orden_compra_producto]" value="0">
+                                                    <input type="checkbox" class="onoffswitch-checkbox" id="ordenescomprasproductos-checkparts-6"
+                                                           name="OrdenesComprasProductos[checkparts][orden_compra_producto]" value="1"
+                                                           onchange="" price_usd="orden_compra_producto"
+                                                           checkedX>
+                                                    <label id="label-ordenescomprasproductos-checkparts" class="onoffswitch-label" for="ordenescomprasproductos-checkparts-6"></label>
+                                                </div>
+                                            </td>
+                                            <td class="text-center">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-trash3-fill" viewBox="0 0 16 16">
+                                                    <path d="M11 1.5v1h3.5a.5.5 0 0 1 0 1h-.538l-.853 10.66A2 2 0 0 1 11.115 16h-6.23a2 2 0 0 1-1.994-1.84L2.038 3.5H1.5a.5.5 0 0 1 0-1H5v-1A1.5 1.5 0 0 1 6.5 0h3A1.5 1.5 0 0 1 11 1.5m-5 0v1h4v-1a.5.5 0 0 0-.5-.5h-3a.5.5 0 0 0-.5.5M4.5 5.029l.5 8.5a.5.5 0 1 0 .998-.06l-.5-8.5a.5.5 0 1 0-.998.06Zm6.53-.528a.5.5 0 0 0-.528.47l-.5 8.5a.5.5 0 0 0 .998.058l.5-8.5a.5.5 0 0 0-.47-.528ZM8 4.5a.5.5 0 0 0-.5.5v8.5a.5.5 0 0 0 1 0V5a.5.5 0 0 0-.5-.5" />
+                                                </svg>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tab-pane fade" id="seguimiento" role="tabpanel" aria-labelledby="seguimiento-tab">
+
+                        <div class="bd-example">
+                            <div class="row">
+                                <div class="form-group col-md-1">
+                                    &nbsp;
+                                </div>
+                                <div class="form-group col-md-4">
+                                    <label for="Fecha_creacion_seguimiento" class="lbl_readonly">Fecha de Creación</label>
+                                </div>
+                                <div class="form-group col-md-3">
+                                    <input type="text" class="form-control form-control-sm input_readonly" id="Fecha_creacion_seguimiento" placeholderx="Fecha de Creación" readonly>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="form-group col-md-1">
+                                    &nbsp;
+                                </div>
+                                <div class="form-group col-md-4">
+                                    <label for="Fecha_envio_cliente_seguimiento" class="lbl_readonly">Fecha de Envío al Cliente</label>
+                                </div>
+                                <div class="form-group col-md-3">
+                                    <input type="text" class="form-control form-control-sm input_readonly" id="Fecha_envio_cliente_seguimiento" placeholderx="Fecha de Envío al Cliente" readonly>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="form-group col-md-1">
+                                    &nbsp;
+                                </div>
+                                <div class="form-group col-md-4">
+                                    <label for="Fecha_aceptacion_cliente_seguimiento" class="lbl_readonly">Fecha de Aceptación del Cliente</label>
+                                </div>
+                                <div class="form-group col-md-3">
+                                    <input type="text" class="form-control form-control-sm input_readonly" id="Fecha_aceptacion_cliente_seguimiento" placeholderx="Fecha de Aceptación del Cliente" readonly>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="form-group col-md-1">
+                                    &nbsp;
+                                </div>
+                                <div class="form-group col-md-4">
+                                    <label for="Fecha_aprobacion_area_credito_seguimiento" class="lbl_readonly">Fecha de Aprobación del Área de Crédito</label>
+                                </div>
+                                <div class="form-group col-md-3">
+                                    <input type="text" class="form-control form-control-sm input_readonly" id="Fecha_aprobacion_area_credito_seguimiento" placeholderx="Fecha de Aprobación del Área de Crédito" readonly>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="form-group col-md-1">
+                                    &nbsp;
+                                </div>
+                                <div class="form-group col-md-4">
+                                    <label for="Fecha_facturacion_seguimiento" class="lbl_readonly">Fecha de Facturación</label>
+                                </div>
+                                <div class="form-group col-md-3">
+                                    <input type="text" class="form-control form-control-sm input_readonly" id="Fecha_facturacion_seguimiento" placeholderx="Fecha de Facturación" readonly>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <ul class="nav nav-tabs" id="tabResumen" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="resumen-tab" data-bs-toggle="tab" data-bs-target="#resumen" type="button" role="tab" aria-controls="resumen" aria-selected="true">Resumen y referencias</button>
+                    </li>
+                </ul>
+
+                <div class="tab-content" id="tabResumenContent">
+                    <div class="tab-pane fade show active" id="resumen" role="tabpanel" aria-labelledby="resumen-tab">
+                        <div class="bd-example">
+
+                            <div class="row row_margin">
+                                <div class="form-group col-md-4">
+                                    <label for="Cotizacion_resumen" class="lbl_readonly">Cotización</label>
+                                </div>
+                                <div class="form-group col-md-8">
+                                    <input type="text" class="form-control form-control-sm input_readonly" id="Cotizacion_resumen" placeholder="Cotización" readonly>
+                                </div>
+                            </div>
+
+                            <div class="row row_margin">
+                                <div class="form-group col-md-4">
+                                    <label for="Unidad_resumen" class="lbl_readonly">Unidad</label>
+                                </div>
+                                <div class="form-group col-md-8">
+                                    <input type="text" class="form-control form-control-sm input_readonly" id="Unidad_resumen" placeholder="Unidad" readonly>
+                                </div>
+                            </div>
+
+                            <div class="row row_margin">
+                                <div class="form-group col-md-4">
+                                    <label for="Tipo_resumen" class="lbl_readonly">Tipo</label>
+                                </div>
+                                <div class="form-group col-md-8">
+                                    <input type="text" class="form-control form-control-sm input_readonly" id="Tipo_resumen" placeholder="Tipo" readonly>
+                                </div>
+                            </div>
+
+                            <div class="row row_margin">
+                                <div class="form-group col-md-4">
+                                    <label for="Cliente_resumen" class="lbl_readonly">Cliente</label>
+                                </div>
+                                <div class="form-group col-md-8">
+                                    <input type="text" class="form-control form-control-sm input_readonly" id="Cliente_resumen" placeholder="Cliente" readonly>
+                                </div>
+                            </div>
+
+                            <br>
+
+                            <div class="row row_margin">
+                                <div class="form-group col-md-12">
+                                    <label class="lbl_readonly" style="font-weight: bold;">Total de costos</label>
+                                </div>
+                            </div>
+
+                            <!--
+                            <div class="row">
+                                <div class="form-group col-md-7">
+                                    <label class="lbl_costos_desc">Mano de Obra</label>
+                                </div>
+                                <div class="form-group col-md-5 text-right">
+                                    <label class="lbl_costos_monto">260,525 MXN</label>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <div class="form-group col-md-7">
+                                    <label class="lbl_costos_desc">Refacciones y Consumibles</label>
+                                </div>
+                                <div class="form-group col-md-5 text-right">
+                                    <label class="lbl_costos_monto">10,525 MXN</label>
+                                </div>
+                            </div>
+
+                            <div class="row row_margin">
+                                <div class="form-group col-md-7">
+                                    <label class="lbl_costos_desc">Servicios Externo</label>
+                                </div>
+                                <div class="form-group col-md-5 text-right">
+                                    <label class="lbl_costos_monto">1,800 MXN</label>
+                                </div>
+                            </div>
+                            -->
+
+                            <div class="row row_margin row_costo_total">
+                                <div class="form-group col-md-7">
+                                    <label class="lbl_costos_desc">Costo Total</label>
+                                </div>
+                                <div class="form-group col-md-5 text-right">
+                                    <label class="lbl_costos_monto">0 MXN</label>
+                                </div>
+                            </div>
+
+                            <br>
+
+                            <div class="row">
+                                <div class="form-group col-md-12">
+                                    <label class="lbl_readonly" style="font-weight: bold; text-align: center;">Fecha de último cambio de estatus: <span id="Fecha_ultimo_estatus"><!--14/Sep/2023--></span></label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
