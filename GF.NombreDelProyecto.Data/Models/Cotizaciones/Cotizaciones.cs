@@ -18,10 +18,12 @@ namespace GF.NombreDelProyecto.Data.Models.Cotizaciones
         string Log_Donde = Dns.GetHostName();
         private readonly ComunesRepository repository;
         private readonly SqlConnection _connection;
+        public SqlConnection pConnection;
 
         public Cotizaciones(SqlConnection connection)
         {
             _connection = connection;
+            pConnection = connection;
         }
 
         public Cotizaciones()
@@ -88,14 +90,30 @@ namespace GF.NombreDelProyecto.Data.Models.Cotizaciones
             return resultado;
         }
 
-        public CotizacionesResponse[] Get(int ? id)
+        private SqlConnection GetConnection()
         {
-            CotizacionesResponse[] acciones = null;
+            if (pConnection == null)
+            {
+                pConnection = new SqlConnection("Data Source=ITFSERWEBPROD1\\SQLPROD22;Initial Catalog=DB_SUNITGF;User ID=desarrolloext;Password=D12345E;TrustServerCertificate=True;");
+
+                if (pConnection.State != System.Data.ConnectionState.Open)
+                {
+                    pConnection.Open();
+                }
+            }
+
+            return pConnection;
+        }
+
+        public CotizacionesGet Get(int ? Un_id, int ? Nofolio)
+        {
+            SqlConnection _connection = this.GetConnection();
+            CotizacionesGet cotizacion = null;
 
             try
             {
-                string query = "EXEC sp_servicios_listado 2, 0, '20230101', '20231201', 0"; //"select * from Cotizaciones_Mst";
-                acciones = _connection.Query<CotizacionesResponse>(query).ToArray();
+                string query = "EXEC sp_servicios_obtiene "+ Un_id+", "+Nofolio;
+                cotizacion = _connection.Query<CotizacionesGet>(query).First();
             }
             catch (Exception exception)
             {
@@ -106,7 +124,29 @@ namespace GF.NombreDelProyecto.Data.Models.Cotizaciones
                 //_connection?.Dispose();
             }
 
-            return acciones;
+            return cotizacion;
+        }
+
+        public CotizacionesActividades[] GetActividades(int? Un_id, int? Nofolio)
+        {
+            SqlConnection _connection = this.GetConnection();
+            CotizacionesActividades[] actividades = null;
+
+            try
+            {
+                string query = "EXEC sp_servicios_actividad_listado " + Un_id + ", " + Nofolio;
+                actividades = _connection.Query<CotizacionesActividades>(query).ToArray();
+            }
+            catch (Exception exception)
+            {
+                throw exception;
+            }
+            finally
+            {
+                //_connection?.Dispose();
+            }
+
+            return actividades;
         }
     }
 }

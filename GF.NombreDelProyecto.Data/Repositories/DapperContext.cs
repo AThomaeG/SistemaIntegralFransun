@@ -3,8 +3,10 @@ using Microsoft.Extensions.Configuration;
 
 namespace GF.NombreDelProyecto.Data.Repositories
 {
+    using GF.NombreDelProyecto.Data.Models.Actividades;
     using GF.NombreDelProyecto.Data.Models.Clientes;
     using GF.NombreDelProyecto.Data.Models.Cotizaciones;
+    using GF.NombreDelProyecto.Data.Models.Refacciones;
     using GF.NombreDelProyecto.Data.Models.TipoServs;
     using GF.NombreDelProyecto.Data.Models.Unidades;
 
@@ -79,6 +81,20 @@ namespace GF.NombreDelProyecto.Data.Repositories
         public Unidades Unidades
         {
             get { return _unidades ??= new Unidades(Connection); }
+        }
+
+        // Actividades
+        private Actividades _actividades;
+        public Actividades Actividades
+        {
+            get { return _actividades ??= new Actividades(Connection); }
+        }
+
+        // Refacciones
+        private Refacciones _refacciones;
+        public Refacciones Refacciones
+        {
+            get { return _refacciones ??= new Refacciones(Connection); }
         }
 
         // TipoServs 

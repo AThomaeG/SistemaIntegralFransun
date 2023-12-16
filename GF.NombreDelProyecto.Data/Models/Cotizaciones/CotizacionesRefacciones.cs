@@ -1,0 +1,27 @@
+﻿using GF.NombreDelProyecto.Data.Models.Cotizaciones;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace GF.NombreDelProyecto.Data.Models.Cotizaciones
+{
+    public class CotizacionesRefacciones
+    {
+        public int? Folio_COt { get; set; }
+        public int? un_id { get; set; }
+        public int? line_num { get; set; }
+        public int? line_num_ref { get; set; }        
+        public string? codigorefaccion { get; set; }
+        public string? refaccion { get; set; }
+        public string? Unity { get; set; }
+        public string? notas { get; set; }
+        public decimal? cantidad { get; set; }
+        public decimal? precioxuni { get; set; }
+        public decimal? subtotal { get; set; }
+        public decimal? descuento { get; set; }
+        public decimal? total { get; set; }
+        public int? aceptado { get; set; }
+    }
+}

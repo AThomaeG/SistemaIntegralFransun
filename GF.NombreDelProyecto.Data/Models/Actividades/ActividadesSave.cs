@@ -1,0 +1,22 @@
+﻿using GF.NombreDelProyecto.Data.Models.Actividades;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace GF.NombreDelProyecto.Data.Models.Actividades
+{
+    public class ActividadesSave
+    {
+        public int? Un_Id { get; set; }
+        public int? Folio_Cot { get; set; }
+        public int? Line_Num { get; set; }
+        public string? Item_id { get; set; }
+        public decimal? quantity { get; set; }
+        public decimal? unitPrice { get; set; }
+        public decimal? discount { get; set; }
+        public string? notes { get; set; }
+        public int? aceptado { get; set; }
+    }
+}

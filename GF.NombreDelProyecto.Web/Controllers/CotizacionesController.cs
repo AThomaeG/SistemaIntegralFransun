@@ -10,6 +10,9 @@ namespace GF.SistemaIntegralFransun.Web.Controllers
     using GF.NombreDelProyecto.Data.Models.TipoServs;
     using GF.NombreDelProyecto.Data.Models.Permisos;
     using GF.NombreDelProyecto.Web.Pages.Cotizaciones;
+    using Microsoft.AspNetCore.Mvc.ViewFeatures;
+    using GF.NombreDelProyecto.Web.Pages.Roles;
+    using Microsoft.AspNetCore.Mvc.RazorPages;
 
     public class CotizacionesController : ControllerBase
     {
@@ -48,22 +51,5 @@ namespace GF.SistemaIntegralFransun.Web.Controllers
         {
             return _context.Cotizaciones.Save(request);
         }
-
-        /*
-        [HttpGet]
-        public Task<object> Edit(int ? id)
-        {
-            if (id == null) {
-                return NotFound();
-            }
-
-            var cotizacion = _context.Cotizaciones.Get(id);
-            if (cotizacion == null) {
-                return NotFound();
-            }
-
-            return View(cotizacion);
-        }
-        */
     }
 }

@@ -316,4 +316,16 @@ class UtilsController {
 
 		return Requests('POST', this.Url + controller + "/Save", request);
 	}
+
+	Delete(request) {
+		let controller = request.controller;
+
+		return Requests('POST', this.Url + controller + "/Delete", request);
+	}
+
+	Accept(request) {
+		let controller = request.controller;
+
+		return Requests('POST', this.Url + controller + "/Accept", request);
+	}
 }

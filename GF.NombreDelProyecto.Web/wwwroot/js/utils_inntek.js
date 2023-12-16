@@ -1,4 +1,5 @@
 var inntek_repository;
+var modalActive = '';
 $(document).ready(function(){
 	inntek_repository = new Repository();
 
@@ -6,6 +7,10 @@ $(document).ready(function(){
 	$(".btnBuscar").on("click", function() {
 		gotoBuscar(this);
 	});
+
+	if (typeof OnStart !== 'undefined') {
+		OnStart();
+	}
 });
 
 function gotoBuscar(oBtn) {
@@ -15,14 +20,21 @@ function gotoBuscar(oBtn) {
 		let width     = oBtn.parentNode.parentElement.offsetWidth;
 		let position  = $(oBtn.parentNode.parentElement).position();
 		let height    = oBtn.parentNode.parentElement.offsetHeight;
+		let modalLeft = 0;
+		let modalTop  = 0;
+		if (oInput.id.indexOf('modal') === 0) {
+			modalLeft = parseInt($('#'+modalActive).find('.modal-dialog').css('margin-left'));
+			modalTop  = parseInt($('#'+modalActive).find('.modal-dialog').css('margin-top'))+63;
+			f2CompDiv.style.zIndex = parseInt($('#' + modalActive).css('z-index'))+1;
+		}
 		f2CompDiv.setAttribute('input-id', oInput.id);
 		f2CompDiv.setAttribute('input-value', oInput.value);
 		f2CompDiv.setAttribute('input-controller', oBtn.getAttribute('controller'));
 		f2CompDiv.setAttribute('input-set', oBtn.getAttribute('setinputs'));
 		f2CompDiv.setAttribute('input-showcols', oBtn.getAttribute('showcols'));
 		f2CompDiv.style.width = width+'px';
-		f2CompDiv.style.left  = position.left+'px';
-		f2CompDiv.style.top   = (position.top+height)+'px';
+		f2CompDiv.style.left  = (position.left+modalLeft)+'px';
+		f2CompDiv.style.top   = (position.top+height+modalTop)+'px';
 		f2CompDiv.style.display = '';
 		GetF2Listado(f2CompDiv);
 	}
@@ -40,6 +52,9 @@ function getF2CompDiv() {
 		f2CompDiv.style.display = "none";
 		f2CompDiv.style.height = "42px";
 		document.body.appendChild(f2CompDiv);
+	}
+	else {
+		f2CompDiv.style.zIndex = '10';
 	}
 
 	f2CompDiv.innerHTML = '<button type="button" class="list-group-item list-group-item-action list-group-item-loading">Buscando... <div class="spinner"></div></button>';
@@ -67,7 +82,6 @@ function HandleF2ListadoResponse(response) {
 	let f2CompDiv = $('#f2CompDiv')[0];
 	if (f2CompDiv) {
 		if (response.success) {
-			let f2CompDiv = getF2CompDiv();
 			let inputId    = f2CompDiv.getAttribute('input-id');
 			let sLike      = f2CompDiv.getAttribute('input-value');
 			let controller = f2CompDiv.getAttribute('input-controller');
@@ -197,7 +211,23 @@ function HandleSaveFormResponse(response) {
 		alert(response.error.title + '\n' + response.error.message);
 	}
 }
-function disableWindow() {
+function gotoSaveModal(save_request, HandleSaveModalResponse) {
+	disableWindow(true);
+	inntek_repository.Items.Save(save_request)
+		.then(HandleSaveModalResponse);
+}
+function gotoDelete(delete_request, HandleDeleteResponse) {
+	disableWindow();
+	inntek_repository.Items.Delete(delete_request)
+		.then(HandleDeleteResponse);
+}
+function gotoAccept(accept_request, HandleAcceptResponse) {
+	disableWindow();
+	inntek_repository.Items.Accept(accept_request)
+		.then(HandleAcceptResponse);
+}
+function disableWindow(checkModal) {
+	if (checkModal == undefined) { checkModal = false; }
 	let fullscreen = $('#fullscreen')[0];
 	if (!fullscreen) {
 		fullscreen = document.createElement('DIV');
@@ -207,6 +237,10 @@ function disableWindow() {
 		fullscreen.innerHTML = '<div class="spinner-border text-primary" role="status" style="margin-top: 105px;"><span class="visually-hidden">Loading...</span></div>';
 		document.body.appendChild(fullscreen);
 	}
+	fullscreen.style.zIndex = 35;
+	if (checkModal) {
+		fullscreen.style.zIndex = parseInt($('#' + modalActive).css('z-index')) + 1
+	}
 	fullscreen.style.display = '';
 }
 function enableWindow() {
@@ -214,4 +248,36 @@ function enableWindow() {
 	if (fullscreen.length > 0) {
 		fullscreen.css('display', 'none');
 	}
+}
+function OnlyNumbers(e) {
+	e = (window.event) ? window.event : e;
+	let key = (e.keyCode == 0) ? e.which : e.keyCode;	//codigo de tecla.
+	let c = Chr(key);
+	if ('0123456789'.indexOf(c) == -1) {
+		e.keyCode = 0;
+		if (typeof (e.preventDefault) != 'undefined') {
+			e.preventDefault();
+		}
+		if (typeof (e.stopPropagation) != 'undefined') {
+			e.stopPropagation();
+		}
+	}
+}
+function OnlyFloat(e, objInput) {
+	e = (window.event) ? window.event : e;
+	let key = (e.keyCode == 0) ? e.which : e.keyCode;	//codigo de tecla.
+	let c = Chr(key);
+	let val = $(objInput).val() + '';
+	if ('.0123456789'.indexOf(c) == -1 || (val.indexOf('.') != -1 && c == '.')) {
+		e.keyCode = 0;
+		if (typeof (e.preventDefault) != 'undefined') {
+			e.preventDefault();
+		}
+		if (typeof (e.stopPropagation) != 'undefined') {
+			e.stopPropagation();
+		}
+	}
+}
+function Chr(AsciiNum) {
+	return String.fromCharCode(AsciiNum)
 }
