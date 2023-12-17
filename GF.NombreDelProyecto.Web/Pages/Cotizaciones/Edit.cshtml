@@ -21,6 +21,16 @@
     var labelForms = ['Un_id', 'Nofolio', 'Sucursal', 'Tipo', 'Unidad', 'Cliente', 'Requiere factura'];
 
     function OnStart() {
+        let monto;
+        monto = formatNumber(@Model.Monto_Mo, "#,##0.00");
+        $("#lbl_monto_mo").html(monto+' MXN');
+        monto = formatNumber(@Model.Monto_Ref, "#,##0.00");
+        $("#lbl_monto_ref").html(monto+' MXN');
+        monto = formatNumber(@Model.Serv_Ext, "#,##0.00");
+        $("#lbl_monto_serv_ext").html(monto+' MXN');
+        monto = formatNumber(@Model.Total, "#,##0.00");
+        $("#lbl_monto_total").html(monto + ' MXN');
+
         FillActividades();
     }
 
@@ -39,10 +49,10 @@
         aHTML.push('  <th scope="row" >' + i + '</th>');
         aHTML.push('  <td><a href="#" onclick="editActividad(' + i + ', ' + actividad.line_num + ');">' + actividad.codigo + '</a></td>');
         aHTML.push('  <td>' + actividad.nombreactividad + '</td>');
-        aHTML.push('  <td class="text-end" >' + actividad.ctdhoras + '</td>');
-        aHTML.push('  <td class="text-end" >' + actividad.precioxhr + '</td>');
-        aHTML.push('  <td class="text-end" >' + actividad.descuento + '</td>');
-        aHTML.push('  <td class="text-end" >' + actividad.total + '</td>');
+        aHTML.push('  <td class="text-end" >' + formatNumber(actividad.ctdhoras, "#,##0") + '</td>');
+        aHTML.push('  <td class="text-end" >' + formatNumber(actividad.precioxhr, "#,##0.00") + '</td>');
+        aHTML.push('  <td class="text-end" >' + formatNumber(actividad.descuento, "#,##0.00") + '</td>');
+        aHTML.push('  <td class="text-end" >' + formatNumber(actividad.total, "#,##0.00") + '</td>');
         aHTML.push('  <td class="text-center" >');
         aHTML.push('     <div class="onoffswitch" >');
         aHTML.push('       <input type="hidden" name="actividad_' + actividad.line_num + '" value="0" > ');
@@ -776,7 +786,7 @@
                                     <label class="lbl_costos_desc">Mano de Obra</label>
                                 </div>
                                 <div class="form-group col-md-5 text-right">
-                                    <label class="lbl_costos_monto">@Model.Monto_Mo MXN</label>
+                                    <label id="lbl_monto_mo" class="lbl_costos_monto">@Model.Monto_Mo MXN</label>
                                 </div>
                             </div>
 
@@ -785,7 +795,7 @@
                                     <label class="lbl_costos_desc">Refacciones y Consumibles</label>
                                 </div>
                                 <div class="form-group col-md-5 text-right">
-                                    <label class="lbl_costos_monto">@Model.Monto_Ref MXN</label>
+                                    <label id="lbl_monto_ref" class="lbl_costos_monto">@Model.Monto_Ref MXN</label>
                                 </div>
                             </div>
 
@@ -794,7 +804,7 @@
                                     <label class="lbl_costos_desc">Servicios Externo</label>
                                 </div>
                                 <div class="form-group col-md-5 text-right">
-                                    <label class="lbl_costos_monto">@Model.Serv_Ext MXN</label>
+                                    <label id="lbl_monto_serv_ext" class="lbl_costos_monto">@Model.Serv_Ext MXN</label>
                                 </div>
                             </div>
 
@@ -803,7 +813,7 @@
                                     <label class="lbl_costos_desc">Costo Total</label>
                                 </div>
                                 <div class="form-group col-md-5 text-right">
-                                    <label class="lbl_costos_monto">@Model.Total MXN</label>
+                                    <label id="lbl_monto_total" class="lbl_costos_monto">@Model.Total MXN</label>
                                 </div>
                             </div>
 
