@@ -8,6 +8,7 @@ namespace GF.SistemaIntegralFransun.Web.Controllers
     using GF.NombreDelProyecto.Data.Models.Refacciones;
     using Microsoft.AspNetCore.Mvc.Rendering;
     using GF.NombreDelProyecto.Data.Models.TipoServs;
+    using GF.NombreDelProyecto.Data.Models.Cotizaciones;
 
     public class RefaccionesController : ControllerBase
     {
@@ -37,6 +38,30 @@ namespace GF.SistemaIntegralFransun.Web.Controllers
             }
 
             return response;
+        }
+
+        [Route("api/Refacciones/Save")]
+        [HttpGet]
+        [HttpPost]
+        public CotizacionesRefacciones Save(RefaccionesSave request)
+        {
+            return _context.Refacciones.Save(request);
+        }
+
+        [Route("api/Refacciones/Delete")]
+        [HttpGet]
+        [HttpPost]
+        public RefaccionesSave Delete(RefaccionesSave request)
+        {
+            return _context.Refacciones.Delete(request);
+        }
+
+        [Route("api/Refacciones/Accept")]
+        [HttpGet]
+        [HttpPost]
+        public RefaccionesSave Accept(RefaccionesSave request)
+        {
+            return _context.Refacciones.Accept(request);
         }
     }
 }

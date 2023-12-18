@@ -148,5 +148,27 @@ namespace GF.NombreDelProyecto.Data.Models.Cotizaciones
 
             return actividades;
         }
+
+        public CotizacionesRefacciones[] GetRefacciones(int? Un_id, int? Nofolio)
+        {
+            SqlConnection _connection = this.GetConnection();
+            CotizacionesRefacciones[] refacciones = null;
+
+            try
+            {
+                string query = "EXEC sp_servicios_actividad_refa_listado " + Un_id + ", " + Nofolio;
+                refacciones = _connection.Query<CotizacionesRefacciones>(query).ToArray();
+            }
+            catch (Exception exception)
+            {
+                throw exception;
+            }
+            finally
+            {
+                //_connection?.Dispose();
+            }
+
+            return refacciones;
+        }
     }
 }

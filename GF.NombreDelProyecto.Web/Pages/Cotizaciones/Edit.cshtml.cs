@@ -38,6 +38,7 @@ namespace GF.SistemaIntegralFransun.Web.Pages.Cotizaciones
         public int? ReqFactura { get; set; }
         public string? Factura { get; set; }
         public CotizacionesActividades[]? actividades { get; set; }
+        public CotizacionesRefacciones[]? refacciones { get; set; }
 
         public async Task<IActionResult> OnGetAsync(int id)
         {
@@ -68,6 +69,7 @@ namespace GF.SistemaIntegralFransun.Web.Pages.Cotizaciones
             this.Factura = cotizacion.Factura;
 
             this.actividades = oCotizacion.GetActividades(this.Un_id, this.Nofolio);
+            this.refacciones = oCotizacion.GetRefacciones(this.Un_id, this.Nofolio);
 
             return Page();
         }
