@@ -1,10 +1,13 @@
 ﻿@page
+@using GF.NombreDelProyecto.Data.Models.Sucursales;
 @model GF.SistemaIntegralFransun.Web.Pages.Cotizaciones.IndexModel
 @{
     ViewData["Title"] = "Cotizaciones";
+    var ControllerName = "Cotizaciones";
+    var sucursal = new Sucursales();
+    /*
     var claims = User.Identity as System.Security.Claims.ClaimsIdentity;
     var Id_Usuario = claims.FindFirst("Email").Value;
-    var ControllerName = "Cotizaciones";
     var nuevo = false;
     var eliminar = false;
     var editar = false;
@@ -20,6 +23,7 @@
     {
         editar = true;
     }
+    */
 }
 
 @section Actions {
@@ -139,10 +143,10 @@
                                         <th class="text-muted text-center" scope="col">Tipo</th>
                                         <th class="text-muted text-center" scope="col">Requiere TOT</th>
                                         <th class="text-muted" scope="col">Cliente</th>
-                                        <th class="text-muted text-center" scope="col">Monto MO</th>
-                                        <th class="text-muted" scope="col">Monto Ref</th>
-                                        <th class="text-muted" scope="col">Monto TOT</th>
-                                        <th class="text-muted" scope="col">Total</th>
+                                        <th class="text-muted" scope="col" style="text-align: right;">Monto MO</th>
+                                        <th class="text-muted" scope="col" style="text-align: right;">Monto Ref</th>
+                                        <th class="text-muted" scope="col" style="text-align: right;">Monto TOT</th>
+                                        <th class="text-muted" scope="col" style="text-align: right;">Total</th>
                                         <th class="text-muted text-center" scope="col">Estatus</th>
                                     </tr>
                                 </thead>
@@ -152,11 +156,11 @@
                                         <td class="text-center align-middle">{{item.unidad_nombrecorto}}</td>
                                         <td class="text-center align-middle" scope="row">{{item.clave_servicio}}</td>
                                         <td class="text-center align-middle" scope="row">{{item.requiere_tot}}</td>
-                                        <td class="text-right align-middle">{{item.cliente}}</td>
-                                        <td class="text-right align-middle">{{item.monto_mo}}</td>
-                                        <td class="text-right align-middle">{{item.monto_ref}}</td>
-                                        <td class="text-right align-middle">{{item.monto_tot}}</td>
-                                        <td class="text-right align-middle">{{item.total}}</td>
+                                        <td class="align-middle">{{item.cliente}}</td>
+                                        <td class="align-middle" style="text-align: right;">{{item.smonto_mo}}</td>
+                                        <td class="align-middle" style="text-align: right;">{{item.smonto_ref}}</td>
+                                        <td class="align-middle" style="text-align: right;">{{item.smonto_tot}}</td>
+                                        <td class="align-middle" style="text-align: right;">{{item.stotal}}</td>
                                         <td class="text-center align-middle">{{item.estatus}}</td>
                                     </tr>
                                 </tbody>
@@ -174,20 +178,30 @@
 @section scripts
     {
     <script>
+        var json_sucursales = @Json.Serialize(sucursal.GetListado());
 
         const repository = new Repository();
 
         /*  Generación de controladores */
         const WindowController = {
             data() {
+                let sucursalOptions = [];
+                sucursalOptions.push(
+                    { id: 0, name: 'Todas' },
+                );
+                for (let i in json_sucursales) {
+                    sucursalOptions.push(
+                        { id: json_sucursales[i].id_sucursal, name: json_sucursales[i].sucursal },
+                    );
+                }
                 return {
                     cards: [
                     ],
                     filter: {
-                        selectedStatusOptionId: -1,
                         searchText: null,
                         from: '@(DateTime.Now.Year)-01-01',
                         to: '@(DateTime.Now.Year)-12-31',
+                        selectedStatusOptionId: -1,
                         statusOptions: [
                             { id: -1, name: 'Todos (Activos)' },
                             { id: 0, name: 'Todos' },
@@ -199,7 +213,9 @@
                             { id: 7, name: 'Cancelada' },
                             { id: 8, name: 'Facturada' },
                             { id: 9, name: 'Autorizada por crédito' }
-                        ]
+                        ],
+                        selectedSucursalOptionId: 0,
+                        sucursalOptions: sucursalOptions
                     },
                     items: [],
                     cardsVisible: false,
@@ -305,6 +321,10 @@
                             if (reg.date) {
                                 reg.date = new Date(reg.date);
                             }
+                            reg.smonto_mo = formatNumber(reg.monto_mo, "#,##0.00");
+                            reg.smonto_ref = formatNumber(reg.monto_ref, "#,##0.00");
+                            reg.smonto_tot = formatNumber(reg.monto_tot, "#,##0.00");
+                            reg.stotal = formatNumber(reg.total, "#,##0.00");
                         }
 
                         this.items = regs;

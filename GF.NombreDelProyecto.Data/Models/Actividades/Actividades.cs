@@ -121,7 +121,7 @@ namespace GF.NombreDelProyecto.Data.Models.Actividades
                     @Error = 0
                 };
                 resultado = _connection.QueryFirstOrDefault<ActividadesSave>(query_delete, query_values_delete, commandType: CommandType.StoredProcedure);
-                resultado = request;
+                resultado.Line_Num = request.Line_Num;
             }
             catch (Exception exception)
             {
@@ -141,8 +141,8 @@ namespace GF.NombreDelProyecto.Data.Models.Actividades
             ActividadesSave resultado = null;
             try
             {
-                string query_delete = "sp_servicios_actividad_aceptado";
-                var query_values_delete = new
+                string query_accept = "sp_servicios_actividad_aceptado";
+                var query_values_accept = new
                 {
                     @Un_Id = request.Un_Id,
                     @Folio_Cot = request.Folio_Cot,
@@ -151,8 +151,7 @@ namespace GF.NombreDelProyecto.Data.Models.Actividades
                     @UserId = 1,
                     @Error = 0
                 };
-                resultado = _connection.QueryFirstOrDefault<ActividadesSave>(query_delete, query_values_delete, commandType: CommandType.StoredProcedure);
-                resultado = request;
+                resultado = _connection.QueryFirstOrDefault<ActividadesSave>(query_accept, query_values_accept, commandType: CommandType.StoredProcedure);
             }
             catch (Exception exception)
             {

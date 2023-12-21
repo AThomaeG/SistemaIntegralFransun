@@ -81,7 +81,7 @@
         }
         else {
             $('#modalRefaccionActividadId').val('');
-            FillRefacciones('#', line_num, '-----');
+            FillRefacciones('#', -1, '-----');
         }
     }
     function FillActividad(i, actividad, sHighlight) {
@@ -217,6 +217,8 @@
             }
             
             $('#btnActividadesCerrar').trigger('click');
+
+            updateResumenReferencias(response);
         }
         else {
             alert(response.error.title + '\n' + response.error.message);
@@ -254,6 +256,8 @@
             deleteRefaccionesByActividad(response.line_Num);
             // repintar grid
             FillActividades();
+            // actualizar montos resumen
+            updateResumenReferencias(response);
         }
         else {
             alert(response.error.title + '\n' + response.error.message);
@@ -284,6 +288,7 @@
                     break;
                 }
             }
+            updateResumenReferencias(response);
         }
         else {
             alert(response.error.title + '\n' + response.error.message);
@@ -470,6 +475,8 @@
             }
 
             $('#btnRefaccionesCerrar').trigger('click');
+
+            updateResumenReferencias(response);
         }
         else {
             alert(response.error.title + '\n' + response.error.message);
@@ -508,6 +515,8 @@
             let iLine = $('#infoLinea').html();
             let codigoActividad = $('#infoCodigo').html();
             FillRefacciones(iLine, response.line_num, codigoActividad);
+            // actualizar montos resumen
+            updateResumenReferencias(response);
         }
         else {
             alert(response.error.title + '\n' + response.error.message);
@@ -530,15 +539,16 @@
     }
     function HandleAcceptRefaccionResponse(response) {
         enableWindow();
-        if (response.line_Num && response.line_Num_Ref) {
+        if (response.line_num && response.line_num_ref) {
             let ntop = json_refacciones.length;
             for (let i = 0; i < ntop; i++) {
                 let refaccion = json_refacciones[i];
-                if (refaccion.line_num == response.line_Num && refaccion.line_num_ref == response.line_Num_Ref) {
+                if (refaccion.line_num == response.line_num && refaccion.line_num_ref == response.line_num_ref) {
                     json_refacciones[i].aceptado = response.aceptado;
                     break;
                 }
             }
+            updateResumenReferencias(response);
         }
         else {
             alert(response.error.title + '\n' + response.error.message);
@@ -568,6 +578,18 @@
             $('#input_search_refacciones').attr('last-search-value', actualSearchValue);
         }
     }
+    function updateResumenReferencias(response) {
+        let monto;
+        monto = formatNumber(response.monto_mo, "#,##0.00");
+        $("#lbl_monto_mo").html(monto + ' MXN');
+        monto = formatNumber(response.monto_ref, "#,##0.00");
+        $("#lbl_monto_ref").html(monto + ' MXN');
+        monto = formatNumber(response.monto_servx, "#,##0.00");
+        $("#lbl_monto_serv_ext").html(monto + ' MXN');
+        monto = formatNumber(response.monto_total, "#,##0.00");
+        $("#lbl_monto_total").html(monto + ' MXN');
+        $("#Fecha_ultimo_estatus").html(response.fcestatus_update);
+    }
 </script>
 @section Actions {
     <div id="actions_bar" class="container">
@@ -578,7 +600,7 @@
                         <ol class="breadcrumb m-0">
                             <li class="breadcrumb-item">Ventas</li>
                             <li class="breadcrumb-item">Servicios</li>
-                            <li class="breadcrumb-item active" aria-current="page">Cotizaciones</li>
+                            <li class="breadcrumb-item active" title="Ir al Listado" aria-current="page" onclick='document.location.href="@Url.Action("Index", "Cotizaciones")"'>Cotizaciones</li>
                         </ol>
                     </nav>
                 </div>
@@ -796,7 +818,7 @@
                                     <div class="input-group">
                                         <input type="text" class="form-control form-control-sm" id="Unidad" placeholder="Unidad" required asp-for="Unidad">
                                         <div class="input-group-append">
-                                            <button class="btn btn-outline-secondary btnBuscar" type="button" controller="Unidades" showcols="id_unidad" setinputs="CodigoUnidad=id_unidad,Unidad=n_unidad,Num_economico=no_serie,VIN=n_modelo">Buscar</button>
+                                            <button class="btn btn-outline-secondary btnBuscar" type="button" controller="Unidades" showcols="n_unidad" setinputs="CodigoUnidad=id_unidad,Unidad=n_unidad,Num_economico=no_serie,VIN=n_modelo">Buscar</button>
                                         </div>
                                     </div>
                                 </div>

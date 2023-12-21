@@ -27,7 +27,7 @@
                         <ol class="breadcrumb m-0">
                             <li class="breadcrumb-item">Ventas</li>
                             <li class="breadcrumb-item">Servicios</li>
-                            <li class="breadcrumb-item active" aria-current="page">Cotizaciones</li>
+                            <li class="breadcrumb-item active" aria-current="page" title="Ir al Listado" onclick='document.location.href="@Url.Action("Index", "Cotizaciones")"'>Cotizaciones</li>
                         </ol>
                     </nav>
                 </div>
@@ -228,7 +228,7 @@
                                     <div class="input-group">
                                         <input type="text" class="form-control form-control-sm" id="Unidad" placeholder="Unidad" required>
                                         <div class="input-group-append">
-                                            <button class="btn btn-outline-secondary btnBuscar" type="button" controller="Unidades" showcols="id_unidad" setinputs="CodigoUnidad=id_unidad,Unidad=n_unidad,Num_economico=no_serie,VIN=n_modelo">Buscar</button>
+                                            <button class="btn btn-outline-secondary btnBuscar" type="button" controller="Unidades" showcols="n_unidad" setinputs="CodigoUnidad=id_unidad,Unidad=n_unidad,Num_economico=no_serie,VIN=n_modelo">Buscar</button>
                                         </div>
                                     </div>
                                 </div>

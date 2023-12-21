@@ -122,7 +122,8 @@ namespace GF.NombreDelProyecto.Data.Models.Refacciones
                     @Error = 0
                 };
                 resultado = _connection.QueryFirstOrDefault<RefaccionesSave>(query_delete, query_values_delete, commandType: CommandType.StoredProcedure);
-                resultado = request;
+                resultado.line_num = request.line_num;
+                resultado.line_num_ref = request.line_num_ref;
             }
             catch (Exception exception)
             {
@@ -142,8 +143,8 @@ namespace GF.NombreDelProyecto.Data.Models.Refacciones
             RefaccionesSave resultado = null;
             try
             {
-                string query_delete = "sp_servicios_actividad_refa_aceptado";
-                var query_values_delete = new
+                string query_accept = "sp_servicios_actividad_refa_aceptado";
+                var query_values_accept = new
                 {
                     @Un_Id = request.un_id,
                     @Folio_Cot = request.Folio_COt,
@@ -153,8 +154,7 @@ namespace GF.NombreDelProyecto.Data.Models.Refacciones
                     @UserId = 1,
                     @Error = 0
                 };
-                resultado = _connection.QueryFirstOrDefault<RefaccionesSave>(query_delete, query_values_delete, commandType: CommandType.StoredProcedure);
-                resultado = request;
+                resultado = _connection.QueryFirstOrDefault<RefaccionesSave>(query_accept, query_values_accept, commandType: CommandType.StoredProcedure);
             }
             catch (Exception exception)
             {

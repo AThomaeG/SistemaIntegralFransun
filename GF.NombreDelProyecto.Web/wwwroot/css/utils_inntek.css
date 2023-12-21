@@ -35,3 +35,9 @@
     z-index: 35;
     text-align: center;
 }
+.breadcrumb-item.active {
+    cursor: pointer;
+}
+.breadcrumb-item.active:hover {
+    color: #212529;
+}
