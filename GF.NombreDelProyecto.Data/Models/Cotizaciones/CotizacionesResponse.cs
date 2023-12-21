@@ -10,6 +10,7 @@ namespace GF.NombreDelProyecto.Data.Models.Cotizaciones
     public class CotizacionesResponse
     {
         public int nofolio { get; set; }
+        public string? id_sucursal { get; set; }
         public string? Tipo_Serv_COt { get; set; }
         public string? foliocotizacion { get; set; }
         public string? unidad_nombrecorto { get; set; }
@@ -20,6 +21,7 @@ namespace GF.NombreDelProyecto.Data.Models.Cotizaciones
         public float? monto_ref { get; set; }
         public float? monto_tot { get; set; }
         public float? total { get; set; }
+        public int? id_estatus { get; set; }
         public string? estatus { get; set; }
 
     }

@@ -1,10 +1,12 @@
 ﻿@page
 @using GF.NombreDelProyecto.Data.Models.Sucursales;
+@using GF.NombreDelProyecto.Data.Models.Estatus;
 @model GF.SistemaIntegralFransun.Web.Pages.Cotizaciones.IndexModel
 @{
     ViewData["Title"] = "Cotizaciones";
     var ControllerName = "Cotizaciones";
     var sucursal = new Sucursales();
+    var estatus  = new Estatus();
     /*
     var claims = User.Identity as System.Security.Claims.ClaimsIdentity;
     var Id_Usuario = claims.FindFirst("Email").Value;
@@ -168,7 +170,7 @@
                         </div>
                     </div>
                     <div class="card-footer border-0">
-                        <p class="m-0 text-muted">{{items.length}} registros</p>
+                        <p class="m-0 text-muted">{{vitems}} registros</p>
                     </div>
                 </div>
             </div>
@@ -179,6 +181,7 @@
     {
     <script>
         var json_sucursales = @Json.Serialize(sucursal.GetListado());
+        var json_estatus = @Json.Serialize(estatus.GetListado());
 
         const repository = new Repository();
 
@@ -194,6 +197,16 @@
                         { id: json_sucursales[i].id_sucursal, name: json_sucursales[i].sucursal },
                     );
                 }
+
+                let statusOptions = [];
+                statusOptions.push(
+                    { id: 0, name: 'Todos' },
+                );
+                for (let i in json_estatus) {
+                    statusOptions.push(
+                        { id: json_estatus[i].status, name: json_estatus[i].descripcion },
+                    );
+                }
                 return {
                     cards: [
                     ],
@@ -201,25 +214,15 @@
                         searchText: null,
                         from: '@(DateTime.Now.Year)-01-01',
                         to: '@(DateTime.Now.Year)-12-31',
-                        selectedStatusOptionId: -1,
-                        statusOptions: [
-                            { id: -1, name: 'Todos (Activos)' },
-                            { id: 0, name: 'Todos' },
-                            { id: 1, name: 'Creada' },
-                            { id: 2, name: 'En proceso' },
-                            { id: 3, name: 'Autorizada por refacciones' },
-                            { id: 5, name: 'Autorizada por servicio' },
-                            { id: 6, name: 'Aceptada por el cliente' },
-                            { id: 7, name: 'Cancelada' },
-                            { id: 8, name: 'Facturada' },
-                            { id: 9, name: 'Autorizada por crédito' }
-                        ],
+                        selectedStatusOptionId: 0,
+                        statusOptions: statusOptions,
                         selectedSucursalOptionId: 0,
                         sucursalOptions: sucursalOptions
                     },
                     items: [],
                     cardsVisible: false,
-                    isLoading: false
+                    isLoading: false,
+                    vitems: 0,
                 }
             },
             watch: {
@@ -237,40 +240,21 @@
 
                 filteredItems() {
 
+                    debugger;
+                    this.vitems = 0;
                     if (this.items == null || this.items.length === 0) {
                         return [];
                     }
 
-                    const option = this.filter.selectedStatusOptionId;
-
+                    const optionSucursal = this.filter.selectedSucursalOptionId;
                     let result = this.items;
+                    if (optionSucursal !== 0) {
+                        result = this.items.filter(e => [optionSucursal].includes(e.id_sucursal));
+                    } 
 
-                    if (option === -1) {
-                        result = this.items.filter(e => e.statusId != 9 && e.statusId != 8);
-                    }
-                    else if (option === 1) {
-                        result = this.items.filter(e => [1].includes(e.statusId));
-                    }
-                    else if (option === 2) {
-                        result = this.items.filter(e => [1, 2].includes(e.statusId));
-                    }
-                    else if (option === 3) {
-                        result = this.items.filter(e => [4].includes(e.statusId));
-                    }
-                    else if (option === 5) {
-                        result = this.items.filter(e => [5].includes(e.statusId));
-                    }
-                    else if (option === 6) {
-                        result = this.items.filter(e => [6].includes(e.statusId));
-                    }
-                    else if (option === 7) {
-                        result = this.items.filter(e => [9].includes(e.statusId));
-                    }
-                    else if (option === 8) {
-                        result = this.items.filter(e => [8].includes(e.statusId));
-                    }
-                    else if (option === 9) {
-                        result = this.items.filter(e => [14].includes(e.statusId));
+                    const option = this.filter.selectedStatusOptionId;
+                    if (option !== 0) {
+                        result = result.filter(e => [option].includes(e.id_estatus));
                     }
 
                     const text = this.filter.searchText;
@@ -284,6 +268,7 @@
                             || e.workOrderCode?.includes(text)
                         );
                     }
+                    this.vitems = result.length;
 
                     return result;
                 }
@@ -299,10 +284,12 @@
 
                     this.isLoading = true;
                     let response = null;
+                    let regexp = new RegExp('-', "gi");
 
                     const filter = {
-                        StartDate: Formatters.stringToDate(this.filter.from),
-                        EndDate: Formatters.stringToDate(this.filter.to)
+                        controller: 'Cotizaciones',
+                        StartDate: this.filter.from.replace(regexp, ''),
+                        EndDate: this.filter.to.replace(regexp, '')
                     }
 
                     try {
@@ -314,7 +301,8 @@
                         return;
                     }
 
-                    let regs = (response.success) ? response.data : [];
+                    this.vitems = 0;
+                    let regs    = (response.success) ? response.data : [];
                     if (regs) {
 
                         for (let reg of regs) {
@@ -327,7 +315,8 @@
                             reg.stotal = formatNumber(reg.total, "#,##0.00");
                         }
 
-                        this.items = regs;
+                        this.items  = regs;
+                        this.vitems = this.items.length;
                     }
                     this.isLoading = false;
                 }

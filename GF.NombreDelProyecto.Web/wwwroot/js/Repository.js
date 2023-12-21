@@ -295,8 +295,8 @@ class CotizacionesController {
 		this.Url = url + 'Cotizaciones';
 	}
 
-	GetServicios() {
-		return Requests('GET', this.Url + "/GetServicios");
+	GetServicios(request) {
+		return Requests('POST', this.Url + "/GetServicios", request);
 	}
 }
 
