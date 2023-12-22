@@ -17,7 +17,7 @@ namespace GF.SistemaIntegralFransun.Web.Pages.Cotizaciones
         public int? Un_id { get; set; }
 
         public string? Tipo_Serv_COt { get; set; }
-        public string? ID_Sucursal { get; set; }
+        public string? IDSucursal { get; set; }
         public string? Sucursal { get; set; }
         public string? FolioCotizacion { get; set; }
         public string? Ot_Ref { get; set; }
@@ -39,6 +39,7 @@ namespace GF.SistemaIntegralFransun.Web.Pages.Cotizaciones
         public string? Factura { get; set; }
         public CotizacionesActividades[]? actividades { get; set; }
         public CotizacionesRefacciones[]? refacciones { get; set; }
+        public CotizacionesSeguimiento? seguimiento { get; set; }
 
         public async Task<IActionResult> OnGetAsync(int id)
         {
@@ -47,7 +48,7 @@ namespace GF.SistemaIntegralFransun.Web.Pages.Cotizaciones
             var oCotizacion = new Cotizaciones();
             var cotizacion  = oCotizacion.Get(this.Un_id, this.Nofolio);
             this.Tipo_Serv_COt = cotizacion.Clave_Servicio;
-            this.ID_Sucursal = cotizacion.ID_Sucursal;
+            this.IDSucursal = cotizacion.ID_Sucursal;
             this.Sucursal = cotizacion.Sucursal;
             this.FolioCotizacion = cotizacion.FolioCotizacion;
             this.Ot_Ref = cotizacion.Ot_Ref;
@@ -70,6 +71,7 @@ namespace GF.SistemaIntegralFransun.Web.Pages.Cotizaciones
 
             this.actividades = oCotizacion.GetActividades(this.Un_id, this.Nofolio);
             this.refacciones = oCotizacion.GetRefacciones(this.Un_id, this.Nofolio);
+            this.seguimiento = oCotizacion.GetSeguimiento(this.Un_id, this.Nofolio);
 
             return Page();
         }

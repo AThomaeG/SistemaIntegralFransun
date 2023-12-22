@@ -18,7 +18,7 @@
     var ControllerName = '@ControllerName';
     var json_actividades = @Json.Serialize(@Model.actividades);
     var json_refacciones = @Json.Serialize(@Model.refacciones);
-    var fieldForms = ['Un_id', 'Nofolio', 'ID_Sucursal', 'Tipo_Serv_COt', 'CodigoUnidad', 'Codigo', 'Requiere_factura'];
+    var fieldForms = ['Un_id', 'folio_cot', 'IDSucursal', 'Tipo_Serv_COt', 'CodigoUnidad', 'Codigo', 'Requiere_factura'];
     var labelForms = ['Un_id', 'Nofolio', 'Sucursal', 'Tipo', 'Unidad', 'Cliente', 'Requiere factura'];
 
     function OnStart() {
@@ -633,7 +633,7 @@
         font-size: 14px;
     }
 
-    .btnBuscar {
+    .btnBuscar, .btnBuscarGrid {
         padding: 3px 12px 3px 12px;
         border-bottom-left-radius: 0px;
         border-top-left-radius: 0px;
@@ -783,6 +783,7 @@
                                     <input type="text" class="form-control form-control-sm" id="Folio" placeholder="Folio" readonly asp-for="FolioCotizacion">
                                     <input type="hidden" name="Un_id" id="Un_id" asp-for="Un_id">
                                     <input type="hidden" name="Nofolio" id="Nofolio" asp-for="Nofolio">
+                                    <input type="hidden" name="folio_cot" id="folio_cot" asp-for="Nofolio">
                                 </div>
                                 <div class="form-group col-md-3">
                                     <label for="OT_Generada">OT Generada</label>
@@ -790,7 +791,7 @@
                                 </div>
                                 <div class="form-group col-md-3">
                                     <label for="Departamento">Sucursal *</label>
-                                    @Html.DropDownListFor(model => model.ID_Sucursal, (SelectList)sucursales, "Seleccione una sucursal", new { @class = "form-select form-select-sm", required = "required" })
+                                    @Html.DropDownListFor(model => model.IDSucursal, (SelectList)sucursales, "Seleccione una sucursal", new { @class = "form-select form-select-sm", required = "required" })
                                 </div>
                                 <div class="form-group col-md-3">
                                     <label for="Tipo">
@@ -816,7 +817,7 @@
                                         </svg> Unidad
                                     </label>
                                     <div class="input-group">
-                                        <input type="text" class="form-control form-control-sm" id="Unidad" placeholder="Unidad" required asp-for="Unidad">
+                                        <input type="search" class="form-control form-control-sm" id="Unidad" placeholder="Unidad" required asp-for="Unidad">
                                         <div class="input-group-append">
                                             <button class="btn btn-outline-secondary btnBuscar" type="button" controller="Unidades" showcols="n_unidad" setinputs="CodigoUnidad=id_unidad,Unidad=n_unidad,Num_economico=no_serie,VIN=n_modelo">Buscar</button>
                                         </div>
@@ -847,7 +848,7 @@
                             <div class="form-group col-md-9">
                                 <label for="Cliente">Cliente</label>
                                 <div class="input-group">
-                                    <input type="text" class="form-control form-control-sm" id="Cliente" placeholder="Cliente" asp-for="Cliente">
+                                    <input type="search" class="form-control form-control-sm" id="Cliente" placeholder="Cliente" asp-for="Cliente">
                                     <div class="input-group-append">
                                         <button class="btn btn-outline-secondary btnBuscar" type="button" controller="Clientes" showcols="nombre" setinputs="Codigo=idCliente,Cliente=nombre">Buscar</button>
                                     </div>
@@ -890,7 +891,7 @@
                                     <div class="input-group">
                                         <input type="search" class="form-control form-control-sm" id="input_search_actividades" placeholder="Buscar" value="" last-search-value="">
                                         <div class="input-group-append">
-                                            <button class="btn btn-outline-secondary btnBuscar" type="button" onclick="filterActividades();"><i class="fa fa-search"></i></button>
+                                            <button class="btn btn-outline-secondary btnBuscarGrid" type="button" onclick="filterActividades();"><i class="fa fa-search"></i></button>
                                         </div>
                                     </div>
                                 </div>
@@ -935,7 +936,7 @@
                                     <div class="input-group">
                                         <input type="search" class="form-control form-control-sm" id="input_search_refacciones" placeholder="Buscar" value="" last-search-value="">
                                         <div class="input-group-append">
-                                            <button class="btn btn-outline-secondary btnBuscar" type="button" onclick="filterRefacciones();"><i class="fa fa-search"></i></button>
+                                            <button class="btn btn-outline-secondary btnBuscarGrid" type="button" onclick="filterRefacciones();"><i class="fa fa-search"></i></button>
                                         </div>
                                     </div>
                                 </div>
@@ -992,7 +993,7 @@
                                     <label for="Fecha_creacion_seguimiento" class="lbl_readonly">Fecha de Creación</label>
                                 </div>
                                 <div class="form-group col-md-3">
-                                    <input type="text" class="form-control form-control-sm input_readonly" id="Fecha_creacion_seguimiento" placeholderx="Fecha de Creación" readonly asp-for="Fecha_Creacion">
+                                    <input type="text" class="form-control form-control-sm input_readonly" id="Fecha_creacion_seguimiento" placeholderx="Fecha de Creación" readonly asp-for="seguimiento.fc_creacion">
                                 </div>
                             </div>
 
@@ -1004,7 +1005,7 @@
                                     <label for="Fecha_envio_cliente_seguimiento" class="lbl_readonly">Fecha de Envío al Cliente</label>
                                 </div>
                                 <div class="form-group col-md-3">
-                                    <input type="text" class="form-control form-control-sm input_readonly" id="Fecha_envio_cliente_seguimiento" placeholderx="Fecha de Envío al Cliente" readonly>
+                                    <input type="text" class="form-control form-control-sm input_readonly" id="Fecha_envio_cliente_seguimiento" placeholderx="Fecha de Envío al Cliente" readonly asp-for="seguimiento.fc_autorizacion">
                                 </div>
                             </div>
 
@@ -1016,7 +1017,7 @@
                                     <label for="Fecha_aceptacion_cliente_seguimiento" class="lbl_readonly">Fecha de Aceptación del Cliente</label>
                                 </div>
                                 <div class="form-group col-md-3">
-                                    <input type="text" class="form-control form-control-sm input_readonly" id="Fecha_aceptacion_cliente_seguimiento" placeholderx="Fecha de Aceptación del Cliente" readonly>
+                                    <input type="text" class="form-control form-control-sm input_readonly" id="Fecha_aceptacion_cliente_seguimiento" placeholderx="Fecha de Aceptación del Cliente" readonly asp-for="seguimiento.fc_aceptacion">
                                 </div>
                             </div>
 
@@ -1028,7 +1029,7 @@
                                     <label for="Fecha_aprobacion_area_credito_seguimiento" class="lbl_readonly">Fecha de Aprobación del Área de Crédito</label>
                                 </div>
                                 <div class="form-group col-md-3">
-                                    <input type="text" class="form-control form-control-sm input_readonly" id="Fecha_aprobacion_area_credito_seguimiento" placeholderx="Fecha de Aprobación del Área de Crédito" readonly>
+                                    <input type="text" class="form-control form-control-sm input_readonly" id="Fecha_aprobacion_area_credito_seguimiento" placeholderx="Fecha de Aprobación del Área de Crédito" readonly asp-for="seguimiento.fc_aprobacion">
                                 </div>
                             </div>
 
@@ -1040,7 +1041,7 @@
                                     <label for="Fecha_facturacion_seguimiento" class="lbl_readonly">Fecha de Facturación</label>
                                 </div>
                                 <div class="form-group col-md-3">
-                                    <input type="text" class="form-control form-control-sm input_readonly" id="Fecha_facturacion_seguimiento" placeholderx="Fecha de Facturación" readonly>
+                                    <input type="text" class="form-control form-control-sm input_readonly" id="Fecha_facturacion_seguimiento" placeholderx="Fecha de Facturación" readonly asp-for="seguimiento.fc_facturacion">
                                 </div>
                             </div>
                         </div>
@@ -1158,7 +1159,7 @@
         Actividades
     </button>
     <!-- Modal -->
-    <div class="modal fade" id="actividadesModal" tabindex="-1" aria-labelledby="actividadesModalLabel" aria-hidden="true">
+    <div class="modal fade" id="actividadesModal" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false" aria-labelledby="actividadesModalLabel" aria-hidden="true">
         <div class="modal-dialog">
             <div class="modal-content">
                 <div class="modal-header">
@@ -1179,7 +1180,7 @@
                         <div class="form-group col-md-10">
                             <label for="modalActividad">Actividad</label>
                             <div class="input-group">
-                                <input type="text" class="form-control form-control-sm" id="modalActividad" placeholder="Actividad">
+                                <input type="search" class="form-control form-control-sm" id="modalActividad" placeholder="Actividad">
                                 <div class="input-group-append">
                                     <button class="btn btn-outline-secondary btnBuscar" type="button" controller="Actividades" showcols="nombreArticulo" setinputs="modalCodigoActividad=idArticulo,modalActividad=nombreArticulo">Buscar</button>
                                 </div>
@@ -1228,7 +1229,7 @@
         Refacciones
     </button>
     <!-- Modal -->
-    <div class="modal fade" id="refaccionesModal" tabindex="-1" aria-labelledby="refaccionesModalLabel" aria-hidden="true">
+    <div class="modal fade" id="refaccionesModal" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false" aria-labelledby="refaccionesModalLabel" aria-hidden="true">
         <div class="modal-dialog">
             <div class="modal-content">
                 <div class="modal-header">
@@ -1250,7 +1251,7 @@
                         <div class="form-group col-md-10">
                             <label for="modalRefaccion">Refacción</label>
                             <div class="input-group">
-                                <input type="text" class="form-control form-control-sm" id="modalRefaccion" placeholder="Refacción">
+                                <input type="search" class="form-control form-control-sm" id="modalRefaccion" placeholder="Refacción">
                                 <div class="input-group-append">
                                     <button class="btn btn-outline-secondary btnBuscar" type="button" controller="Refacciones" showcols="nombreArticulo" setinputs="modalCodigoRefaccion=idArticulo,modalRefaccion=nombreArticulo,modalUnidad=um">Buscar</button>
                                 </div>

@@ -56,26 +56,48 @@ namespace GF.NombreDelProyecto.Data.Models.Cotizaciones
             ResultadoResponse resultado = null; 
             try
             {
-                string query = "sp_servicios_inserta";
-                var query_values = new
+                if (request.folio_cot == null || request.folio_cot <= 0)
                 {
-                    @Un_Id = 2,
-                    @IDSucursal = request.IDSucursal,
-                    @Tipo_Item = "S",
-                    @Tipo_Serv_COt = request.Tipo_Serv_COt,
-                    @IDCliente = request.Codigo,
-                    @id_unidad = request.CodigoUnidad,
-                    @Status_COt = 1,
-                    @Depto = "",
-                    @OT_Ref = "",
-                    @ReqTOT = 0,
-                    @ReqFactura = request.Requiere_factura,
-                    @Note = "",
-                    @UserId = 1,
-                    @Error = 0
-                };
-                resultado = _connection.QueryFirstOrDefault<ResultadoResponse>(query, query_values, commandType: CommandType.StoredProcedure);
-
+                    string query_insert = "sp_servicios_inserta";
+                    var query_values_insert = new
+                    {
+                        @Un_Id = 2,
+                        @IDSucursal = request.IDSucursal,
+                        @Tipo_Item = "S",
+                        @Tipo_Serv_COt = request.Tipo_Serv_COt,
+                        @IDCliente = request.Codigo,
+                        @id_unidad = request.CodigoUnidad,
+                        @Status_COt = 1,
+                        @Depto = "",
+                        @OT_Ref = "",
+                        @ReqTOT = 0,
+                        @ReqFactura = request.Requiere_factura,
+                        @Note = "",
+                        @UserId = 1,
+                        @Error = 0
+                    };
+                    resultado = _connection.QueryFirstOrDefault<ResultadoResponse>(query_insert, query_values_insert, commandType: CommandType.StoredProcedure);
+                }
+                else
+                {
+                    string query_update = "sp_servicios_update";
+                    var query_values_update = new
+                    {
+                        @Un_Id = request.Un_id,
+                        @folio_cot = request.folio_cot,
+                        @IDSucursal = request.IDSucursal,
+                        @Tipo_Item = "S",
+                        @Tipo_Serv_COt = request.Tipo_Serv_COt,
+                        @IDCliente = request.Codigo,
+                        @id_unidad = request.CodigoUnidad,
+                        @Depto = "",
+                        @ReqFactura = request.Requiere_factura,
+                        @Note = "",
+                        @UserId = 1,
+                        @Error = 0
+                    };
+                    resultado = _connection.QueryFirstOrDefault<ResultadoResponse>(query_update, query_values_update, commandType: CommandType.StoredProcedure);
+                }
             }
             catch (Exception exception)
             {
@@ -169,6 +191,27 @@ namespace GF.NombreDelProyecto.Data.Models.Cotizaciones
             }
 
             return refacciones;
+        }
+        public CotizacionesSeguimiento GetSeguimiento(int? Un_id, int? Nofolio)
+        {
+            SqlConnection _connection = this.GetConnection();
+            CotizacionesSeguimiento seguimiento = null;
+
+            try
+            {
+                string query = "EXEC sp_servicios_seguimiento " + Un_id + ", " + Nofolio;
+                seguimiento = _connection.Query<CotizacionesSeguimiento>(query).First();
+            }
+            catch (Exception exception)
+            {
+                throw exception;
+            }
+            finally
+            {
+                //_connection?.Dispose();
+            }
+
+            return seguimiento;
         }
     }
 }

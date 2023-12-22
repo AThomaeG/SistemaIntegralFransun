@@ -14,7 +14,7 @@ $(document).ready(function(){
 });
 
 function gotoBuscar(oBtn) {
-	var oInput = $(oBtn.parentNode.parentElement).find('input[type="text"]')[0];
+	var oInput = $(oBtn.parentNode.parentElement).find('input[type="search"]')[0];
 	if (oInput) {
 		let f2CompDiv = getF2CompDiv();
 		let width     = oBtn.parentNode.parentElement.offsetWidth;
