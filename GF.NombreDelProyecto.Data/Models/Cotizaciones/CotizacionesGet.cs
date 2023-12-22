@@ -11,7 +11,7 @@ namespace GF.NombreDelProyecto.Data.Models.Cotizaciones
     {
         public int? Nofolio { get; set; }
         public int? Un_id { get; set; }
-
+        public int? id_estatus { get; set; }
         public string? Tipo_Serv_COt { get; set; }
         public string? ID_Sucursal { get; set; }
         public string? Sucursal { get; set; }

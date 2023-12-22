@@ -15,7 +15,7 @@ namespace GF.SistemaIntegralFransun.Web.Pages.Cotizaciones
         [BindProperty]
         public int? Nofolio { get; set; }
         public int? Un_id { get; set; }
-
+        public int? id_estatus { get; set; }
         public string? Tipo_Serv_COt { get; set; }
         public string? IDSucursal { get; set; }
         public string? Sucursal { get; set; }
@@ -68,6 +68,7 @@ namespace GF.SistemaIntegralFransun.Web.Pages.Cotizaciones
             this.Fecha_Creacion = cotizacion.Fecha_Creacion;
             this.ReqFactura = cotizacion.ReqFactura;
             this.Factura = cotizacion.Factura;
+            this.id_estatus = cotizacion.id_estatus;
 
             this.actividades = oCotizacion.GetActividades(this.Un_id, this.Nofolio);
             this.refacciones = oCotizacion.GetRefacciones(this.Un_id, this.Nofolio);

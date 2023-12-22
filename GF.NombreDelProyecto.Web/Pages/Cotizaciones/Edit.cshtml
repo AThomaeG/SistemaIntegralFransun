@@ -590,6 +590,13 @@
         $("#lbl_monto_total").html(monto + ' MXN');
         $("#Fecha_ultimo_estatus").html(response.fcestatus_update);
     }
+    function gotoPrintCotizacion() {
+        let id_estatus = $('#id_estatus').val();
+        let Nofolio = $('#Nofolio').val();
+        if (id_estatus != 1/*Dif En Proceso*/ || window.confirm('La Cotización con Folio ' + Nofolio + ', será enviada para autorización al cliente. ¿Está usted seguro de imprimir?')) {
+            alert('Print');
+        }
+    }
 </script>
 @section Actions {
     <div id="actions_bar" class="container">
@@ -607,11 +614,18 @@
             </div>
             <div class="col-8">
                 <div class="d-flex justify-content-end align-items-center gap-3 p-2">
+                    <button title="Imprimir cotización" onclick="gotoPrintCotizacion();" name="ImprimirCotizacion" class="btn btn-nav-option" type="button">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-printer-fill" viewBox="0 0 16 16" style="width: 16px;">
+                            <path d="M5 1a2 2 0 0 0-2 2v1h10V3a2 2 0 0 0-2-2zm6 8H5a1 1 0 0 0-1 1v3a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-3a1 1 0 0 0-1-1" />
+                            <path d="M0 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-1v-2a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v2H2a2 2 0 0 1-2-2zm2.5 1a.5.5 0 1 0 0-1 .5.5 0 0 0 0 1" />
+                        </svg>
+                        <span class="d-none d-lg-inline-block ms-2">Imprimir Cotización</span>
+                    </button>
                     <button title="Guardar cotización" onclick="gotoSave();" name="AgregarCotizacion" class="btn btn-nav-option" type="button">
                         <svg class="bi" xmlns="http://www.w3.org/2000/svg" fill="currentColor" aria-hidden="true" focusable="false" role="image" viewBox="0 0 16 16" style="width: 16px;">
                             <path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0zM8.5 4.5a.5.5 0 0 0-1 0v3h-3a.5.5 0 0 0 0 1h3v3a.5.5 0 0 0 1 0v-3h3a.5.5 0 0 0 0-1h-3v-3z"></path>
                         </svg>
-                        <span class="d-none d-lg-inline-block ms-2">Guardar cotización</span>
+                        <span class="d-none d-lg-inline-block ms-2">Guardar Cotización</span>
                     </button>
                 </div>
             </div>
@@ -784,6 +798,7 @@
                                     <input type="hidden" name="Un_id" id="Un_id" asp-for="Un_id">
                                     <input type="hidden" name="Nofolio" id="Nofolio" asp-for="Nofolio">
                                     <input type="hidden" name="folio_cot" id="folio_cot" asp-for="Nofolio">
+                                    <input type="hidden" name="id_estatus" id="id_estatus" asp-for="id_estatus">
                                 </div>
                                 <div class="form-group col-md-3">
                                     <label for="OT_Generada">OT Generada</label>
