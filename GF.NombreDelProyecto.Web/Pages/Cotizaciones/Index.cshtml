@@ -157,7 +157,9 @@
                                         <td class="text-center align-middle" scope="row">{{item.foliocotizacion}}</td>
                                         <td class="text-center align-middle">{{item.unidad_nombrecorto}}</td>
                                         <td class="text-center align-middle" scope="row">{{item.clave_servicio}}</td>
-                                        <td class="text-center align-middle" scope="row">{{item.requiere_tot}}</td>
+                                        <td class="text-center align-middle" scope="row">
+                                            <input class="form-check-input" type="checkbox" v-model="item.requiere_tot" v-bind:id="item.nofolio" :id="'req-tot-'.item.nofolio" v-on:change="changeReqTOT($event, item.nofolio)" disabled>
+                                        </td>
                                         <td class="align-middle">{{item.cliente}}</td>
                                         <td class="align-middle" style="text-align: right;">{{item.smonto_mo}}</td>
                                         <td class="align-middle" style="text-align: right;">{{item.smonto_ref}}</td>
