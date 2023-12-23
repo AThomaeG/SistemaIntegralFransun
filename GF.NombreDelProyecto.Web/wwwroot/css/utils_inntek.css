@@ -41,3 +41,7 @@
 .breadcrumb-item.active:hover {
     color: #212529;
 }
+.btnStatus {
+    padding: 0px;
+    width: 25px;
+}

@@ -150,6 +150,7 @@
                                         <th class="text-muted" scope="col" style="text-align: right;">Monto TOT</th>
                                         <th class="text-muted" scope="col" style="text-align: right;">Total</th>
                                         <th class="text-muted text-center" scope="col">Estatus</th>
+                                        <th class="text-muted text-center" scope="col"></th>
                                     </tr>
                                 </thead>
                                 <tbody class="border-0" v-for="item in filteredItems">
@@ -158,7 +159,7 @@
                                         <td class="text-center align-middle">{{item.unidad_nombrecorto}}</td>
                                         <td class="text-center align-middle" scope="row">{{item.clave_servicio}}</td>
                                         <td class="text-center align-middle" scope="row">
-                                            <input class="form-check-input" type="checkbox" v-model="item.requiere_tot" v-bind:id="item.nofolio" :id="'req-tot-'.item.nofolio" v-on:change="changeReqTOT($event, item.nofolio)" disabled>
+                                            <input class="form-check-input" type="checkbox" v-model="item.requiere_tot" v-bind:id="item.nofolio" :id="'req-tot-'.item.nofolio" disabled>
                                         </td>
                                         <td class="align-middle">{{item.cliente}}</td>
                                         <td class="align-middle" style="text-align: right;">{{item.smonto_mo}}</td>
@@ -166,6 +167,23 @@
                                         <td class="align-middle" style="text-align: right;">{{item.smonto_tot}}</td>
                                         <td class="align-middle" style="text-align: right;">{{item.stotal}}</td>
                                         <td class="text-center align-middle">{{item.estatus}}</td>
+                                        <td class="text-center align-middle" style="text-wrap: nowrap;">
+                                            <button title="Aprobar Cotización" v-on:click.stop="approveCotizacion(item)" class="btn btn-nav-option btnStatus" type="button">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-hand-thumbs-up-fill" viewBox="0 0 16 16">
+                                                    <path d="M6.956 1.745C7.021.81 7.908.087 8.864.325l.261.066c.463.116.874.456 1.012.965.22.816.533 2.511.062 4.51a9.84 9.84 0 0 1 .443-.051c.713-.065 1.669-.072 2.516.21.518.173.994.681 1.2 1.273.184.532.16 1.162-.234 1.733.058.119.103.242.138.363.077.27.113.567.113.856 0 .289-.036.586-.113.856-.039.135-.09.273-.16.404.169.387.107.819-.003 1.148a3.163 3.163 0 0 1-.488.901c.054.152.076.312.076.465 0 .305-.089.625-.253.912C13.1 15.522 12.437 16 11.5 16H8c-.605 0-1.07-.081-1.466-.218a4.82 4.82 0 0 1-.97-.484l-.048-.03c-.504-.307-.999-.609-2.068-.722C2.682 14.464 2 13.846 2 13V9c0-.85.685-1.432 1.357-1.615.849-.232 1.574-.787 2.132-1.41.56-.627.914-1.28 1.039-1.639.199-.575.356-1.539.428-2.59z" />
+                                                </svg>
+                                            </button>
+                                            <button title="Next Cotización" onclick="approveCotizacion();" class="btn btn-nav-option btnStatus" type="button" disabled>
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-currency-dollar" viewBox="0 0 16 16">
+                                                    <path d="M4 10.781c.148 1.667 1.513 2.85 3.591 3.003V15h1.043v-1.216c2.27-.179 3.678-1.438 3.678-3.3 0-1.59-.947-2.51-2.956-3.028l-.722-.187V3.467c1.122.11 1.879.714 2.07 1.616h1.47c-.166-1.6-1.54-2.748-3.54-2.875V1H7.591v1.233c-1.939.23-3.27 1.472-3.27 3.156 0 1.454.966 2.483 2.661 2.917l.61.162v4.031c-1.149-.17-1.94-.8-2.131-1.718H4zm3.391-3.836c-1.043-.263-1.6-.825-1.6-1.616 0-.944.704-1.641 1.8-1.828v3.495l-.2-.05zm1.591 1.872c1.287.323 1.852.859 1.852 1.769 0 1.097-.826 1.828-2.2 1.939V8.73l.348.086z" />
+                                                </svg>
+                                            </button>
+                                            <button title="Next to Next Cotización" onclick="approveCotizacion();" class="btn btn-nav-option btnStatus" type="button" disabled>
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-file-earmark-text-fill" viewBox="0 0 16 16">
+                                                    <path d="M9.293 0H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V4.707A1 1 0 0 0 13.707 4L10 .293A1 1 0 0 0 9.293 0M9.5 3.5v-2l3 3h-2a1 1 0 0 1-1-1M4.5 9a.5.5 0 0 1 0-1h7a.5.5 0 0 1 0 1zM4 10.5a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 0 1h-7a.5.5 0 0 1-.5-.5m.5 2.5a.5.5 0 0 1 0-1h4a.5.5 0 0 1 0 1z" />
+                                                </svg>
+                                            </button>
+                                        </td>
                                     </tr>
                                 </tbody>
                             </table>
@@ -277,6 +295,9 @@
             methods: {
                 onRowClicked(row) {
                     window.location.href = '@Url.Action("Edit", "Cotizaciones")/' + row.nofolio;
+                },
+                approveCotizacion(row) {
+                    alert('Aprobar cotización ' + row.nofolio);
                 },
                 onHideCards() {
                     this.cardsVisible = !(this.cardsVisible);
