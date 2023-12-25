@@ -594,7 +594,26 @@
         let id_estatus = $('#id_estatus').val();
         let Nofolio = $('#Nofolio').val();
         if (id_estatus != 1/*Dif En Proceso*/ || window.confirm('La Cotización con Folio ' + Nofolio + ', será enviada para autorización al cliente. ¿Está usted seguro de imprimir?')) {
-            alert('Print');
+            let Un_id = $('#Un_id').val();
+            let Nofolio = $('#Nofolio').val();
+            // mandar guardar
+            let pdf_request = {
+                controller: ControllerName,
+                Un_id: Un_id,
+                folio_cot: Nofolio
+            };
+            disableWindow();
+            inntek_repository.Items.PDF(pdf_request)
+                .then(HandlePDFResponse);
+        }
+    }
+    function HandlePDFResponse(response) {
+        enableWindow();
+        if (response.pdf_path) {
+            window.open('../../'+response.pdf_path, '_blank');
+        }
+        else {
+            alert(response.error.title + '\n' + response.error.message);
         }
     }
 </script>

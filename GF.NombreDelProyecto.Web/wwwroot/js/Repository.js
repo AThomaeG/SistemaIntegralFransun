@@ -328,4 +328,10 @@ class UtilsController {
 
 		return Requests('POST', this.Url + controller + "/Accept", request);
 	}
+
+	PDF(request) {
+		let controller = request.controller;
+
+		return Requests('POST', this.Url + controller + "/PDF", request);
+	}
 }

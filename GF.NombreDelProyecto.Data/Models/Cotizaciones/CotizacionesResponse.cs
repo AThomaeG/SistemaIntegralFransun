@@ -23,6 +23,7 @@ namespace GF.NombreDelProyecto.Data.Models.Cotizaciones
         public float? total { get; set; }
         public int? id_estatus { get; set; }
         public string? estatus { get; set; }
+        public string? pdf_path { get; set; }
 
     }
 }
