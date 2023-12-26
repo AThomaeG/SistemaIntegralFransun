@@ -288,6 +288,17 @@
                     break;
                 }
             }
+            let ntopRef = json_refacciones.length;
+            for (let iRef = 0; iRef < ntopRef; iRef++) {
+                let refaccion = json_refacciones[iRef];
+                if (refaccion.line_num == response.line_Num) {
+                    json_refacciones[iRef].aceptado = response.aceptado;
+                }
+            }
+            let iLine = $('#infoLinea').html();
+            let codigoActividad = $('#infoCodigo').html();
+            FillRefacciones(iLine, response.line_Num, codigoActividad);
+
             updateResumenReferencias(response);
         }
         else {
