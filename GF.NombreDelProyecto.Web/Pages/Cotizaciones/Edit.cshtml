@@ -611,6 +611,10 @@
         enableWindow();
         if (response.pdf_path) {
             window.open('../../'+response.pdf_path, '_blank');
+            let id_estatus = $('#id_estatus').val();
+            if (id_estatus == 1/*En Proceso*/) {
+                $('#id_estatus').val(2); // Enviada al Cliente
+            }
         }
         else {
             alert(response.error.title + '\n' + response.error.message);

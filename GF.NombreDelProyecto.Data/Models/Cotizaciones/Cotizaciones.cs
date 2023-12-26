@@ -226,7 +226,7 @@ namespace GF.NombreDelProyecto.Data.Models.Cotizaciones
 
             try
             {
-                string query = "EXEC sp_servicios_reporte " + request.Un_id + ", " + request.folio_cot;
+                string query = "EXEC sp_servicios_reporte " + request.Un_id + ", " + request.folio_cot + ", 1";
                 reporte = _connection.Query<CotizacionesPDF>(query).ToArray();
                 response.pdf_path = "documentos/temp/cotizacion_" + request.folio_cot + ".pdf";
 
@@ -254,6 +254,7 @@ namespace GF.NombreDelProyecto.Data.Models.Cotizaciones
                         builder.Replace("{{usuario_correo}}", row.usuario_correo);
                         builder.Replace("{{cliente_tel}}", row.cliente_tel);
                         builder.Replace("{{usuario_telefono}}", row.usuario_telefono);
+                        builder.Replace("{{cliente_correo}}", row.cliente_correo);
                         builder.Replace("{{unidad_modelo}}", row.unidad_modelo);
                         builder.Replace("{{unidad_serie}}", row.unidad_serie);
 
