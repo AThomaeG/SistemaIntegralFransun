@@ -7,6 +7,7 @@ namespace GF.NombreDelProyecto.Data.Repositories
     using GF.NombreDelProyecto.Data.Models.Clientes;
     using GF.NombreDelProyecto.Data.Models.Cotizaciones;
     using GF.NombreDelProyecto.Data.Models.Refacciones;
+    using GF.NombreDelProyecto.Data.Models.Requerimientos;
     using GF.NombreDelProyecto.Data.Models.TipoServs;
     using GF.NombreDelProyecto.Data.Models.Unidades;
 
@@ -67,6 +68,13 @@ namespace GF.NombreDelProyecto.Data.Repositories
         public Cotizaciones Cotizaciones
         {
             get { return _cotizaciones ??= new Cotizaciones(Connection); }
+        }
+
+        // Requerimientos
+        private Requerimientos _requerimientos;
+        public Requerimientos Requerimientos
+        {
+            get { return _requerimientos ??= new Requerimientos(Connection); }
         }
 
         // Clientes

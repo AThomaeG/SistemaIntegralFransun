@@ -1,0 +1,364 @@
+﻿@page
+@using GF.NombreDelProyecto.Data.Models.Sucursales;
+@using GF.NombreDelProyecto.Data.Models.Estatus;
+@model GF.SistemaIntegralFransun.Web.Pages.Requerimientos.IndexModel
+@{
+    ViewData["Title"] = "Requerimientos";
+    var ControllerName = "Requerimientos";
+    var sucursal = new Sucursales();
+    var estatus  = new Estatus();
+    /*
+    var claims = User.Identity as System.Security.Claims.ClaimsIdentity;
+    var Id_Usuario = claims.FindFirst("Email").Value;
+    var nuevo = false;
+    var eliminar = false;
+    var editar = false;
+    if (claims.HasClaim(ControllerName, "btn-nuevo"))
+    {
+        nuevo = true;
+    }
+    if (claims.HasClaim(ControllerName, "btn-eliminar"))
+    {
+        eliminar = true;
+    }
+    if (claims.HasClaim(ControllerName, "btn-editar"))
+    {
+        editar = true;
+    }
+    */
+}
+
+@section Actions {
+    <div id="actions_bar" class="container">
+        <div class="row">
+            <div class="col-4">
+                <div class="h-100 ps-1 d-flex align-items-center">
+                    <nav>
+                        <ol class="breadcrumb m-0">
+                            <li class="breadcrumb-item">Ventas</li>
+                            <li class="breadcrumb-item">Servicios</li>
+                            <li class="breadcrumb-item active" aria-current="page">Requerimientos</li>
+                        </ol>
+                    </nav>
+                </div>
+            </div>
+            <div class="col-8">
+                <div class="d-flex justify-content-end align-items-center gap-3 p-2">
+                    <button title="Agregar requerimiento" onclick="window.location.href = '/Requerimientos/Add'" name="Agregarrequerimiento" class="btn btn-nav-option" type="button">
+                        <svg class="bi" xmlns="http://www.w3.org/2000/svg" fill="currentColor" aria-hidden="true" focusable="false" role="image" viewBox="0 0 16 16" style="width: 16px;">
+                            <path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0zM8.5 4.5a.5.5 0 0 0-1 0v3h-3a.5.5 0 0 0 0 1h3v3a.5.5 0 0 0 1 0v-3h3a.5.5 0 0 0 0-1h-3v-3z"></path>
+                        </svg>
+                        <span class="d-none d-lg-inline-block ms-2">Agregar requerimiento</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+<script src="~/lib/vue/vue.global.prod.js"></script>
+<main v-cloak id="app" class="my-4">
+    <section class="container-fluid">
+        <div class="row g-3 mb-4" v-if="cardsVisible" style="display: none;">
+            <template v-for="card in cards" v-key="card.id">
+                <div class="col-12 col-sm-6 col-md-6 col-lg-6 col-xl-3">
+                    <button class="shadow btn btn-notification text-white" type="button" v-bind:title="card.title" v-bind:class="'btn-' + card.color">
+                        @*<svg image class="fs-3">
+                        <path d="M9.293 0H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V4.707A1 1 0 0 0 13.707 4L10 .293A1 1 0 0 0 9.293 0zM9.5 3.5v-2l3 3h-2a1 1 0 0 1-1-1zM4.5 9a.5.5 0 0 1 0-1h7a.5.5 0 0 1 0 1h-7zM4 10.5a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 0 1h-7a.5.5 0 0 1-.5-.5zm.5 2.5a.5.5 0 0 1 0-1h4a.5.5 0 0 1 0 1h-4z" />
+                        </svg>*@
+                        <picture>
+                            <source srcset="~/images/fluent/page_with_curl_3d.webp" type="image/webp">
+                            <img class="img-fluid" src="~/images/fluent/page_with_curl_3d.png" style="filter: drop-shadow(0 0.2rem 0.25rem rgba(0, 0, 0, .5));" alt="File" />
+                        </picture>
+                        <p class="m-0 text-end">
+                            <span v-text="card.label"></span>
+                            <badge is-rounded="true" class="px-3 py-2 ms-2 bg-white text-muted" v-text="card.count" v-bind:title="card.title" data-bs-toggle="popover" data-bs-trigger="hover focus" v-bind:data-bs-content="card.description"></badge>
+                        </p>
+                    </button>
+                </div>
+            </template>
+        </div>
+        <div class="row g-3 mb-3">
+            <div class="col-12 col-sm-6 col-md-6 col-lg-6 col-xl-3">
+                <div class="input-group shadow-sm">
+                    <span class="input-group-text bg-white text-muted border-0">
+                        Sucursal:
+                    </span>
+                    <select name="sucursalOptions" title="Sucursal options" v-model="filter.selectedSucursalOptionId" class="form-select border-0 bg-white shadow-none">
+                        <option v-for="sucursal in filter.sucursalOptions" v-bind:value="sucursal.id" v-text="sucursal.name"></option>
+                    </select>
+                </div>
+            </div>
+            <div class="col-12 col-sm-6 col-md-6 col-lg-6 col-xl-3">
+                <div class="input-group shadow-sm">
+                    <span class="input-group-text bg-white text-muted border-0">
+                        Desde:
+                    </span>
+                    <input name="dateFrom" title="Date from" v-model="filter.from" type="date" class="form-control border-0 shadow-none text-center" />
+                </div>
+            </div>
+            <div class="col-12 col-sm-6 col-md-6 col-lg-6 col-xl-3">
+                <div class="input-group shadow-sm">
+                    <span class="input-group-text bg-white text-muted border-0">
+                        Hasta:
+                    </span>
+                    <input name="dateTo" title="Date to" v-model="filter.to" type="date" class="form-control border-0 shadow-none text-center" />
+                </div>
+            </div>
+            <div class="col-12 col-sm-6 col-md-6 col-lg-6 col-xl-3">
+                <div class="input-group shadow-sm">
+                    <span class="input-group-text bg-white text-muted border-0">
+                        Estatus:
+                    </span>
+                    <select name="statusOptions" title="Status options" v-model="filter.selectedStatusOptionId" class="form-select border-0 bg-white shadow-none">
+                        <option v-for="status in filter.statusOptions" v-bind:value="status.id" v-text="status.name"></option>
+                    </select>
+                </div>
+            </div>
+            <!--
+            <div class="col-12 col-sm-6 col-md-6 col-lg-6 col-xl-3">
+                <div class="input-group shadow-sm">
+                    <input name="searchText" title="Search text" v-model.trim="filter.searchText" type="text" class="form-control border-0 shadow-none text-center" maxlength="100" placeholder="Busqueda" />
+                    <span class="input-group-text bg-white text-muted border-0">
+                        <svg image>
+                            <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001c.03.04.062.078.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1.007 1.007 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0z" />
+                        </svg>
+                    </span>
+                </div>
+            </div>
+            -->
+        </div>
+        <div class="row">
+            <div class="col-12">
+                <div class="card border-0 shadow-sm mt-1">
+                    <div class="card-body shadow-sm">
+                        <div v-if="isLoading" class="text-center p-3">
+                            <div class="spinner-border text-secondary" role="status">
+                                <span class="visually-hidden">Loading...</span>
+                            </div>
+                        </div>
+                        <div v-else="isLoading" class="table-responsive">
+                            <table class="table table-hover m-0">
+                                <thead>
+                                    <tr>
+                                        <th class="text-muted text-center" scope="col">Requerimiento</th>
+                                        <th class="text-muted text-center" scope="col">Unidad</th>
+                                        <th class="text-muted text-center" scope="col">Tipo</th>
+                                        <th class="text-muted text-center" scope="col">Requiere TOT</th>
+                                        <th class="text-muted" scope="col">Cliente</th>
+                                        <th class="text-muted" scope="col" style="text-align: right;">Monto MO</th>
+                                        <th class="text-muted" scope="col" style="text-align: right;">Monto Ref</th>
+                                        <th class="text-muted" scope="col" style="text-align: right;">Monto TOT</th>
+                                        <th class="text-muted" scope="col" style="text-align: right;">Total</th>
+                                        <th class="text-muted text-center" scope="col">Estatus</th>
+                                        <th class="text-muted text-center" scope="col"></th>
+                                    </tr>
+                                </thead>
+                                <tbody class="border-0" v-for="item in filteredItems">
+                                    <tr class="border-0" v-on:click="onRowClicked(item)" style="cursor:pointer">
+                                        <td class="text-center align-middle" scope="row">{{item.reqID}}</td>
+                                        <td class="text-center align-middle">{{item.unidad_nombrecorto}}</td>
+                                        <td class="text-center align-middle" scope="row">{{item.clave_servicio}}</td>
+                                        <td class="text-center align-middle" scope="row">
+                                            <input class="form-check-input" type="checkbox" v-model="item.requiere_tot" v-bind:id="item.nofolio" :id="'req-tot-'.item.nofolio" disabled>
+                                        </td>
+                                        <td class="align-middle">{{item.cliente}}</td>
+                                        <td class="align-middle" style="text-align: right;">{{item.smonto_mo}}</td>
+                                        <td class="align-middle" style="text-align: right;">{{item.smonto_ref}}</td>
+                                        <td class="align-middle" style="text-align: right;">{{item.smonto_tot}}</td>
+                                        <td class="align-middle" style="text-align: right;">{{item.stotal}}</td>
+                                        <td class="text-center align-middle">{{item.estatus}}</td>
+                                        <td class="text-center align-middle" style="text-wrap: nowrap;">
+                                            <button title="Aprobar requerimiento" v-on:click.stop="approveCotizacion(item)" v-bind:disabled="item.id_estatus !== 2" class="btn btn-nav-option btnStatus" type="button">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-hand-thumbs-up-fill" viewBox="0 0 16 16" v-bind:style="(item.id_estatus !== 2) ? 'opacity:0.4;' : ''">
+                                                    <path d="M6.956 1.745C7.021.81 7.908.087 8.864.325l.261.066c.463.116.874.456 1.012.965.22.816.533 2.511.062 4.51a9.84 9.84 0 0 1 .443-.051c.713-.065 1.669-.072 2.516.21.518.173.994.681 1.2 1.273.184.532.16 1.162-.234 1.733.058.119.103.242.138.363.077.27.113.567.113.856 0 .289-.036.586-.113.856-.039.135-.09.273-.16.404.169.387.107.819-.003 1.148a3.163 3.163 0 0 1-.488.901c.054.152.076.312.076.465 0 .305-.089.625-.253.912C13.1 15.522 12.437 16 11.5 16H8c-.605 0-1.07-.081-1.466-.218a4.82 4.82 0 0 1-.97-.484l-.048-.03c-.504-.307-.999-.609-2.068-.722C2.682 14.464 2 13.846 2 13V9c0-.85.685-1.432 1.357-1.615.849-.232 1.574-.787 2.132-1.41.56-.627.914-1.28 1.039-1.639.199-.575.356-1.539.428-2.59z" />
+                                                </svg>
+                                            </button>
+                                            <button title="Next requerimiento" v-on:click.stop="authorizeCotizacion(item);" v-bind:disabled="item.id_estatus !== 3" class="btn btn-nav-option btnStatus" type="button">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-currency-dollar" viewBox="0 0 16 16" v-bind:style="(item.id_estatus !== 3) ? 'opacity:0.4;' : ''">
+                                                    <path d="M4 10.781c.148 1.667 1.513 2.85 3.591 3.003V15h1.043v-1.216c2.27-.179 3.678-1.438 3.678-3.3 0-1.59-.947-2.51-2.956-3.028l-.722-.187V3.467c1.122.11 1.879.714 2.07 1.616h1.47c-.166-1.6-1.54-2.748-3.54-2.875V1H7.591v1.233c-1.939.23-3.27 1.472-3.27 3.156 0 1.454.966 2.483 2.661 2.917l.61.162v4.031c-1.149-.17-1.94-.8-2.131-1.718H4zm3.391-3.836c-1.043-.263-1.6-.825-1.6-1.616 0-.944.704-1.641 1.8-1.828v3.495l-.2-.05zm1.591 1.872c1.287.323 1.852.859 1.852 1.769 0 1.097-.826 1.828-2.2 1.939V8.73l.348.086z" />
+                                                </svg>
+                                            </button>
+                                            <button title="Next to Next requerimiento" v-on:click.stop="validateCotizacion(item);" v-bind:disabled="item.id_estatus !== 5" class="btn btn-nav-option btnStatus" type="button">
+                                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-file-earmark-text-fill" viewBox="0 0 16 16" v-bind:style="(item.id_estatus !== 5) ? 'opacity:0.4;' : ''">
+                                                    <path d="M9.293 0H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V4.707A1 1 0 0 0 13.707 4L10 .293A1 1 0 0 0 9.293 0M9.5 3.5v-2l3 3h-2a1 1 0 0 1-1-1M4.5 9a.5.5 0 0 1 0-1h7a.5.5 0 0 1 0 1zM4 10.5a.5.5 0 0 1 .5-.5h7a.5.5 0 0 1 0 1h-7a.5.5 0 0 1-.5-.5m.5 2.5a.5.5 0 0 1 0-1h4a.5.5 0 0 1 0 1z" />
+                                                </svg>
+                                            </button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="card-footer border-0">
+                        <p class="m-0 text-muted">{{vitems}} registros</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+@section scripts
+    {
+    <script>
+        var json_sucursales = @Json.Serialize(sucursal.GetListado());
+        var json_estatus = @Json.Serialize(estatus.GetListado());
+
+        const repository = new Repository();
+
+        /*  Generación de controladores */
+        const WindowController = {
+            data() {
+                let sucursalOptions = [];
+                sucursalOptions.push(
+                    { id: 0, name: 'Todas' },
+                );
+                for (let i in json_sucursales) {
+                    sucursalOptions.push(
+                        { id: json_sucursales[i].id_sucursal, name: json_sucursales[i].sucursal },
+                    );
+                }
+
+                let statusOptions = [];
+                statusOptions.push(
+                    { id: 0, name: 'Todos' },
+                );
+                for (let i in json_estatus) {
+                    statusOptions.push(
+                        { id: json_estatus[i].status, name: json_estatus[i].descripcion },
+                    );
+                }
+                return {
+                    cards: [
+                    ],
+                    filter: {
+                        searchText: null,
+                        from: '@(DateTime.Now.Year)-01-01',
+                        to: '@(DateTime.Now.Year)-12-31',
+                        selectedStatusOptionId: 0,
+                        statusOptions: statusOptions,
+                        selectedSucursalOptionId: 0,
+                        sucursalOptions: sucursalOptions
+                    },
+                    items: [],
+                    cardsVisible: false,
+                    isLoading: false,
+                    vitems: 0,
+                }
+            },
+            watch: {
+
+                'filter.from': function (newVal, oldVal) {
+                    this.onLoadTable();
+                },
+
+                'filter.to': function (newVal, oldVal) {
+                    this.onLoadTable();
+                }
+
+            },
+            computed: {
+
+                filteredItems() {
+
+                    this.vitems = 0;
+                    if (this.items == null || this.items.length === 0) {
+                        return [];
+                    }
+
+                    const optionSucursal = this.filter.selectedSucursalOptionId;
+                    let result = this.items;
+                    if (optionSucursal !== 0) {
+                        result = this.items.filter(e => [optionSucursal].includes(e.id_sucursal));
+                    }
+
+                    const option = this.filter.selectedStatusOptionId;
+                    if (option !== 0) {
+                        result = result.filter(e => [option].includes(e.id_estatus));
+                    }
+
+                    const text = this.filter.searchText;
+
+                    if (text && result.length !== 0) {
+                        result = result.filter(e => e.name?.includes(text)
+                            || e.name?.includes(text)
+                            || e.serial?.includes(text)
+                            || e.status.includes(text)
+                            || e.id.toString().includes(text)
+                            || e.workOrderCode?.includes(text)
+                        );
+                    }
+                    this.vitems = result.length;
+
+                    return result;
+                },
+            },
+            methods: {
+                onRowClicked(row) {
+                    window.location.href = '@Url.Action("Edit", "Requerimientos")/' + row.nofolio;
+                },
+                approveCotizacion(row) {
+                    alert('Aprobar requerimiento ' + row.nofolio);
+                },
+                authorizeCotizacion(row) {
+                    alert('Autorizar requerimiento ' + row.nofolio);
+                },
+                validateCotizacion(row) {
+                    alert('Validar requerimiento ' + row.nofolio);
+                },
+                onHideCards() {
+                    this.cardsVisible = !(this.cardsVisible);
+                },
+                async onLoadTable() {
+
+                    this.isLoading = true;
+                    let response = null;
+                    let regexp = new RegExp('-', "gi");
+
+                    const filter = {
+                        controller: 'Requerimientos',
+                        StartDate: this.filter.from.replace(regexp, ''),
+                        EndDate: this.filter.to.replace(regexp, '')
+                    }
+
+                    try {
+                        response = await repository.Requerimientos.GetRequerimientos(filter);
+                    }
+                    catch (error) {
+                        console.log(error);
+                        //Dialog.error(error.title, error.Message);
+                        return;
+                    }
+
+                    this.vitems = 0;
+                    let regs    = (response.success) ? response.data : [];
+                    if (regs) {
+                        /*
+                        for (let reg of regs) {
+                            if (reg.date) {
+                                reg.date = new Date(reg.date);
+                            }
+                            reg.smonto_mo = formatNumber(reg.monto_mo, "#,##0.00");
+                            reg.smonto_ref = formatNumber(reg.monto_ref, "#,##0.00");
+                            reg.smonto_tot = formatNumber(reg.monto_tot, "#,##0.00");
+                            reg.stotal = formatNumber(reg.total, "#,##0.00");
+                        }
+                        */
+
+                        this.items  = regs;
+                        this.vitems = this.items.length;
+                    }
+                    this.isLoading = false;
+                }
+            },
+            async mounted() {
+                await this.onLoadTable();
+            }
+        };
+
+        /* Inicializar controladores */
+        const controller = Vue
+            .createApp(WindowController)
+            .mount('#app');
+
+    </script>
+}

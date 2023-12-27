@@ -63,6 +63,7 @@ class Repository {
 		this._roles = null;
 		this._usuarios = null;
 		this._cotizaciones = null;
+		this._requerimientos = null;
 		this._items = null;
 	}
 
@@ -136,6 +137,15 @@ class Repository {
 		}
 
 		return this._cotizaciones;
+	}
+
+
+	get Requerimientos() {
+		if (!this._requerimientos) {
+			this._requerimientos = new RequerimientosController(this.Url);
+		}
+
+		return this._requerimientos;
 	}
 
 	get Items() {
@@ -297,6 +307,16 @@ class CotizacionesController {
 
 	GetServicios(request) {
 		return Requests('POST', this.Url + "/GetServicios", request);
+	}
+}
+
+class RequerimientosController {
+	constructor(url = '') {
+		this.Url = url + 'Requerimientos';
+	}
+
+	GetRequerimientos(request) {
+		return Requests('POST', this.Url + "/GetRequerimientos", request);
 	}
 }
 
