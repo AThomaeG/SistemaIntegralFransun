@@ -59,5 +59,13 @@ namespace GF.SistemaIntegralFransun.Web.Controllers
         {
             return _context.Cotizaciones.PDF(request);
         }
+
+        [Route("api/Cotizaciones/SetEstatus")]
+        [HttpGet]
+        [HttpPost]
+        public CotizacionesResponse SetEstatus(CotizacionesRequest request)
+        {
+            return _context.Cotizaciones.SetEstatus(request);
+        }
     }
 }

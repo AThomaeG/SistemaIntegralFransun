@@ -441,5 +441,40 @@ namespace GF.NombreDelProyecto.Data.Models.Cotizaciones
 
             return response;
         }
+
+        public CotizacionesResponse SetEstatus(CotizacionesRequest request)
+        {
+            CotizacionesResponse resultado = null;
+            try
+            {
+                string query = "sp_servicios_estatus";
+                var query_values = new
+                {
+                    @Un_Id = request.Un_id,
+                    @folio_cot = request.folio_cot,
+                    @statusnew = request.statusnew,
+                    @UserId = 1,
+                    @Error = 0
+                };
+                resultado = _connection.QueryFirstOrDefault<CotizacionesResponse>(query, query_values, commandType: CommandType.StoredProcedure);
+                resultado.nofolio   = request.folio_cot;
+                resultado.statusnew = request.statusnew;
+                if (resultado.statusnew == 3)
+                {
+                    // mandar correo de autorizacion
+                }
+            }
+            catch (Exception exception)
+            {
+                repository.Exception(_connection, exception);
+                throw exception;
+            }
+            finally
+            {
+                //_connection?.Dispose();
+            }
+
+            return resultado;
+        }
     }
 }

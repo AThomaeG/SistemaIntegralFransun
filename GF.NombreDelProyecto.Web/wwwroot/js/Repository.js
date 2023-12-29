@@ -308,6 +308,10 @@ class CotizacionesController {
 	GetServicios(request) {
 		return Requests('POST', this.Url + "/GetServicios", request);
 	}
+
+	SetEstatus(request) {
+		return Requests('POST', this.Url + "/SetEstatus", request);
+	}
 }
 
 class RequerimientosController {
