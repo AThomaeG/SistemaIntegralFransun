@@ -18,7 +18,7 @@
 
   <ItemGroup>
     <Reference Include="GF.TransferUtilities.Api">
-      <HintPath>C:\Users\iretta\Downloads\ProyectosExtras\Inntek\GF.TransferUtilities.Api.dll</HintPath>
+      <HintPath>C:\proyectos_net\GF.TransferUtilities.Api.dll</HintPath>
     </Reference>
   </ItemGroup>
 

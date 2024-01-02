@@ -42,7 +42,7 @@ namespace GF.NombreDelProyecto.Data.Models.Requerimientos
 
             try
             {
-                string query = "select ReqID from Req_Suc_MST";
+                string query = "select ReqID, SucursalID, convert(varchar, FechaReq, 103), Tipo, Estado, MontoTotal, AsesorID from Req_Suc_MST WHERE Un_Id=2";
                 acciones = _connection.Query<RequerimientosResponse>(query).ToArray();
             }
             catch (Exception exception)
@@ -56,6 +56,44 @@ namespace GF.NombreDelProyecto.Data.Models.Requerimientos
 
             return acciones;
         }
+
+        private SqlConnection GetConnection()
+        {
+            if (pConnection == null)
+            {
+                pConnection = new SqlConnection("Data Source=ITFSERWEBPROD1\\SQLPROD22;Initial Catalog=DB_SUNITGF;User ID=desarrolloext;Password=D12345E;TrustServerCertificate=True;");
+
+                if (pConnection.State != System.Data.ConnectionState.Open)
+                {
+                    pConnection.Open();
+                }
+            }
+
+            return pConnection;
+        }
+
+        public RequerimientosGet Get(int? Un_id, string? ReqID)
+        {
+            SqlConnection _connection = this.GetConnection();
+            RequerimientosGet requerimiento = null;
+
+            try
+            {
+                string query = "EXEC sp_servicios_obtiene " + Un_id + ", " + ReqID;
+                requerimiento = _connection.Query<RequerimientosGet>(query).First();
+            }
+            catch (Exception exception)
+            {
+                throw exception;
+            }
+            finally
+            {
+                //_connection?.Dispose();
+            }
+
+            return requerimiento;
+        }
+
         /*
         public ResultadoResponse Save(RequerimientosRequest request)
         {

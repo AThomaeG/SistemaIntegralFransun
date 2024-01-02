@@ -10,5 +10,13 @@ namespace GF.NombreDelProyecto.Data.Models.Requerimientos
     public class RequerimientosResponse
     {
         public string? ReqID { get; set; }
+        public string? SucursalID { get; set; }
+        public DateTime? FechaReq { get; set; }
+        public string? Tipo { get; set; }
+        public string? Estado { get; set; }
+        public decimal MontoTotal { get; set; }
+        public int AsesorId { get; set; }
+
+
     }
 }

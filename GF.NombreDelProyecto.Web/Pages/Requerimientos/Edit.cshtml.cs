@@ -1,0 +1,61 @@
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.RazorPages;
+
+namespace GF.SistemaIntegralFransun.Web.Pages.Requerimientos
+{
+    using GF.NombreDelProyecto.Data.Models.Requerimientos;
+    using GF.NombreDelProyecto.Data.Models.TipoServs;
+    using Microsoft.AspNetCore.Mvc.Rendering;
+    using Microsoft.Data.SqlClient;
+    using Microsoft.EntityFrameworkCore.Metadata.Internal;
+    using Newtonsoft.Json;
+
+    public class EditModel : PageModel
+    {
+        [BindProperty]
+      
+        public int? Un_id { get; set; }
+        public string? ReqID { get; set; }
+        public string? SucursalID { get; set; }
+        public string? FechaReq { get; set; }
+        public int? Estado { get; set; }
+        public string? Tipo { get; set; }
+        public string? Cubierto { get; set; }
+        public string? FechaCubierto { get; set; }
+        public decimal? MontoTotal { get; set; }
+        public string? PedidoID { get; set; }
+        public string? AsesorID { get; set; }
+        public string? Fecha_Actualizacion { get; set; }
+        public string? Fecha_Creacion { get; set; }
+      
+       //public CotizacionesActividades[]? actividades { get; set; }
+       // public CotizacionesRefacciones[]? refacciones { get; set; }
+       // public CotizacionesSeguimiento? seguimiento { get; set; }
+
+        public async Task<IActionResult> OnGetAsync(int Un_Id,string ReqID)
+        {
+            this.Un_id = 2;
+            this.ReqID = ReqID;
+            var oRequerimiento = new Requerimientos();
+            var requerimiento  = oRequerimiento.Get(this.Un_id, this.ReqID);
+            this.SucursalID = requerimiento.SucursalID;
+            this.FechaReq = requerimiento.FechaReq.ToString();
+            this.Estado = 1; /* requerimiento.Estado.; */
+            this.Tipo = requerimiento.Tipo;
+            this.Cubierto = "False"; /*requerimiento.Cubierto;*/
+            this.FechaCubierto = "01/01/2024"; /* requerimiento.FechaCubierto;*/
+            this.MontoTotal = requerimiento.MontoTotal;
+            /*this.PedidoID = requerimiento.PedidoID;
+            this.AsesorID = requerimiento.AsesorID;
+            this.Fecha_Actualizacion = requerimiento.Fecha_Actualizacion;
+            this.Fecha_Creacion = requerimiento.Fecha_Creacion;*/
+    
+
+           // this.actividades = oCotizacion.GetActividades(this.Un_id, this.Nofolio);
+           // this.refacciones = oCotizacion.GetRefacciones(this.Un_id, this.Nofolio);
+           // this.seguimiento = oCotizacion.GetSeguimiento(this.Un_id, this.Nofolio);
+
+            return Page();
+        }
+    }
+}
