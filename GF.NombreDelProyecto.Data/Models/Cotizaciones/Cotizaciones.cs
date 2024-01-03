@@ -15,6 +15,12 @@ namespace GF.NombreDelProyecto.Data.Models.Cotizaciones
     using System.Text;
     using GF.NombreDelProyecto.Data.Models.Unidades;
     using Microsoft.Extensions.Primitives;
+    using Azure;
+    using Ener.Cotizaciones.Data.Models;
+    using Ener.Cotizaciones.Data;
+    using GF.NombreDelProyecto.Data.Models.Clientes;
+    using GF.NombreDelProyecto.Data.Models.Sucursales;
+    using Microsoft.Win32;
 
     public class Cotizaciones
     {
@@ -459,9 +465,34 @@ namespace GF.NombreDelProyecto.Data.Models.Cotizaciones
                 resultado = _connection.QueryFirstOrDefault<CotizacionesResponse>(query, query_values, commandType: CommandType.StoredProcedure);
                 resultado.nofolio   = request.folio_cot;
                 resultado.statusnew = request.statusnew;
-                if (resultado.statusnew == 3)
+                if (false && resultado.statusnew == 5)
                 {
                     // mandar correo de autorizacion
+                    try
+                    {
+                        string email = "ivangiancarlo@hotmail.com";
+                        int? folio_cot = request.folio_cot;
+                        string operation = "Prueba";
+                        EmailUtilities.SendEmail(_connection, new EmailInfo()
+                        {
+                            EmailAddress = email,
+                            Cotizacion = folio_cot,
+                            Subject = $"Portal de facturación de servicios - {operation}",
+                            Notas = "",
+                            Titulo = operation,
+                            Asesor = "Asesor", // registro.SellManagerCode ?? "-"
+                            Cliente = "Cliente",
+                            Estado = "Estado",
+                            Sucursal = "Sucursal",
+                            Unidad = "Unidad",
+                            Descripcion = operation,
+                            LinkPortal = $"Cotizaciones/Aprobar/{folio_cot}",
+                        });
+                    }
+                    catch (Exception)
+                    {
+                        throw;
+                    }
                 }
             }
             catch (Exception exception)
