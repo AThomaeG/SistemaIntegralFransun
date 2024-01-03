@@ -42,7 +42,7 @@ namespace GF.NombreDelProyecto.Data.Models.Requerimientos
 
             try
             {
-                string query = "select ReqID, SucursalID, convert(varchar, FechaReq, 103), Tipo, Estado, MontoTotal, AsesorID from Req_Suc_MST WHERE Un_Id=2";
+                string query = "select ReqID, SucursalID, convert(varchar, FechaReq, 103), Tipo, Estado, MontoTotal as Monto_Total,PedidoID, AsesorID from Req_Suc_MST WHERE Un_Id=2";
                 acciones = _connection.Query<RequerimientosResponse>(query).ToArray();
             }
             catch (Exception exception)

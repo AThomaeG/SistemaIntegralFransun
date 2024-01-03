@@ -19,11 +19,11 @@ namespace GF.SistemaIntegralFransun.Web.Pages.Requerimientos
         public string? ReqID { get; set; }
         public string? SucursalID { get; set; }
         public string? FechaReq { get; set; }
-        public int? Estado { get; set; }
+        public string? Estado { get; set; }
         public string? Tipo { get; set; }
         public string? Cubierto { get; set; }
         public string? FechaCubierto { get; set; }
-        public decimal? MontoTotal { get; set; }
+        public decimal? Monto_Total { get; set; }
         public string? PedidoID { get; set; }
         public string? AsesorID { get; set; }
         public string? Fecha_Actualizacion { get; set; }
@@ -43,14 +43,14 @@ namespace GF.SistemaIntegralFransun.Web.Pages.Requerimientos
             var requerimiento  = oRequerimiento.Get(this.ReqID);
             this.SucursalID = requerimiento.SucursalID;
             this.FechaReq = requerimiento.FechaReq.ToString();
-            this.Estado = 1; /* requerimiento.Estado.; */
+            this.Estado = requerimiento.Estado; 
             this.Tipo = requerimiento.Tipo;
-            this.Cubierto = "False"; /*requerimiento.Cubierto;*/
-            this.FechaCubierto = "01/01/2024"; /* requerimiento.FechaCubierto;*/
-            this.MontoTotal = requerimiento.MontoTotal;
-            /*this.PedidoID = requerimiento.PedidoID;
-            this.AsesorID = requerimiento.AsesorID;
-            this.Fecha_Actualizacion = requerimiento.Fecha_Actualizacion;
+            //this.Cubierto = requerimiento.Cubierto;
+            //this.FechaCubierto = requerimiento.FechaCubierto;
+            this.Monto_Total = requerimiento.Monto_Total;
+            this.PedidoID = requerimiento.PedidoID;
+            this.AsesorID = requerimiento.AsesorID.ToString();
+            /*this.Fecha_Actualizacion = requerimiento.Fecha_Actualizacion;
             this.Fecha_Creacion = requerimiento.Fecha_Creacion;*/
     
 

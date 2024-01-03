@@ -18,13 +18,13 @@
     var ControllerName = '@ControllerName';
     //var json_requerimientos = Json.Serialize(Model.Requerimientos);
    // var json_refacciones = Json.Serialize(Model.refacciones);
-    var fieldForms = ['Un_id', 'ReqID', 'SucursalID', 'FechaReq', 'Estado', 'Tipo', 'Cubierto'];
-    var labelForms = ['Un_id', 'Req', 'Sucursal', 'Fecha', 'Estado', 'Tipo', 'Cubierto'];
+    var fieldForms = ['Un_id', 'ReqID', 'SucursalID', 'FechaReq', 'Estado', 'Tipo', 'Cubierto','FechaCubierto','PedidoID','Monto_Total','AsesorID'];
+    var labelForms = ['Un_id', 'Req', 'Sucursal', 'Fecha', 'Estado', 'Tipo', 'Cubierto', 'FechaCubierto', 'PedidoID', 'Monto_Total', 'AsesorID'];
 
     function OnStart() {
         let monto;
   
-        monto = formatNumber(@Model.MontoTotal, "#,##0.00");
+        monto = formatNumber(@Model.Monto_Total, "#,##0.00");
         $("#lbl_monto_total").html(monto + ' MXN');
 
         $('.table_actividades').on('click', 'tbody tr', function(event) {
@@ -637,7 +637,7 @@
                         <ol class="breadcrumb m-0">
                             <li class="breadcrumb-item">Ventas</li>
                             <li class="breadcrumb-item">Servicios</li>
-                            <li class="breadcrumb-item active" title="Ir al Listado" aria-current="page" onclick='document.location.href="@Url.Action("Index", "Cotizaciones")"'>Cotizaciones</li>
+                            <li class="breadcrumb-item active" title="Ir al Listado" aria-current="page" onclick='document.location.href="@Url.Action("Index", "Requerimientos")"'>Requerimientos</li>
                         </ol>
                     </nav>
                 </div>
@@ -651,11 +651,11 @@
                         </svg>
                         <span class="d-none d-lg-inline-block ms-2">Imprimir Cotización</span>
                     </button>
-                    <button title="Guardar cotización" onclick="gotoSave();" name="AgregarCotizacion" class="btn btn-nav-option" type="button">
+                    <button title="Guardar requerimiento" onclick="gotoSave();" name="AgregarCotizacion" class="btn btn-nav-option" type="button">
                         <svg class="bi" xmlns="http://www.w3.org/2000/svg" fill="currentColor" aria-hidden="true" focusable="false" role="image" viewBox="0 0 16 16" style="width: 16px;">
                             <path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0zM8.5 4.5a.5.5 0 0 0-1 0v3h-3a.5.5 0 0 0 0 1h3v3a.5.5 0 0 0 1 0v-3h3a.5.5 0 0 0 0-1h-3v-3z"></path>
                         </svg>
-                        <span class="d-none d-lg-inline-block ms-2">Guardar Cotización</span>
+                        <span class="d-none d-lg-inline-block ms-2">Guardar requerimiento</span>
                     </button>
                 </div>
             </div>
@@ -809,14 +809,14 @@
             <div class="col-md-9">
                 <ul class="nav nav-tabs" id="tabGeneral" role="tablist">
                     <li class="nav-item" role="presentation">
-                        <button class="nav-link active" id="detalle-tab" data-bs-toggle="tab" data-bs-target="#detalle" type="button" role="tab" aria-controls="detalle" aria-selected="true">Detalles</button>
+                        <button class="nav-link active" id="detalle-tab" data-bs-toggle="tab" data-bs-target="#detalle" type="button" role="tab" aria-controls="detalle" aria-selected="true">Editar</button>
                     </li>
                   <!--  <li class="nav-item" role="presentation">
                         <button class="nav-link" id="actividades-tab" data-bs-toggle="tab" data-bs-target="#actividades" type="button" role="tab" aria-controls="actividades" aria-selected="false">Actividades y MO</button>
-                      </li>-->
+                      </li>
                     <li class="nav-item" role="presentation">
                         <button class="nav-link" id="seguimiento-tab" data-bs-toggle="tab" data-bs-target="#seguimiento" type="button" role="tab" aria-controls="seguimiento" aria-selected="false">Seguimiento</button>
-                    </li>
+                    </li>-->
                 </ul>
                 <div class="tab-content" id="tabGeneralContent">
                     <div class="tab-pane fade show active" id="detalle" role="tabpanel" aria-labelledby="detalle-tab">
@@ -833,18 +833,23 @@
                                 <!--<div class="form-group col-md-3">
                                     <label for="OT_Generada">OT Generada</label>
                                     <input type="text" class="form-control form-control-sm" id="OT_Generada" placeholder="OT Generada" readonly asp-for="Ot_Ref">
-                                </div>-->
-                                <div class="form-group col-md-3">
-                                    <label for="Departamento">Sucursal *</label>
-                                    @Html.DropDownListFor(model => model.SucursalID, (SelectList)sucursales, "Seleccione una sucursal", new { @class = "form-select form-select-sm", required = "required" })
                                 </div>
                                 <div class="form-group col-md-3">
-                                    <label for="Tipo">
-                                        <svg style="margin-top: -3px;" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-tag-fill" viewBox="0 0 16 16">
-                                            <path d="M2 1a1 1 0 0 0-1 1v4.586a1 1 0 0 0 .293.707l7 7a1 1 0 0 0 1.414 0l4.586-4.586a1 1 0 0 0 0-1.414l-7-7A1 1 0 0 0 6.586 1zm4 3.5a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0" />
-                                        </svg> Tipo *
-                                    </label>
-                                    @Html.DropDownListFor(model => model.Tipo, (SelectList)tiposServ, "Seleccione un tipo", new { @class = "form-select form-select-sm", required = "required" })
+                                    <label for="Departamento">Sucursal *</label>
+                                    Html.DropDownListFor(model => model.SucursalID, (SelectList)sucursales, "Seleccione una sucursal", new { class = "form-select form-select-sm", required = "required" })
+                                </div>-->
+                                <div class="form-group col-md-3">
+                                    <label for="SucursalID">Sucursal</label>
+                                    <input type="text" class="form-control form-control-sm" id="Sucursal" placeholder="Sucursal" required readonly asp-for="SucursalID">
+                                </div>
+                                <div class="form-group col-md-3">
+                                    <input type="radio" id="opcion1" name="opciones" value="U" asp-for="Tipo">
+                                    <label for="opcion1">Urgente</label><br>
+
+                                    <input type="radio" id="opcion2" name="opciones" value="P" asp-for="Tipo">
+                                    <label for="opcion2">Programado</label><br>
+
+                                                                       
                                 </div>
                             </div>
 
@@ -852,52 +857,38 @@
 
                             <div class="row">
                                 <div class="form-group col-md-3">
-                                    <label for="CodigoUnidad">Código Unidad *</label>
-                                    <input type="text" class="form-control form-control-sm" id="Fecha" placeholder="Fecha" required readonly asp-for="FechaReq">
+                                    <label for="FechaReq">Fecha Requerida</label>
+                                    <input type="text" class="form-control form-control-sm" id="Fecha" placeholder="Fecha" required asp-for="FechaReq">
                                 </div>
                                 <div class="form-group col-md-3">
-                                    <label for="Unidad">
-                                        <svg style="margin-top: -3px;" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-truck" viewBox="0 0 16 16">
-                                            <path d="M0 3.5A1.5 1.5 0 0 1 1.5 2h9A1.5 1.5 0 0 1 12 3.5V5h1.02a1.5 1.5 0 0 1 1.17.563l1.481 1.85a1.5 1.5 0 0 1 .329.938V10.5a1.5 1.5 0 0 1-1.5 1.5H14a2 2 0 1 1-4 0H5a2 2 0 1 1-3.998-.085A1.5 1.5 0 0 1 0 10.5zm1.294 7.456A1.999 1.999 0 0 1 4.732 11h5.536a2.01 2.01 0 0 1 .732-.732V3.5a.5.5 0 0 0-.5-.5h-9a.5.5 0 0 0-.5.5v7a.5.5 0 0 0 .294.456M12 10a2 2 0 0 1 1.732 1h.768a.5.5 0 0 0 .5-.5V8.35a.5.5 0 0 0-.11-.312l-1.48-1.85A.5.5 0 0 0 13.02 6H12zm-9 1a1 1 0 1 0 0 2 1 1 0 0 0 0-2m9 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2" />
-                                        </svg> Unidad
-                                    </label>
-                                    <div class="input-group">
-                                        <input type="search" class="form-control form-control-sm" id="Pedido" placeholder="Pedido" required asp-for="PedidoID">
-                                        <div class="input-group-append">
-                                            <button class="btn btn-outline-secondary btnBuscar" type="button" controller="Unidades" showcols="n_unidad" setinputs="CodigoUnidad=id_unidad,Unidad=n_unidad,Num_economico=no_serie,VIN=n_modelo">Buscar</button>
-                                        </div>
-                                    </div>
+                                     <label for="Pedido">Pedido</label>
+                                     <input type="text" class="form-control form-control-sm" id="Pedido" placeholder="Pedido" readonly asp-for="PedidoID">
+                                  
+                                </div>
+                             
+                                <div class="form-group col-md-3">
+                                    <label for="Cubierto">Cubierto</label>
+                                    <input type="checkbox" class="form-control form-control-sm" id="Cubierto" placeholder="Cubierto" readonly asp-for="Cubierto">
                                 </div>
                                 <div class="form-group col-md-3">
-                                    <label for="Num_economico">Núm. económico</label>
-                                    <input type="text" class="form-control form-control-sm" id="Estado" placeholder="Estado" readonly asp-for="Estado">
-                                </div>
-                                <div class="form-group col-md-3">
-                                    <label for="VIN">VIN</label>
-                                    <input type="text" class="form-control form-control-sm" id="Cubierto" placeholder="Cubierto" readonly asp-for="Cubierto">
+                                    <label for="FechaCub">Fecha cubierto</label>
+                                    <input type="date" class="form-control form-control-sm" id="FechaCubierto" placeholder="FechaCubierto" required readonly asp-for="FechaCubierto">
                                 </div>
                             </div>
                         </div>
 
                         <br>
 
-                        <h5>Datos del cliente</h5>
-                        <label class="labelH5">Información del cliente asignado a la unidad.</label>
-                        <hr class="hrH5">
-
                         <div class="row">
                             <div class="form-group col-md-3">
-                                <label for="Codigo">Código *</label>
-                                <input type="text" class="form-control form-control-sm" id="FechaCubierto" placeholder="FechaCubierto" required readonly asp-for="FechaCubierto">
+                                <label for="Estatus">Estatus</label>
+                                <input type="text" class="form-control form-control-sm" id="Estado" placeholder="Estado" readonly asp-for="Estado">
                             </div>
-                            <div class="form-group col-md-9">
-                                <label for="Cliente">Cliente</label>
-                                <div class="input-group">
-                                    <input type="search" class="form-control form-control-sm" id="Monto" placeholder="Monto" asp-for="MontoTotal">
-                                    <div class="input-group-append">
-                                        <button class="btn btn-outline-secondary btnBuscar" type="button" controller="Clientes" showcols="nombre" setinputs="Codigo=idCliente,Cliente=nombre">Buscar</button>
-                                    </div>
-                                </div>
+                            <div class="form-group col-md-3">
+                                <label for="Monto">Monto Total</label>
+                               
+                                <input type="number" class="form-control form-control-sm" id="Monto" placeholder="Monto" readonly asp-for="Monto_Total">
+                                                                   
                             </div>
                         </div>
 
