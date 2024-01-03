@@ -15,6 +15,7 @@ namespace GF.SistemaIntegralFransun.Web.Pages.Requerimientos
         [BindProperty]
       
         public int? Un_id { get; set; }
+        public string? id { get; set; }
         public string? ReqID { get; set; }
         public string? SucursalID { get; set; }
         public string? FechaReq { get; set; }
@@ -32,12 +33,14 @@ namespace GF.SistemaIntegralFransun.Web.Pages.Requerimientos
        // public CotizacionesRefacciones[]? refacciones { get; set; }
        // public CotizacionesSeguimiento? seguimiento { get; set; }
 
-        public async Task<IActionResult> OnGetAsync(int Un_Id,string ReqID)
+        public async Task<IActionResult> OnGetAsync(string? ReqID)
+        
         {
             this.Un_id = 2;
             this.ReqID = ReqID;
+            
             var oRequerimiento = new Requerimientos();
-            var requerimiento  = oRequerimiento.Get(this.Un_id, this.ReqID);
+            var requerimiento  = oRequerimiento.Get(this.ReqID);
             this.SucursalID = requerimiento.SucursalID;
             this.FechaReq = requerimiento.FechaReq.ToString();
             this.Estado = 1; /* requerimiento.Estado.; */

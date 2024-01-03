@@ -72,14 +72,14 @@ namespace GF.NombreDelProyecto.Data.Models.Requerimientos
             return pConnection;
         }
 
-        public RequerimientosGet Get(int? Un_id, string? ReqID)
+        public RequerimientosGet Get(string? ReqID)
         {
             SqlConnection _connection = this.GetConnection();
             RequerimientosGet requerimiento = null;
 
             try
             {
-                string query = "EXEC sp_servicios_obtiene " + Un_id + ", " + ReqID;
+                string query = "EXEC sp_req_suc_mst_obtiene 2, '" + ReqID+"'";
                 requerimiento = _connection.Query<RequerimientosGet>(query).First();
             }
             catch (Exception exception)

@@ -298,16 +298,16 @@
             },
             methods: {
                 onRowClicked(row) {
-                    window.location.href = '@Url.Action("Edit", "Requerimientos")/' + row.ReqID;
+                    window.location.href = '@Url.Action("Edit", "Requerimientos")/' + row.reqID;
                 },
                 approveCotizacion(row) {
-                    alert('Aprobar requerimiento ' + row.ReqID);
+                    alert('Aprobar requerimiento ' + row.reqID);
                 },
                 authorizeCotizacion(row) {
-                    alert('Autorizar requerimiento ' + row.ReqID);
+                    alert('Autorizar requerimiento ' + row.reqID);
                 },
                 validateCotizacion(row) {
-                    alert('Validar requerimiento ' + row.ReqID);
+                    alert('Validar requerimiento ' + row.reqID);
                 },
                 onHideCards() {
                     this.cardsVisible = !(this.cardsVisible);
