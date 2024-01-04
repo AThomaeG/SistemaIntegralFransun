@@ -19,5 +19,6 @@ public sealed record EmailInfo
     public string Asesor { get; init; }
     public string Titulo { get; init; }
     public string Notas { get; init; }
-    public string? LinkPortal { get; init; }
+    public string? LinkPortalApprove { get; init; }
+    public string? LinkPortalPause { get; init; }
 }

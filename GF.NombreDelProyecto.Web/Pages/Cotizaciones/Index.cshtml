@@ -325,6 +325,7 @@
                             Un_id: 2,
                             folio_cot: row.nofolio,
                             statusnew: 5,
+                            href: window.location.href.substring(0, window.location.href.lastIndexOf('/Index')),
                         };
                         disableWindow();
                         inntek_repository.Cotizaciones.SetEstatus(request)

@@ -465,7 +465,7 @@ namespace GF.NombreDelProyecto.Data.Models.Cotizaciones
                 resultado = _connection.QueryFirstOrDefault<CotizacionesResponse>(query, query_values, commandType: CommandType.StoredProcedure);
                 resultado.nofolio   = request.folio_cot;
                 resultado.statusnew = request.statusnew;
-                if (false && resultado.statusnew == 5)
+                if (resultado.statusnew == 5)
                 {
                     // mandar correo de autorizacion
                     try
@@ -477,7 +477,7 @@ namespace GF.NombreDelProyecto.Data.Models.Cotizaciones
                         {
                             EmailAddress = email,
                             Cotizacion = folio_cot,
-                            Subject = $"Portal de facturación de servicios - {operation}",
+                            Subject = $"Sistema Integral Fransun - {operation}",
                             Notas = "",
                             Titulo = operation,
                             Asesor = "Asesor", // registro.SellManagerCode ?? "-"
@@ -486,7 +486,8 @@ namespace GF.NombreDelProyecto.Data.Models.Cotizaciones
                             Sucursal = "Sucursal",
                             Unidad = "Unidad",
                             Descripcion = operation,
-                            LinkPortal = $"Cotizaciones/Aprobar/{folio_cot}",
+                            LinkPortalApprove = $"{request.href}/Approve/{folio_cot}",
+                            LinkPortalPause   = $"{request.href}/Pause/{folio_cot}",
                         });
                     }
                     catch (Exception)

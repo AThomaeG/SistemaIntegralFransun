@@ -29,7 +29,8 @@ public static class EmailUtilities
         builder.Replace("{{Asesor}}", info.Asesor);
         builder.Replace("{{Titulo}}", info.Titulo);
         builder.Replace("{{Notas}}", info.Notas);
-        builder.Replace("{{LinkPortal}}", $"https://inntekweb.com.mx:8370/{info.LinkPortal}");
+        builder.Replace("{{LinkPortalApprove}}", $"{info.LinkPortalApprove}");
+        builder.Replace("{{LinkPortalPause}}", $"{info.LinkPortalPause}");
 
         return builder.ToString();
     }

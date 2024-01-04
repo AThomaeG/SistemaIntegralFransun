@@ -67,5 +67,29 @@ namespace GF.SistemaIntegralFransun.Web.Controllers
         {
             return _context.Cotizaciones.SetEstatus(request);
         }
+
+        [HttpGet]
+        public string Approve(int? id)
+        {
+            CotizacionesRequest request = new CotizacionesRequest();
+            request.Un_id     = 2;
+            request.folio_cot = id;
+            request.statusnew = 6;
+            _context.Cotizaciones.SetEstatus(request);
+
+            return $"La Cotización con Folio {id} fué Aprobada exitosamente.";
+        }
+
+        [HttpGet]
+        public string Pause(int? id)
+        {
+            CotizacionesRequest request = new CotizacionesRequest();
+            request.Un_id = 2;
+            request.folio_cot = id;
+            request.statusnew = 7;
+            _context.Cotizaciones.SetEstatus(request);
+
+            return $"La Cotización con Folio {id} fué puesta en Pausa exitosamente.";
+        }
     }
 }
