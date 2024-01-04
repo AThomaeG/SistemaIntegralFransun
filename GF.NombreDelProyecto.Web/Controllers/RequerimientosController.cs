@@ -44,7 +44,7 @@ namespace GF.SistemaIntegralFransun.Web.Controllers
             return response;
         }
 
-        /*
+        
         [Route("api/Requerimientos/Save")]
         [HttpGet]
         [HttpPost]
@@ -53,13 +53,13 @@ namespace GF.SistemaIntegralFransun.Web.Controllers
             return _context.Requerimientos.Save(request);
         }
         
-        [Route("api/Requerimientos/PDF")]
+      /*  [Route("api/Requerimientos/PDF")]
         [HttpGet]
         [HttpPost]
         public RequerimientosResponse PDF(RequerimientosRequest request)
         {
             return _context.Requerimientos.PDF(request);
-        }
-        */
+        }*/
+        
     }
 }

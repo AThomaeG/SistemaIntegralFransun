@@ -17,15 +17,15 @@
 <script>
     var ControllerName = '@ControllerName';
     //var json_requerimientos = Json.Serialize(Model.Requerimientos);
-   // var json_refacciones = Json.Serialize(Model.refacciones);
-    var fieldForms = ['Un_id', 'ReqID', 'SucursalID', 'FechaReq', 'Estado', 'Tipo', 'Cubierto','FechaCubierto','PedidoID','Monto_Total','AsesorID'];
-    var labelForms = ['Un_id', 'Req', 'Sucursal', 'Fecha', 'Estado', 'Tipo', 'Cubierto', 'FechaCubierto', 'PedidoID', 'Monto_Total', 'AsesorID'];
+   // var json_refacciones = Json.Serialize(Model.refacciones); 
+    var fieldForms = ['Req', 'Un_id', 'Sucursal', 'opcion1', 'Fecha', 'Pedido', 'Cubierto', 'FechaCubierto', 'Estado', 'Monto', 'Asesor'];
+    var labelForms = ['Req', 'Un_id', 'Sucursal', 'opcion1', 'Fecha', 'Pedido', 'Cubierto', 'FechaCubierto', 'Estado', 'Monto', 'Asesor'];
 
     function OnStart() {
         let monto;
   
-        monto = formatNumber(@Model.Monto_Total, "#,##0.00");
-        $("#lbl_monto_total").html(monto + ' MXN');
+        monto = formatNumber(@Model.MontoTotal, "#,##0.00");
+        $("#lbl_MontoTotal").html(monto + ' MXN');
 
         $('.table_actividades').on('click', 'tbody tr', function(event) {
             $(this).addClass('highlight').siblings().removeClass('highlight');
@@ -592,8 +592,8 @@
         $("#lbl_monto_ref").html(monto + ' MXN');
         monto = formatNumber(response.monto_servx, "#,##0.00");
         $("#lbl_monto_serv_ext").html(monto + ' MXN');
-        monto = formatNumber(response.monto_total, "#,##0.00");
-        $("#lbl_monto_total").html(monto + ' MXN');
+        monto = formatNumber(response.MontoTotal, "#,##0.00");
+        $("#lbl_MontoTotal").html(monto + ' MXN');
         $("#Fecha_ultimo_estatus").html(response.fcestatus_update);
     }
     function gotoPrintCotizacion() {
@@ -848,8 +848,7 @@
 
                                     <input type="radio" id="opcion2" name="opciones" value="P" asp-for="Tipo">
                                     <label for="opcion2">Programado</label><br>
-
-                                                                       
+                                                                                                           
                                 </div>
                             </div>
 
@@ -858,7 +857,7 @@
                             <div class="row">
                                 <div class="form-group col-md-3">
                                     <label for="FechaReq">Fecha Requerida</label>
-                                    <input type="text" class="form-control form-control-sm" id="Fecha" placeholder="Fecha" required asp-for="FechaReq">
+                                    <input type="date" class="form-control form-control-sm" id="Fecha" placeholder="Fecha" required asp-for="FechaReq">
                                 </div>
                                 <div class="form-group col-md-3">
                                      <label for="Pedido">Pedido</label>
@@ -872,7 +871,7 @@
                                 </div>
                                 <div class="form-group col-md-3">
                                     <label for="FechaCub">Fecha cubierto</label>
-                                    <input type="date" class="form-control form-control-sm" id="FechaCubierto" placeholder="FechaCubierto" required readonly asp-for="FechaCubierto">
+                                    <input type="date" class="form-control form-control-sm" id="FechaCubierto" placeholder="FechaCubierto" readonly asp-for="FechaCubierto">
                                 </div>
                             </div>
                         </div>
@@ -887,8 +886,14 @@
                             <div class="form-group col-md-3">
                                 <label for="Monto">Monto Total</label>
                                
-                                <input type="number" class="form-control form-control-sm" id="Monto" placeholder="Monto" readonly asp-for="Monto_Total">
+                                <input type="number" class="form-control form-control-sm" id="Monto" placeholder="Monto" readonly asp-for="MontoTotal">
                                                                    
+                            </div>
+                            <div class="form-group col-md-3">
+                                <label for="Asesor">Asesor</label>
+
+                                <input type="number" class="form-control form-control-sm" id="Asesor" placeholder="Asesor" readonly asp-for="AsesorID">
+
                             </div>
                         </div>
 
@@ -1173,7 +1178,7 @@
                                     <label class="lbl_costos_desc">Costo Total</label>
                                 </div>
                                 <div class="form-group col-md-5 text-right">
-                                    <label id="lbl_monto_total" class="lbl_costos_monto">Model.Total MXN</label>
+                                    <label id="lbl_MontoTotal" class="lbl_costos_monto">Model.Total MXN</label>
                                 </div>
                             </div>
 

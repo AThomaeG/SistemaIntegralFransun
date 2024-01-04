@@ -36,14 +36,17 @@ namespace GF.NombreDelProyecto.Data.Models.Requerimientos
             repository = new ComunesRepository();
         }
 
+        //convert(varchar, FechaReq, 103)
+
         public RequerimientosResponse[] GetRequerimientos(DateFilter filter)
         {
             RequerimientosResponse[] acciones = null;
 
             try
             {
-                string query = "select ReqID, SucursalID, convert(varchar, FechaReq, 103), Tipo, Estado, MontoTotal as Monto_Total,PedidoID, AsesorID from Req_Suc_MST WHERE Un_Id=2";
+                string query = "select ReqID, SucursalID, FechaReq , Tipo, Estado, MontoTotal,PedidoID, AsesorID from Req_Suc_MST WHERE Un_Id=2";
                 acciones = _connection.Query<RequerimientosResponse>(query).ToArray();
+                
             }
             catch (Exception exception)
             {
@@ -94,50 +97,45 @@ namespace GF.NombreDelProyecto.Data.Models.Requerimientos
             return requerimiento;
         }
 
-        /*
+        
         public ResultadoResponse Save(RequerimientosRequest request)
         {
             ResultadoResponse resultado = null;
             try
             {
-                if (request.folio_cot == null || request.folio_cot <= 0)
+                if (request.ReqID == null )
                 {
-                    string query_insert = "sp_servicios_inserta";
+                    string query_insert = "sp_Req_Suc_MST_insert";
                     var query_values_insert = new
                     {
                         @Un_Id = 2,
-                        @IDSucursal = request.IDSucursal,
-                        @Tipo_Item = "S",
-                        @Tipo_Serv_COt = request.Tipo_Serv_COt,
-                        @IDCliente = request.Codigo,
-                        @id_unidad = request.CodigoUnidad,
-                        @Status_COt = 1,
-                        @Depto = "",
-                        @OT_Ref = "",
-                        @ReqTOT = 0,
-                        @ReqFactura = request.Requiere_factura,
-                        @Note = "",
-                        @UserId = 1,
+                        @IDSucursal = request.SucursalID,
+                        @Tipo = request.Tipo,
+                        @FechaReq = request.FechaReq,
+                        @Estado = request.Estado,
+                        @Cubierto = request.Cubierto,
+                        @FechaCubierto = request.FechaCubierto,
+                        @MontoTotal = 0,
+                        @PedidoID = "",
+                        @AsesorID = 1,
+                        @UserId=1,
                         @Error = 0
                     };
                     resultado = _connection.QueryFirstOrDefault<ResultadoResponse>(query_insert, query_values_insert, commandType: CommandType.StoredProcedure);
                 }
                 else
                 {
-                    string query_update = "sp_servicios_update";
+                    string query_update = "sp_Req_Suc_MST_update";
                     var query_values_update = new
                     {
-                        @Un_Id = request.Un_id,
-                        @folio_cot = request.folio_cot,
-                        @IDSucursal = request.IDSucursal,
-                        @Tipo_Item = "S",
-                        @Tipo_Serv_COt = request.Tipo_Serv_COt,
-                        @IDCliente = request.Codigo,
-                        @id_unidad = request.CodigoUnidad,
-                        @Depto = "",
-                        @ReqFactura = request.Requiere_factura,
-                        @Note = "",
-                        @UserId = 1,
+                        @Un_Id = 2,
+                        @IDSucursal = request.SucursalID,
+                        @Tipo = request.Tipo,
+                        @FechaReq = request.FechaReq,
+                        @Estado = request.Estado,
+                        @Cubierto = request.Cubierto,
+                        @FechaCubierto = request.FechaCubierto,
+                        @MontoTotal = request.MontoTotal,
                         @Error = 0
                     };
                     resultado = _connection.QueryFirstOrDefault<ResultadoResponse>(query_update, query_values_update, commandType: CommandType.StoredProcedure);
@@ -156,6 +154,7 @@ namespace GF.NombreDelProyecto.Data.Models.Requerimientos
             return resultado;
         }
 
+        /*
         private SqlConnection GetConnection()
         {
             if (pConnection == null)

@@ -23,7 +23,7 @@ namespace GF.SistemaIntegralFransun.Web.Pages.Requerimientos
         public string? Tipo { get; set; }
         public string? Cubierto { get; set; }
         public string? FechaCubierto { get; set; }
-        public decimal? Monto_Total { get; set; }
+        public decimal? MontoTotal { get; set; }
         public string? PedidoID { get; set; }
         public string? AsesorID { get; set; }
         public string? Fecha_Actualizacion { get; set; }
@@ -47,7 +47,7 @@ namespace GF.SistemaIntegralFransun.Web.Pages.Requerimientos
             this.Tipo = requerimiento.Tipo;
             //this.Cubierto = requerimiento.Cubierto;
             //this.FechaCubierto = requerimiento.FechaCubierto;
-            this.Monto_Total = requerimiento.Monto_Total;
+            this.MontoTotal = requerimiento.MontoTotal;
             this.PedidoID = requerimiento.PedidoID;
             this.AsesorID = requerimiento.AsesorID.ToString();
             /*this.Fecha_Actualizacion = requerimiento.Fecha_Actualizacion;
