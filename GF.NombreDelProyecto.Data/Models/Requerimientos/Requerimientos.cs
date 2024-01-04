@@ -135,7 +135,9 @@ namespace GF.NombreDelProyecto.Data.Models.Requerimientos
                         @Estado = request.Estado,
                         @Cubierto = request.Cubierto,
                         @FechaCubierto = request.FechaCubierto,
+                        @PedidoID = request.PedidoID,
                         @MontoTotal = request.MontoTotal,
+                        @SesorID = request.AsesorId,
                         @Error = 0
                     };
                     resultado = _connection.QueryFirstOrDefault<ResultadoResponse>(query_update, query_values_update, commandType: CommandType.StoredProcedure);
