@@ -336,17 +336,17 @@
                     this.vitems = 0;
                     let regs    = (response.success) ? response.data : [];
                     if (regs) {
-                        /*
+                        
                         for (let reg of regs) {
-                            if (reg.date) {
-                                reg.date = new Date(reg.date);
+                            if (reg.fechaReq) {
+                                reg.fechaReq = formatDateTime(reg.fechaReq, "yyyy-MM-dd");
                             }
-                            reg.smonto_mo = formatNumber(reg.monto_mo, "#,##0.00");
-                            reg.smonto_ref = formatNumber(reg.monto_ref, "#,##0.00");
-                            reg.smonto_tot = formatNumber(reg.monto_tot, "#,##0.00");
-                            reg.stotal = formatNumber(reg.total, "#,##0.00");
+                            reg.montoTotal = formatNumber(reg.montoTotal, "#,##0.00");
+                            //reg.smonto_ref = formatNumber(reg.monto_ref, "#,##0.00");
+                            //reg.smonto_tot = formatNumber(reg.monto_tot, "#,##0.00");
+                            //reg.stotal = formatNumber(reg.total, "#,##0.00");
                         }
-                        */
+                        
 
                         this.items  = regs;
                         this.vitems = this.items.length;

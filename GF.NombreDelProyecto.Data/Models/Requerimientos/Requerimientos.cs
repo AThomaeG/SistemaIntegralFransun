@@ -103,20 +103,15 @@ namespace GF.NombreDelProyecto.Data.Models.Requerimientos
             ResultadoResponse resultado = null;
             try
             {
-                if (request.ReqID == null)
+                if (request.ReqID == null || (request.ReqID==""))
                 {
-                    string query_insert = "sp_Req_Suc_MST_insert";
+                    string query_insert = "sp_Req_Suc_MST_inserta";
                     var query_values_insert = new
                     {
                         @Un_Id = 2,
-                        @IDSucursal = request.SucursalID,
+                        @SucursalID = request.SucursalID,
+                        @FechaReq = request.FechaReq.ToString("yyyyMMdd"),
                         @Tipo = request.Tipo,
-                        @FechaReq = request.FechaReq,
-                        @Estado = request.Estado,
-                        @Cubierto = request.Cubierto,
-                        @FechaCubierto = request.FechaCubierto,
-                        @MontoTotal = 0,
-                        @PedidoID = "",
                         @AsesorID = 1,
                         @UserId=1,
                         @Error = 0
