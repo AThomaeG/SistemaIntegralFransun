@@ -10,12 +10,12 @@ namespace GF.NombreDelProyecto.Data.Models.Requerimientos
     {
         public string? ReqID { get; set; }
         public string? SucursalID { get; set; }
-        public DateTime? FechaReq { get; set; }
-        public DateTime? FechaCubierto { get; set; }
+        public DateTime FechaReq { get; set; }
+        public DateTime FechaCubierto { get; set; }
         public string? Tipo { get; set; }
         public string? Estado { get; set; }
         public string? PedidoID { get; set; }
-        public Boolean? Cubierto { get; set; }
+        public int? Cubierto { get; set; }
         public decimal MontoTotal { get; set; }
         public int AsesorId { get; set; }
     }

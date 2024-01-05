@@ -9,6 +9,7 @@ namespace GF.SistemaIntegralFransun.Web.Pages.Requerimientos
     using Microsoft.Data.SqlClient;
     using Microsoft.EntityFrameworkCore.Metadata.Internal;
     using Newtonsoft.Json;
+    using System.Globalization;
 
     public class EditModel : PageModel
     {
@@ -42,7 +43,7 @@ namespace GF.SistemaIntegralFransun.Web.Pages.Requerimientos
             var oRequerimiento = new Requerimientos();
             var requerimiento  = oRequerimiento.Get(this.ReqID);
             this.SucursalID = requerimiento.SucursalID;
-            this.FechaReq = requerimiento.FechaReq.ToString();
+            this.FechaReq = requerimiento.FechaReq.ToString("yyyy-MM-dd");
             this.Estado = requerimiento.Estado; 
             this.Tipo = requerimiento.Tipo;
             //this.Cubierto = requerimiento.Cubierto;

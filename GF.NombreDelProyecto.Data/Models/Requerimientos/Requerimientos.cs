@@ -103,7 +103,7 @@ namespace GF.NombreDelProyecto.Data.Models.Requerimientos
             ResultadoResponse resultado = null;
             try
             {
-                if (request.ReqID == null )
+                if (request.ReqID == null)
                 {
                     string query_insert = "sp_Req_Suc_MST_insert";
                     var query_values_insert = new
@@ -129,15 +129,17 @@ namespace GF.NombreDelProyecto.Data.Models.Requerimientos
                     var query_values_update = new
                     {
                         @Un_Id = 2,
-                        @IDSucursal = request.SucursalID,
-                        @Tipo = request.Tipo,
-                        @FechaReq = request.FechaReq,
+                        @ReqID = request.ReqID,
+                        @SucursalID = request.SucursalID,
+                        @FechaReq = request.FechaReq.ToString("yyyyMMdd"),
                         @Estado = request.Estado,
+                        @Tipo = request.Tipo,
                         @Cubierto = request.Cubierto,
-                        @FechaCubierto = request.FechaCubierto,
-                        @PedidoID = request.PedidoID,
+                        //@FechaCubierto = request.FechaCubierto.ToString("yyyyMMdd"),
                         @MontoTotal = request.MontoTotal,
-                        @SesorID = request.AsesorId,
+                        @PedidoID = request.PedidoID,
+                        @AsesorID = request.AsesorId,
+                        @UserId = 1,
                         @Error = 0
                     };
                     resultado = _connection.QueryFirstOrDefault<ResultadoResponse>(query_update, query_values_update, commandType: CommandType.StoredProcedure);

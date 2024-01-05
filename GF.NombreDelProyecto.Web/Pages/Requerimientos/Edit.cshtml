@@ -17,9 +17,10 @@
 <script>
     var ControllerName = '@ControllerName';
     //var json_requerimientos = Json.Serialize(Model.Requerimientos);
-   // var json_refacciones = Json.Serialize(Model.refacciones); 
-    var fieldForms = ['Req', 'Un_id', 'Sucursal', 'opcion1', 'Fecha', 'Pedido', 'Cubierto', 'FechaCubierto', 'Estado', 'Monto', 'Asesor'];
-    var labelForms = ['Req', 'Un_id', 'Sucursal', 'opcion1', 'Fecha', 'Pedido', 'Cubierto', 'FechaCubierto', 'Estado', 'Monto', 'Asesor'];
+    var json_refacciones = []; //Json.Serialize(Model.refacciones); 
+    var json_actividades = []; 
+    var fieldForms = ['ReqID', 'Un_id', 'SucursalID', 'opcion1', 'FechaReq', 'PedidoID', 'Cubierto', 'FechaCubierto', 'Estado', 'MontoTotal', 'AsesorID'];
+    var labelForms = ['Folio', 'Un_id',   'Sucursal',    'Tipo', 'Fecha Requerida', 'Pedido', 'Cubierto', 'Fecha Cubierto', 'Estado', 'Monto', 'Asesor'];
 
     function OnStart() {
         let monto;
@@ -30,7 +31,7 @@
         $('.table_actividades').on('click', 'tbody tr', function(event) {
             $(this).addClass('highlight').siblings().removeClass('highlight');
             $('#modalRefaccionActividadId').val(this.getAttribute('line_num'));
-            FillRefacciones(this.getAttribute('line_row'), this.getAttribute('line_num'), this.getAttribute('line_codigo'));
+            //FillRefacciones(this.getAttribute('line_row'), this.getAttribute('line_num'), this.getAttribute('line_codigo'));
         });
 
         FillActividades();
@@ -72,11 +73,11 @@
 
         if (actividad_selected) {
             $('#modalRefaccionActividadId').val(actividad_selected.line_num);
-            FillRefacciones(iLineRow, actividad_selected.line_num, actividad_selected.codigo);
+            //FillRefacciones(iLineRow, actividad_selected.line_num, actividad_selected.codigo);
         }
         else {
             $('#modalRefaccionActividadId').val('');
-            FillRefacciones('#', -1, '-----');
+            //FillRefacciones('#', -1, '-----');
         }
     }
     function FillActividad(i, actividad, sHighlight) {
@@ -292,7 +293,7 @@
             }
             let iLine = $('#infoLinea').html();
             let codigoActividad = $('#infoCodigo').html();
-            FillRefacciones(iLine, response.line_Num, codigoActividad);
+            //FillRefacciones(iLine, response.line_Num, codigoActividad);
 
             updateResumenReferencias(response);
         }
@@ -823,8 +824,8 @@
                         <div class="bd-example">
                             <div class="row">
                                 <div class="form-group col-md-3">
-                                    <label for="Folio">Folio</label>
-                                    <input type="text" class="form-control form-control-sm" id="Req" placeholder="Req" readonly asp-for="ReqID">
+                                    <label for="ReqID">Folio</label>
+                                    <input type="text" class="form-control form-control-sm" id="ReqID" placeholder="Req" readonly asp-for="ReqID">
                                     <input type="hidden" name="Un_id" id="Un_id" asp-for="Un_id">
                                    <!-- <input type="hidden" name="Nofolio" id="Nofolio" asp-for="Nofolio">
                                     <input type="hidden" name="folio_cot" id="folio_cot" asp-for="Nofolio">
@@ -840,13 +841,13 @@
                                 </div>-->
                                 <div class="form-group col-md-3">
                                     <label for="SucursalID">Sucursal</label>
-                                    <input type="text" class="form-control form-control-sm" id="Sucursal" placeholder="Sucursal" required readonly asp-for="SucursalID">
+                                    <input type="text" class="form-control form-control-sm" id="SucursalID" placeholder="Sucursal" required readonly asp-for="SucursalID">
                                 </div>
                                 <div class="form-group col-md-3">
-                                    <input type="radio" id="opcion1" name="opciones" value="U" asp-for="Tipo">
+                                    <input type="radio" id="opcion1" name="Tipo" value="U" asp-for="Tipo">
                                     <label for="opcion1">Urgente</label><br>
 
-                                    <input type="radio" id="opcion2" name="opciones" value="P" asp-for="Tipo">
+                                    <input type="radio" id="opcion2" name="Tipo" value="P" asp-for="Tipo">
                                     <label for="opcion2">Programado</label><br>
                                                                                                            
                                 </div>
@@ -857,21 +858,21 @@
                             <div class="row">
                                 <div class="form-group col-md-3">
                                     <label for="FechaReq">Fecha Requerida</label>
-                                    <input type="date" class="form-control form-control-sm" id="Fecha" placeholder="Fecha" required asp-for="FechaReq">
+                                    <input type="date" class="form-control form-control-sm" id="FechaReq" placeholder="Fecha" required asp-for="FechaReq">
                                 </div>
                                 <div class="form-group col-md-3">
-                                     <label for="Pedido">Pedido</label>
-                                     <input type="text" class="form-control form-control-sm" id="Pedido" placeholder="Pedido" readonly asp-for="PedidoID">
+                                     <label for="PedidoID">Pedido</label>
+                                    <input type="text" class="form-control form-control-sm" id="PedidoID" placeholder="Pedido" readonly asp-for="PedidoID">
                                   
                                 </div>
                              
                                 <div class="form-group col-md-3">
                                     <label for="Cubierto">Cubierto</label>
-                                    <input type="checkbox" class="form-control form-control-sm" id="Cubierto" placeholder="Cubierto" readonly asp-for="Cubierto">
+                                    <input type="checkbox" class="form-control form-control-sm" id="Cubierto" placeholder="Cubierto" value="1" readonly asp-for="Cubierto">
                                 </div>
                                 <div class="form-group col-md-3">
-                                    <label for="FechaCub">Fecha cubierto</label>
-                                    <input type="date" class="form-control form-control-sm" id="FechaCubierto" placeholder="FechaCubierto" readonly asp-for="FechaCubierto">
+                                    <label for="FechaCubierto">Fecha Cubierto</label>
+                                    <input type="date" class="form-control form-control-sm" id="FechaCubierto" placeholder="Fecha Cubierto" readonly asp-for="FechaCubierto">
                                 </div>
                             </div>
                         </div>
@@ -880,19 +881,18 @@
 
                         <div class="row">
                             <div class="form-group col-md-3">
-                                <label for="Estatus">Estatus</label>
+                                <label for="Estado">Estatus</label>
                                 <input type="text" class="form-control form-control-sm" id="Estado" placeholder="Estado" readonly asp-for="Estado">
                             </div>
                             <div class="form-group col-md-3">
-                                <label for="Monto">Monto Total</label>
-                               
-                                <input type="number" class="form-control form-control-sm" id="Monto" placeholder="Monto" readonly asp-for="MontoTotal">
+                                <label for="MontoTotal">Monto Total</label>
+                                <input type="number" class="form-control form-control-sm" id="MontoTotal" placeholder="Monto" readonly asp-for="MontoTotal">
                                                                    
                             </div>
                             <div class="form-group col-md-3">
-                                <label for="Asesor">Asesor</label>
+                                <label for="AsesorID">Asesor</label>
 
-                                <input type="number" class="form-control form-control-sm" id="Asesor" placeholder="Asesor" readonly asp-for="AsesorID">
+                                <input type="number" class="form-control form-control-sm" id="AsesorID" placeholder="Asesor" readonly asp-for="AsesorID">
 
                             </div>
                         </div>
@@ -1086,12 +1086,13 @@
                                 </div>
                             </div>
                         </div>
-                        -->
                     </div>
+                    -->
                 </div>
             </div>
 
-          <!--  <div class="col-md-3">
+            <!--  
+            <div class="col-md-3">
                 <ul class="nav nav-tabs" id="tabResumen" role="tablist">
                     <li class="nav-item" role="presentation">
                         <button class="nav-link active" id="resumen-tab" data-bs-toggle="tab" data-bs-target="#resumen" type="button" role="tab" aria-controls="resumen" aria-selected="true">Resumen y referencias</button>
@@ -1192,8 +1193,8 @@
                         </div>
                     </div>
                 </div>
-            </div>
-         -->
+            </div>         
+            -->
         </div>
     </div>
     <!-- Button trigger modal -->

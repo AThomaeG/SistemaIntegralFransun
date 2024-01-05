@@ -175,7 +175,8 @@ function gotoSave() {
 
 	let ntop = fieldForms.length;
 	for (let i = 0; i < ntop; i++) {
-		let oFForm = $('#' + fieldForms[i]);
+		let input_id_req = fieldForms[i];
+		let oFForm = $('#' + input_id_req);
 		if (oFForm[0] == undefined) {
 			alert('No se encontró el campo: ' + labelForms[i]);
 			return false;
@@ -183,7 +184,15 @@ function gotoSave() {
 		let value = '';
 		switch (oFForm.prop('tagName')) {
 			case 'INPUT':
-				value = oFForm.val().trim();
+				let input_type = oFForm.prop('type');
+				if (input_type == 'radio') {
+					let input_name = oFForm.prop('name');
+					input_id_req = input_name;
+					value = $("input[name='" + input_name +"']:checked").val();
+				}
+				else {
+					value = oFForm.val().trim();
+				}
 				break;
 			case 'SELECT':
 				value = oFForm.val();
@@ -194,7 +203,7 @@ function gotoSave() {
 			return false;
 		}
 
-		save_request[fieldForms[i]] = value;
+		save_request[input_id_req] = value;
 	}
 
 	disableWindow();
@@ -202,7 +211,7 @@ function gotoSave() {
 		.then(HandleSaveFormResponse);
 }
 function HandleSaveFormResponse(response) {
-	if (response.Mensaje == null || response.success) {
+	if (response.mensaje === null || response.success) {
 		alert('Se grabó con éxito el registro');
 		window.location.href = '/' + ControllerName + '/Index'
 	}

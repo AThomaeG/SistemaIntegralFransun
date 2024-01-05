@@ -45,6 +45,9 @@
 		if (response.status == 404) {
 			info.error.message = 'Page '+response.statusText;
 		}
+		else if (response.status == 500) {
+			info.error.message = 'Page ' + response.statusText;
+		}
 	}
 
 	return info;
