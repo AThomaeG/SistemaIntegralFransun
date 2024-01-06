@@ -22,6 +22,11 @@
     var labelForms = ['Un_id', 'Nofolio', 'Sucursal', 'Tipo', 'Unidad', 'Cliente', 'Requiere factura'];
 
     function OnStart() {
+        let id_estatus = $('#id_estatus').val();
+        if (id_estatus == 1/*En Proceso*/ || id_estatus == 2/*Enviada al cliente*/) {
+            $('#GuardarCotizacion').prop('disabled', false);
+        }
+
         let monto;
         monto = formatNumber(@Model.Monto_Mo, "#,##0.00");
         $("#lbl_monto_mo").html(monto+' MXN');
@@ -39,6 +44,15 @@
         });
 
         FillActividades();
+    }
+
+    function isSavedValid() {
+        let id_estatus = $('#id_estatus').val();
+        if (id_estatus == 2/*Enviada al cliente*/) {
+            let folio_cot = $('#folio_cot').val();
+            return window.confirm('La cotizacion No.' + folio_cot + ' será regresada al estatus En Proceso, ¿está usted seguro de continuar?');
+        }
+        return true;
     }
 
     /**** Actividades */
@@ -655,7 +669,7 @@
                         </svg>
                         <span class="d-none d-lg-inline-block ms-2">Imprimir Cotización</span>
                     </button>
-                    <button title="Guardar cotización" onclick="gotoSave();" name="AgregarCotizacion" class="btn btn-nav-option" type="button">
+                    <button title="Guardar cotización" id="GuardarCotizacion" onclick="gotoSave();" name="GuardarCotizacion" class="btn btn-nav-option" type="button" disabled>
                         <svg class="bi" xmlns="http://www.w3.org/2000/svg" fill="currentColor" aria-hidden="true" focusable="false" role="image" viewBox="0 0 16 16" style="width: 16px;">
                             <path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0zM8.5 4.5a.5.5 0 0 0-1 0v3h-3a.5.5 0 0 0 0 1h3v3a.5.5 0 0 0 1 0v-3h3a.5.5 0 0 0 0-1h-3v-3z"></path>
                         </svg>

@@ -169,6 +169,12 @@ function setF2Comp(oOption) {
 	}
 }
 function gotoSave() {
+	if (typeof isSavedValid !== 'undefined' && isSavedValid) {
+		if (!isSavedValid()) {
+			return;
+		}
+	}
+
 	let save_request = {
 		controller: ControllerName,
 	};
