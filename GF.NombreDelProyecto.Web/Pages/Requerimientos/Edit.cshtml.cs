@@ -31,7 +31,7 @@ namespace GF.SistemaIntegralFransun.Web.Pages.Requerimientos
         public string? Fecha_Creacion { get; set; }
       
        //public CotizacionesActividades[]? actividades { get; set; }
-       // public CotizacionesRefacciones[]? refacciones { get; set; }
+       public RequerimientosRefacciones[]? refaccionesReq { get; set; }
        // public CotizacionesSeguimiento? seguimiento { get; set; }
 
         public async Task<IActionResult> OnGetAsync(string? ReqID)

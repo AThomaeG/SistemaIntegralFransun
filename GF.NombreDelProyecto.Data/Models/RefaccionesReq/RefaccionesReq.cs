@@ -1,0 +1,174 @@
+﻿using System;
+
+namespace GF.NombreDelProyecto.Data.Models.RefaccionesReq
+{
+    using Dapper;
+    using GF.NombreDelProyecto.Data.Models;
+    using GF.TransferUtilities.Api;
+    using NombreDelProyecto.Data.Repositories;
+    using NombreDelProyecto.Data.Models.RefaccionesReq;
+    using Microsoft.Data.SqlClient;
+    using System.Data;
+    using System.Net;
+    using GF.NombreDelProyecto.Data.Models.Requerimientos;
+
+    public class RefaccionesReq
+    {
+        string Log_Donde = Dns.GetHostName();
+        private readonly ComunesRepository repository;
+        private readonly SqlConnection _connection;
+
+        public RefaccionesReq(SqlConnection connection)
+        {
+            _connection = connection;
+        }
+
+        public RefaccionesReq()
+        {
+            repository = new ComunesRepository();
+        }
+
+        public RefaccionesReqResponse[] GetSearchItems(RefaccionesReqRequest request)
+        {
+            RefaccionesReqResponse[] acciones = null;
+
+            try
+            {
+                string query = "SELECT top 50 * " +
+                    "FROM [USC-SDBM].[SEQUS_App].[dbo].[vw_CatalogoArticulosVRS]  where um <> 'SER' " +
+                    "and (IDArticulo like '%" + request.sLike + "%' or NombreArticulo like '%" + request.sLike + "%') " +
+                    "order by NombreArticulo";
+                acciones = _connection.Query<RefaccionesReqResponse>(query).ToArray();
+            }
+            catch (Exception exception)
+            {
+                throw exception;
+            }
+            finally
+            {
+                //_connection?.Dispose();
+            }
+
+            return acciones;
+        }
+
+        public RequerimientosRefacciones Save(RefaccionesReqSave request)
+        {
+            RequerimientosRefacciones resultado = null;
+            try
+            {
+                if (request.lineNum == 0)
+                {
+                    string query_insert = "sp_Req_Suc_DET_inserta";
+                    var query_values_insert = new
+                    {
+                        @Un_Id = request.un_id,
+                        @ReqID = request.ReqID,
+                        @linenum = request.lineNum,
+                        @ItemId = request.ItemId,
+                        @EsCore = request.EsCore,
+                        @Cantidad = request.cantidad,
+                        @Unidad = request.Unidad,
+                        @PrecioU = request.precioU,
+                        @Cubierto = 0,
+                        @FechaCubierto = "",
+                        @UserId = 1,
+                        @Error = 0
+                    };
+                    resultado = _connection.QueryFirstOrDefault<RequerimientosRefacciones>(query_insert, query_values_insert, commandType: CommandType.StoredProcedure);
+                }
+                else
+                {
+                    string query_update = "sp_Req_Suc_DET_update";
+                    var query_values_update = new
+                    {
+                        @Un_Id = request.un_id,
+                        @ReqID = request.ReqID,
+                        @linenum = request.lineNum,
+                        @Item_id = request.ItemId,
+                        @EsCore = request.EsCore,
+                        @Cantidad = request.cantidad,
+                        @Unidad = request.Unidad,
+                        @PrecioU = request.precioU,
+                        @UserId = 1,
+                        @Error = 0
+                    };
+                    resultado = _connection.QueryFirstOrDefault<RequerimientosRefacciones>(query_update, query_values_update, commandType: CommandType.StoredProcedure);
+                }
+            }
+            catch (Exception exception)
+            {
+                repository.Exception(_connection, exception);
+                throw exception;
+            }
+            finally
+            {
+                //_connection?.Dispose();
+            }
+
+            return resultado;
+        }
+
+        public RefaccionesReqSave Delete(RefaccionesReqSave request)
+        {
+            RefaccionesReqSave resultado = null;
+            try
+            {
+                string query_delete = "sp_Req_Suc_DET_delete";
+                var query_values_delete = new
+                {
+                    @Un_Id = request.un_id,
+                    @ReqID = request.ReqID,
+                    @linenum = request.lineNum,
+                    @UserId = 1,
+                    @Error = 0
+                };
+                resultado = _connection.QueryFirstOrDefault<RefaccionesReqSave>(query_delete, query_values_delete, commandType: CommandType.StoredProcedure);
+                resultado.lineNum = request.lineNum;
+               
+            }
+            catch (Exception exception)
+            {
+                repository.Exception(_connection, exception);
+                throw exception;
+            }
+            finally
+            {
+                //_connection?.Dispose();
+            }
+
+            return resultado;
+        }
+
+       /* public RefaccionesReqSave Accept(RefaccionesReqSave request)
+        {
+            RefaccionesReqSave resultado = null;
+            try
+            {
+                string query_accept = "sp_servicios_actividad_refa_aceptado";
+                var query_values_accept = new
+                {
+                    @Un_Id = request.un_id,
+                    @Folio_Cot = request.Folio_COt,
+                    @line_num = request.line_num,
+                    @line_num_ref = request.line_num_ref,
+                    @aceptado = request.aceptado,
+                    @UserId = 1,
+                    @Error = 0
+                };
+                resultado = _connection.QueryFirstOrDefault<RefaccionesSave>(query_accept, query_values_accept, commandType: CommandType.StoredProcedure);
+            }
+            catch (Exception exception)
+            {
+                repository.Exception(_connection, exception);
+                throw exception;
+            }
+            finally
+            {
+                //_connection?.Dispose();
+            }
+
+            return resultado;
+        }*/
+    }
+}

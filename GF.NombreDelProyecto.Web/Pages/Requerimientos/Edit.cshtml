@@ -8,8 +8,8 @@
     var claims = User.Identity as System.Security.Claims.ClaimsIdentity;
     var ControllerName = "Requerimientos";
 
-    var tipoServ  = new TipoServs();
-    var tiposServ = new SelectList(tipoServ.GetListado(), "Tipo_Serv", "Description");
+  //  var tipoServ  = new TipoServs();
+  //  var tiposServ = new SelectList(tipoServ.GetListado(), "Tipo_Serv", "Description");
 
     var sucursal   = new Sucursales();
     var sucursales = new SelectList(sucursal.GetListado(), "id_sucursal", "sucursal");
@@ -17,7 +17,7 @@
 <script>
     var ControllerName = '@ControllerName';
     //var json_requerimientos = Json.Serialize(Model.Requerimientos);
-    var json_refacciones = []; //Json.Serialize(Model.refacciones); 
+    var json_refacciones = Json.Serialize(Model.refaccionesReq); 
     var json_actividades = []; 
     var fieldForms = ['ReqID', 'Un_id', 'SucursalID', 'opcion1', 'FechaReq', 'PedidoID', 'Cubierto', 'FechaCubierto', 'Estado', 'MontoTotal', 'AsesorID'];
     var labelForms = ['Folio', 'Un_id',   'Sucursal',    'Tipo', 'Fecha Requerida', 'Pedido', 'Cubierto', 'Fecha Cubierto', 'Estado', 'Monto', 'Asesor'];
@@ -810,12 +810,13 @@
             <div class="col-md-9">
                 <ul class="nav nav-tabs" id="tabGeneral" role="tablist">
                     <li class="nav-item" role="presentation">
-                        <button class="nav-link active" id="detalle-tab" data-bs-toggle="tab" data-bs-target="#detalle" type="button" role="tab" aria-controls="detalle" aria-selected="true">Editar</button>
+                        <button class="nav-link active" id="detalle-tab" data-bs-toggle="tab" data-bs-target="#detalle" type="button" role="tab" aria-controls="detalle" aria-selected="true">Requerimiento</button>
                     </li>
-                  <!--  <li class="nav-item" role="presentation">
-                        <button class="nav-link" id="actividades-tab" data-bs-toggle="tab" data-bs-target="#actividades" type="button" role="tab" aria-controls="actividades" aria-selected="false">Actividades y MO</button>
-                      </li>
                     <li class="nav-item" role="presentation">
+                        <button class="nav-link" id="refacciones-tab" data-bs-toggle="tab" data-bs-target="#refacciones" type="button" role="tab" aria-controls="refacciones" aria-selected="false">Refacciones</button>
+                      </li>
+                   
+                   <!--   <li class="nav-item" role="presentation">
                         <button class="nav-link" id="seguimiento-tab" data-bs-toggle="tab" data-bs-target="#seguimiento" type="button" role="tab" aria-controls="seguimiento" aria-selected="false">Seguimiento</button>
                     </li>-->
                 </ul>
@@ -920,58 +921,15 @@
                         -->
                     </div>
 
-                    <div class="tab-pane fade" id="actividades" role="tabpanel" aria-labelledby="actividades-tab">
+                    <div class="tab-pane fade" id="refacciones" role="tabpanel" aria-labelledby="refacciones-tab">
 
                         <div class="bd-example">
 
-                            <div class="row">
-                                <div class="form-group col-md-4" style="padding-left: 0px;">
-                                    <label class="lbl_readonly lbl_actividades">Actividades a realizar</label>
-                                </div>
-                                <div class="form-group col-md-4" >
-                                    <div class="input-group">
-                                        <input type="search" class="form-control form-control-sm" id="input_search_actividades" placeholder="Buscar" value="" last-search-value="">
-                                        <div class="input-group-append">
-                                            <button class="btn btn-outline-secondary btnBuscarGrid" type="button" onclick="filterActividades();"><i class="fa fa-search"></i></button>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="form-group col-md-4 text-end">
-                                    <button type="button" class="btn btn-outline-dark btn-sm" style="font-size: 13px;" onclick="AddActividad();">
-                                        Agregar
-                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-plus-circle" viewBox="0 0 16 16">
-                                            <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16" />
-                                            <path d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4" />
-                                        </svg>
-                                    </button>
-                                </div>
-                            </div>
-
-                            <div class="row" style="min-height: 150px; max-height: 200px; overflow: auto;">
-                                <table class="table table-sm table-hover table_actividades">
-                                    <thead class="table_header_freeze">
-                                        <tr>
-                                            <th scope="col">Línea</th>
-                                            <th scope="col">Código</th>
-                                            <th scope="col">Actividad</th>
-                                            <th scope="col" class="text-end">Hrs Est</th>
-                                            <th scope="col" class="text-end">Precio/Hr</th>
-                                            <th scope="col" class="text-end">Descuento</th>
-                                            <th scope="col" class="text-end">Total Línea</th>
-                                            <th scope="col" class="text-center">Aceptado</th>
-                                            <th scope="col" class="text-center">Acciones</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                    </tbody>
-                                </table>
-                            </div>
-
-                            <br>
+                           <br>
 
                             <div class="row">
                                 <div class="form-group col-md-6" style="padding-left: 0px;">
-                                    <label class="lbl_readonly lbl_actividades">Refacciones por actividad, Línea <b id="infoLinea">#</b>, Código <b id="infoCodigo">------</b></label>
+                                    <label class="lbl_readonly lbl_refacciones">Refacciones Requeridas, Línea <b id="infoLinea">#</b>, Código <b id="infoCodigo">------</b></label>
                                 </div>
                                 <div class="form-group col-md-3">
                                     <div class="input-group">
@@ -1012,7 +970,7 @@
                                             <th scope="col" class="text-center">Unidad</th>
                                             <th scope="col" class="text-end">Precio Unit</th>
                                             <th scope="col" class="text-end">Total Línea</th>
-                                            <th scope="col" class="text-center">Aceptado</th>
+                                            <!--<th scope="col" class="text-center">Aceptado</th>-->
                                             <th scope="col" class="text-center">Acciones</th>
                                         </tr>
                                     </thead>
@@ -1197,11 +1155,11 @@
             -->
         </div>
     </div>
-    <!-- Button trigger modal -->
+    <!-- Button trigger modal 
     <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#actividadesModal" id="btnActividadesModal" style="display: none;">
         Actividades
-    </button>
-    <!-- Modal -->
+    </button>-->
+    <!-- Modal 
     <div class="modal fade" id="actividadesModal" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false" aria-labelledby="actividadesModalLabel" aria-hidden="true">
         <div class="modal-dialog">
             <div class="modal-content">
@@ -1266,7 +1224,7 @@
             </div>
         </div>
     </div>
-
+    -->
     <!-- Button trigger modal -->
     <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#refaccionesModal" id="btnRefaccionesModal" style="display: none;">
         Refacciones
@@ -1322,17 +1280,18 @@
                             <input type="number" class="form-control form-control-sm" id="modalPrecioUnit" placeholder="Precio Unitario" required onkeypress="OnlyFloat();">
                         </div>
                     </div>
+                    <!--
                     <div class="row" style="padding-top: 8px;">
                         <div class="form-group col-md-1"></div>
                         <div class="form-group col-md-10">
                             <label for="modalRefaccionNotas">Notas</label>
                             <textarea class="form-control form-control-sm" id="modalRefaccionNotas" placeholder="Notas"></textarea>
                         </div>
-                    </div>
+                    </div>-->
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" id="btnRefaccionesCerrar">Cerrar</button>
-                    <button type="button" class="btn btn-primary" onclick="saveRefaccion();">Guardar</button>
+                    <button type="button" class="btn btn-primary" onclick="saveRefaccionReq();">Guardar</button>
                 </div>
             </div>
         </div>

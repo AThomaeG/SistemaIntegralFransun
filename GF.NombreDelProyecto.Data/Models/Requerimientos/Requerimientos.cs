@@ -212,16 +212,16 @@ namespace GF.NombreDelProyecto.Data.Models.Requerimientos
 
             return actividades;
         }
-
-        public RequerimientosRefacciones[] GetRefacciones(int? Un_id, int? Nofolio)
+        */
+        public RequerimientosRefacciones[] GetRefaccionesReq(int? Un_id, int? Nofolio)
         {
             SqlConnection _connection = this.GetConnection();
-            RequerimientosRefacciones[] refacciones = null;
+            RequerimientosRefacciones[] refaccionesReq = null;
 
             try
             {
-                string query = "EXEC sp_servicios_actividad_refa_listado " + Un_id + ", " + Nofolio;
-                refacciones = _connection.Query<RequerimientosRefacciones>(query).ToArray();
+                string query = "EXEC sp_Req_Suc_Det_obtiene " + Un_id + ", " + Nofolio;
+                refaccionesReq = _connection.Query<RequerimientosRefacciones>(query).ToArray();
             }
             catch (Exception exception)
             {
@@ -232,8 +232,9 @@ namespace GF.NombreDelProyecto.Data.Models.Requerimientos
                 //_connection?.Dispose();
             }
 
-            return refacciones;
+            return refaccionesReq;
         }
+        /*
         public RequerimientosSeguimiento GetSeguimiento(int? Un_id, int? Nofolio)
         {
             SqlConnection _connection = this.GetConnection();

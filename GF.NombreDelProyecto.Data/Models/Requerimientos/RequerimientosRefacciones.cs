@@ -1,0 +1,26 @@
+﻿using GF.NombreDelProyecto.Data.Models.Requerimientos;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace GF.NombreDelProyecto.Data.Models.Requerimientos
+{
+    public class RequerimientosRefacciones
+    {
+        public int? un_id { get; set; }
+        public string? ReqID { get; set; }
+        public int? lineNum { get; set; }
+        public string? ItemId { get; set; }
+        public Boolean? EsCore { get; set; }
+        public decimal? cantidad { get; set; }
+
+        //public string? refaccion { get; set; }
+        public string? Unidad { get; set; }
+        public decimal? precioU { get; set; }
+        public decimal? total { get; set; }
+        public Boolean? Cubierto { get; set; }
+        public DateTime FechaCubierto { get; set; }
+    }
+}
