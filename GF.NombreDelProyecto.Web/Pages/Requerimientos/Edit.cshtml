@@ -176,7 +176,7 @@
 
         // mandar guardar
         let save_request = {
-            controller: RefaccionesReqController,
+            controller: 'Refacciones',
             un_id: Un_id,
             Folio_COt: Nofolio,
             line_num: refaccionActividadId,
@@ -185,7 +185,7 @@
             cantidad: cantidad,
             Unity: unidad,
             precioxuni: precioUnit,
-            notas: refaccionNotas
+            //notas: refaccionNotas
         };
         gotoSaveModal(save_request, HandleSaveModalRefaccionReqResponse);
     }
