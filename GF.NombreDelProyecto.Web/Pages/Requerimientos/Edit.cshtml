@@ -156,7 +156,7 @@
         let cantidad = parseFloat($('#modalCantidad').val().trim());
         let unidad = $('#modalUnidad').val().trim();
         let precioUnit = parseFloat($('#modalPrecioUnit').val().trim());
-        let refaccionNotas = $('#modalRefaccionNotas').val().trim();
+       // let refaccionNotas = $('#modalRefaccionNotas').val().trim();
         if (isNaN(cantidad)) { cantidad = 0; }
         if (isNaN(precioUnit)) { precioUnit = 0; }
 
@@ -176,7 +176,7 @@
 
         // mandar guardar
         let save_request = {
-            controller: @ControllerName,
+            controller: RefaccionesReqController,
             un_id: Un_id,
             Folio_COt: Nofolio,
             line_num: refaccionActividadId,
@@ -211,7 +211,7 @@
                 FillRefaccionesReq(response.line_num);
             }
             
-            $('#btnActividadesCerrar').trigger('click');
+          //  $('#btnActividadesCerrar').trigger('click');
 
             updateResumenReferencias(response);
         }
