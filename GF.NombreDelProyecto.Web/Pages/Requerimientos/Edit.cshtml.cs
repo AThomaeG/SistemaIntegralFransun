@@ -56,12 +56,7 @@ namespace GF.SistemaIntegralFransun.Web.Pages.Requerimientos
     
 
            // this.actividades = oCotizacion.GetActividades(this.Un_id, this.Nofolio);
-<<<<<<< HEAD
            this.refaccionesReq = oRequerimiento.GetRefaccionesReq(this.Un_id, this.ReqID);
-=======
-                    
-          this.refaccionesReq = oRequerimiento.GetRefaccionesReq(this.Un_id, this.ReqID);
->>>>>>> a8d5d2a (R)
            // this.seguimiento = oCotizacion.GetSeguimiento(this.Un_id, this.Nofolio);
 
             return Page();
