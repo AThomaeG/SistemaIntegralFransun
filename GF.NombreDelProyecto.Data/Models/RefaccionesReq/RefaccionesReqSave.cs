@@ -13,10 +13,11 @@ namespace GF.NombreDelProyecto.Data.Models.RefaccionesReq
         public string? ReqID { get; set; }
         public int? lineNum { get; set; }
         public string? ItemId { get; set; }
+        public string? refaccion { get; set; }
         public Boolean? EsCore { get; set; }
         public decimal? cantidad { get; set; }
 
-        //public string? refaccion { get; set; }
+        
         public string? Unidad { get; set; }
         public decimal? precioU { get; set; }
         public decimal? total { get; set; }
