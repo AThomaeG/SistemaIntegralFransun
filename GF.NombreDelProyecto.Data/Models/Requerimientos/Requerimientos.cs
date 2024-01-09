@@ -213,14 +213,14 @@ namespace GF.NombreDelProyecto.Data.Models.Requerimientos
             return actividades;
         }
         */
-        public RequerimientosRefacciones[] GetRefaccionesReq(int? Un_id, int? Nofolio)
+        public RequerimientosRefacciones[] GetRefaccionesReq(int? Un_id, string? Nofolio)
         {
             SqlConnection _connection = this.GetConnection();
             RequerimientosRefacciones[] refaccionesReq = null;
 
             try
             {
-                string query = "EXEC sp_Req_Suc_Det_obtiene " + Un_id + ", " + Nofolio;
+                string query = "EXEC sp_Req_Suc_Det_obtiene " + Un_id + ", '" + Nofolio + "'";
                 refaccionesReq = _connection.Query<RequerimientosRefacciones>(query).ToArray();
             }
             catch (Exception exception)
