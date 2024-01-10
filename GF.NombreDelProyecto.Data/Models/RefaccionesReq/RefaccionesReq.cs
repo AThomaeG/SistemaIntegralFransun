@@ -108,21 +108,21 @@ namespace GF.NombreDelProyecto.Data.Models.RefaccionesReq
             return resultado;
         }
 
-        public RefaccionesReqSave Delete(RefaccionesReqSave request)
+        public RequerimientosRefacciones Delete(RefaccionesReqSave request)
         {
-            RefaccionesReqSave resultado = null;
+            RequerimientosRefacciones resultado = null;
             try
             {
                 string query_delete = "sp_Req_Suc_DET_delete";
                 var query_values_delete = new
                 {
-                    @Un_Id = request.un_id,
+                    @un_Id = request.un_id,
                     @ReqID = request.ReqID,
                     @linenum = request.lineNum,
                     @UserId = 1,
                     @Error = 0
                 };
-                resultado = _connection.QueryFirstOrDefault<RefaccionesReqSave>(query_delete, query_values_delete, commandType: CommandType.StoredProcedure);
+                resultado = _connection.QueryFirstOrDefault<RequerimientosRefacciones>(query_delete, query_values_delete, commandType: CommandType.StoredProcedure);
                 resultado.lineNum = request.lineNum;
                
             }
