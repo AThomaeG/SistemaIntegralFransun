@@ -1,5 +1,4 @@
-﻿using System;
-
+﻿
 namespace GF.NombreDelProyecto.Data.Models.RefaccionesReq
 {
     using Dapper;
@@ -11,6 +10,8 @@ namespace GF.NombreDelProyecto.Data.Models.RefaccionesReq
     using System.Data;
     using System.Net;
     using GF.NombreDelProyecto.Data.Models.Requerimientos;
+    using System.Drawing.Printing;
+    using System.Security.Principal;
 
     public class RefaccionesReq
     {
@@ -108,21 +109,23 @@ namespace GF.NombreDelProyecto.Data.Models.RefaccionesReq
             return resultado;
         }
 
-        public RequerimientosRefacciones Delete(RequerimientosRefacciones request)
+        public RequerimientosRefacciones Delete(RefaccionesReqSave request)
         {
-            RequerimientosRefacciones resultado = null;
+            int response;
+            RequerimientosRefacciones resultado = new RequerimientosRefacciones();
             try
             {
                 string query_delete = "sp_Req_Suc_DET_delete";
                 var query_values_delete = new
                 {
-                    @un_Id = request.un_id,
+                    @Un_Id = request.un_id,
                     @ReqID = request.ReqID,
-                    @linenum = request.lineNum,
+                    @lineNum = request.lineNum,
                     @UserId = 1,
                     @Error = 0
                 };
-                resultado = _connection.QueryFirstOrDefault<RequerimientosRefacciones>(query_delete, query_values_delete, commandType: CommandType.StoredProcedure);
+               // Console.WriteLine(query_values_delete.ToString());
+                response = _connection.QueryFirstOrDefault<int>(query_delete, query_values_delete, commandType: CommandType.StoredProcedure);
                 resultado.lineNum = request.lineNum;
                
             }

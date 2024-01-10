@@ -185,7 +185,7 @@
             ItemId: CodigoRefaccion,
             cantidad: cantidad,
             Unidad: unidad,
-            precioU: precioUnit,
+            precioU: precioUnit
             //notas: refaccionNotas
         };
         gotoSaveModal(save_request, HandleSaveModalRefaccionReqResponse);
@@ -221,7 +221,7 @@
         }
     }
     function delRefaccionReq(i, line_num) {
-        if (window.confirm('¿Desea eliminar la Refacción de Línea #' + i+' >'+line_num+'<')) {
+        if (window.confirm('¿Desea eliminar la Refacción de Línea #' + i+' ?')) {
             let Un_id = $('#Un_id').val();
             let Nofolio = $('#ReqID').val();
             // mandar guardar
@@ -229,34 +229,36 @@
                 controller: 'RefaccionesReq',
                 un_Id: Un_id,
                 ReqID: Nofolio,
-                lineNum: line_num,
-               // Line_Num_Ref: line_num_ref,
+                lineNum: line_num
+                    
             };
-
-            if (window.confirm('Seguro? Línea #' + i + ' >' + line_num + '<'+delete_request.un_Id+'<>'+delete_request.ReqID+'<')) {
-
+                       
                 gotoDelete(delete_request, HandleDeleteRefaccionReqResponse);
-            }
+            
         }
     }
     function HandleDeleteRefaccionReqResponse(response) {
         enableWindow();
+    
+     
         if (response.lineNum) {
             // quitar del json el elemento
             var jsonAux = [];
+           
             let ntop = json_refacciones_req.length;
             for (let i = 0; i < ntop; i++) {
-                let refaccion_req = json_refacciones_req[i];
-                if (refaccion_req.lineNum == response.lineNum) {
+               // refaccion_req = json_refacciones_req[i];
+                if (json_refacciones_req[i].lineNum == response.lineNum) {
                     continue;
                 }
-                jsonAux.push(refaccion_req);
+                jsonAux.push(json_refacciones_req[i]);
             }
             json_refacciones_req = jsonAux;
             // repintar grid
             FillRefaccionesReq();
             // actualizar montos resumen
             updateResumenReferencias(response);
+           
         }
         else {
             alert(response.error.title + '\n' + response.error.message);

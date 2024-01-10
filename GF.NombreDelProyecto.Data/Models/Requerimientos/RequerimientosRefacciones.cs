@@ -21,7 +21,7 @@ namespace GF.NombreDelProyecto.Data.Models.Requerimientos
         public string? Unidad { get; set; }
         public decimal? precioU { get; set; }
         public decimal? Total { get; set; }
-        public Boolean? Cubierto { get; set; }
+        public int? Cubierto { get; set; }
         public DateTime FechaCubierto { get; set; }
     }
 }
