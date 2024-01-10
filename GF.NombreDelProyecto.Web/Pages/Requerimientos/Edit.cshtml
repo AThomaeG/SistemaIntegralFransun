@@ -1,5 +1,6 @@
 ﻿@page "{ReqID?}"
 @using GF.NombreDelProyecto.Data.Models.TipoServs;
+@using GF.NombreDelProyecto.Data.Models.RefaccionesReq;
 @using GF.NombreDelProyecto.Data.Models.Sucursales;
 @using Newtonsoft.Json;
 @model GF.SistemaIntegralFransun.Web.Pages.Requerimientos.EditModel
@@ -149,8 +150,8 @@
     function saveRefaccionReq() {
         // obtener info
         let Un_id = $('#Un_id').val();
-        let Nofolio = $('#Nofolio').val();
-        let refaccionActividadId = $('#modalRefaccionActividadId').val();
+        let Nofolio = $('#ReqID').val();
+        //let refaccionActividadId = $('#modalRefaccionActividadId').val();
         let refaccionId = $('#modalRefaccionId').val();
         let CodigoRefaccion = $('#modalCodigoRefaccion').val().trim();
         let cantidad = parseFloat($('#modalCantidad').val().trim());
@@ -176,28 +177,28 @@
 
         // mandar guardar
         let save_request = {
-            controller: 'Refacciones',
+            controller: 'RefaccionesReq',
             un_id: Un_id,
-            Folio_COt: Nofolio,
-            line_num: refaccionActividadId,
-            line_num_ref: refaccionId,
-            codigorefaccion: CodigoRefaccion,
+            ReqID: Nofolio,
+            lineNum: refaccionId,
+          //  line_num_ref: refaccionId,
+            ItemId: CodigoRefaccion,
             cantidad: cantidad,
-            Unity: unidad,
-            precioxuni: precioUnit,
+            Unidad: unidad,
+            precioU: precioUnit,
             //notas: refaccionNotas
         };
         gotoSaveModal(save_request, HandleSaveModalRefaccionReqResponse);
     }
     function HandleSaveModalRefaccionReqResponse(response) {
         enableWindow();
-        if (response.line_num) {
-            // buscar si existe el line_num para saber si es nueva o existente
+        if (response.lineNum) {
+            // buscar si existe el lineNum para saber si es nueva o existente
             let bNew = true;
             let ntop = json_refacciones_req.length;
             for (let i = 0; i < ntop; i++) {
                 let refaccion_req = json_refacciones_req[i];
-                if (refaccion_req.lineNum == response.line_num) {
+                if (refaccion_req.lineNum == response.lineNum) {
                     json_refacciones_req[i] = response;
                     bNew = false;
                     break;
@@ -208,10 +209,10 @@
                 FillRefaccionReq(json_refacciones_req.length, response);
             }
             else {
-                FillRefaccionesReq(response.line_num);
+                FillRefaccionesReq(response.lineNum);
             }
             
-          //  $('#btnActividadesCerrar').trigger('click');
+            $('#btnRefaccionesCerrar').trigger('click');
 
             updateResumenReferencias(response);
         }
@@ -222,27 +223,27 @@
     function delRefaccionReq(i, line_num) {
         if (window.confirm('¿Desea eliminar la Refacción de Línea #' + i)) {
             let Un_id = $('#Un_id').val();
-            let Nofolio = $('#Nofolio').val();
+            let Nofolio = $('#ReqID').val();
             // mandar guardar
             let delete_request = {
-                controller: 'Refacciones',
+                controller: 'RefaccionesReq',
                 Un_Id: Un_id,
-                Folio_Cot: Nofolio,
-                Line_Num: line_num,
-                Line_Num_Ref: line_num_ref,
+                Reqid: Nofolio,
+                LineNum: line_num,
+               // Line_Num_Ref: line_num_ref,
             };
             gotoDelete(delete_request, HandleDeleteRefaccionReqResponse);
         }
     }
     function HandleDeleteRefaccionReqResponse(response) {
         enableWindow();
-        if (response.line_Num) {
+        if (response.lineNum) {
             // quitar del json el elemento
             var jsonAux = [];
             let ntop = json_refacciones_req.length;
             for (let i = 0; i < ntop; i++) {
                 let refaccion_req = json_refacciones_req[i];
-                if (refaccion_req.lineNum == response.line_Num) {
+                if (refaccion_req.lineNum == response.lineNum) {
                     continue;
                 }
                 jsonAux.push(refaccion_req);
@@ -259,7 +260,7 @@
     }
     function setRefaccionReqAccept(i, line_num, oCheckBox) {
         let Un_id = $('#Un_id').val();
-        let Nofolio = $('#Nofolio').val();
+        let Nofolio = $('#ReqID').val();
         let aceptado = (oCheckBox.checked) ? 1 : 0;
         // mandar guardar
         let accept_request = {
@@ -314,14 +315,15 @@
         $("#lbl_monto_serv_ext").html(monto + ' MXN');
         monto = formatNumber(response.MontoTotal, "#,##0.00");
         $("#lbl_MontoTotal").html(monto + ' MXN');
+        //$("#MontoTotal").html(response.monto_total + ' MXN');
         $("#Fecha_ultimo_estatus").html(response.fcestatus_update);
     }
     function gotoPrintRefaccionReq() {
         let id_estatus = $('#id_estatus').val();
-        let Nofolio = $('#Nofolio').val();
+        let Nofolio = $('#ReqID').val();
         if (id_estatus != 1/*Dif En Proceso*/ || window.confirm('El Requerimiento con Folio ' + Nofolio + ', será enviada para autorización al cliente. ¿Está usted seguro de imprimir?')) {
             let Un_id = $('#Un_id').val();
-            let Nofolio = $('#Nofolio').val();
+            let Nofolio = $('#ReqID').val();
             // mandar guardar
             let pdf_request = {
                 controller: ControllerName,

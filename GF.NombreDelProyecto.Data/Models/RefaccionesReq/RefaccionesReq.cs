@@ -64,14 +64,13 @@ namespace GF.NombreDelProyecto.Data.Models.RefaccionesReq
                     {
                         @Un_Id = request.un_id,
                         @ReqID = request.ReqID,
-                        @linenum = request.lineNum,
                         @ItemId = request.ItemId,
                         @EsCore = request.EsCore,
                         @Cantidad = request.cantidad,
                         @Unidad = request.Unidad,
                         @PrecioU = request.precioU,
                         @Cubierto = 0,
-                        @FechaCubierto = "",
+                       // @FechaCubierto = "",
                         @UserId = 1,
                         @Error = 0
                     };
@@ -85,7 +84,7 @@ namespace GF.NombreDelProyecto.Data.Models.RefaccionesReq
                         @Un_Id = request.un_id,
                         @ReqID = request.ReqID,
                         @linenum = request.lineNum,
-                        @Item_id = request.ItemId,
+                        @Itemid = request.ItemId,
                         @EsCore = request.EsCore,
                         @Cantidad = request.cantidad,
                         @Unidad = request.Unidad,
