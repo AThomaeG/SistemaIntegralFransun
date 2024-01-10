@@ -108,7 +108,7 @@ namespace GF.NombreDelProyecto.Data.Models.RefaccionesReq
             return resultado;
         }
 
-        public RequerimientosRefacciones Delete(RefaccionesReqSave request)
+        public RequerimientosRefacciones Delete(RequerimientosRefacciones request)
         {
             RequerimientosRefacciones resultado = null;
             try

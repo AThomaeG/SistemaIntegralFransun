@@ -51,7 +51,7 @@ namespace GF.SistemaIntegralFransun.Web.Controllers
         [Route("api/RefaccionesReq/Delete")]
         [HttpGet]
         [HttpPost]
-        public RequerimientosRefacciones Delete(RefaccionesReqSave request)
+        public RequerimientosRefacciones Delete(RequerimientosRefacciones request)
         {
             return _context.RefaccionesReq.Delete(request);
         }

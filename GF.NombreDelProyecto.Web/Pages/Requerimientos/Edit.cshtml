@@ -221,18 +221,22 @@
         }
     }
     function delRefaccionReq(i, line_num) {
-        if (window.confirm('¿Desea eliminar la Refacción de Línea #' + i)) {
+        if (window.confirm('¿Desea eliminar la Refacción de Línea #' + i+' >'+line_num+'<')) {
             let Un_id = $('#Un_id').val();
             let Nofolio = $('#ReqID').val();
             // mandar guardar
             let delete_request = {
                 controller: 'RefaccionesReq',
                 un_Id: Un_id,
-                Reqid: Nofolio,
+                ReqID: Nofolio,
                 lineNum: line_num,
                // Line_Num_Ref: line_num_ref,
             };
-            gotoDelete(delete_request, HandleDeleteRefaccionReqResponse);
+
+            if (window.confirm('Seguro? Línea #' + i + ' >' + line_num + '<'+delete_request.un_Id+'<>'+delete_request.ReqID+'<')) {
+
+                gotoDelete(delete_request, HandleDeleteRefaccionReqResponse);
+            }
         }
     }
     function HandleDeleteRefaccionReqResponse(response) {
