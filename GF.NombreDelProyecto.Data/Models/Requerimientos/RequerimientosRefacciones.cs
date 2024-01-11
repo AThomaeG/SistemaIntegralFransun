@@ -23,5 +23,6 @@ namespace GF.NombreDelProyecto.Data.Models.Requerimientos
         public decimal? Total { get; set; }
         public int? Cubierto { get; set; }
         public DateTime FechaCubierto { get; set; }
+        public decimal? grantotal { get; set; }
     }
 }

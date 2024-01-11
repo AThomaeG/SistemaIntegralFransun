@@ -12,6 +12,12 @@ namespace GF.NombreDelProyecto.Data.Models.RefaccionesReq
     using GF.NombreDelProyecto.Data.Models.Requerimientos;
     using System.Drawing.Printing;
     using System.Security.Principal;
+    using Azure.Core;
+    using System.Reflection.Metadata.Ecma335;
+    using System.Drawing.Text;
+    using System.Data.Common;
+
+   
 
     public class RefaccionesReq
     {
@@ -29,8 +35,11 @@ namespace GF.NombreDelProyecto.Data.Models.RefaccionesReq
             repository = new ComunesRepository();
         }
 
+        
+
         public RefaccionesReqResponse[] GetSearchItems(RefaccionesReqRequest request)
         {
+            
             RefaccionesReqResponse[] acciones = null;
 
             try
@@ -55,6 +64,7 @@ namespace GF.NombreDelProyecto.Data.Models.RefaccionesReq
 
         public RequerimientosRefacciones Save(RefaccionesReqSave request)
         {
+            
             RequerimientosRefacciones resultado = null;
             try
             {
@@ -76,6 +86,7 @@ namespace GF.NombreDelProyecto.Data.Models.RefaccionesReq
                         @Error = 0
                     };
                     resultado = _connection.QueryFirstOrDefault<RequerimientosRefacciones>(query_insert, query_values_insert, commandType: CommandType.StoredProcedure);
+                   
                 }
                 else
                 {
@@ -94,6 +105,7 @@ namespace GF.NombreDelProyecto.Data.Models.RefaccionesReq
                         @Error = 0
                     };
                     resultado = _connection.QueryFirstOrDefault<RequerimientosRefacciones>(query_update, query_values_update, commandType: CommandType.StoredProcedure);
+                   
                 }
             }
             catch (Exception exception)
@@ -111,7 +123,7 @@ namespace GF.NombreDelProyecto.Data.Models.RefaccionesReq
 
         public RequerimientosRefacciones Delete(RefaccionesReqSave request)
         {
-            int response;
+            RequerimientosRefacciones response;
             RequerimientosRefacciones resultado = new RequerimientosRefacciones();
             try
             {
@@ -125,9 +137,10 @@ namespace GF.NombreDelProyecto.Data.Models.RefaccionesReq
                     @Error = 0
                 };
                // Console.WriteLine(query_values_delete.ToString());
-                response = _connection.QueryFirstOrDefault<int>(query_delete, query_values_delete, commandType: CommandType.StoredProcedure);
-                resultado.lineNum = request.lineNum;
-               
+                resultado = _connection.QueryFirstOrDefault<RequerimientosRefacciones>(query_delete, query_values_delete, commandType: CommandType.StoredProcedure);
+                //resultado.lineNum = request.lineNum;
+               // Console.WriteLine(resultado.lineNum.ToString()+"<>"+resultado.grantotal.ToString());
+
             }
             catch (Exception exception)
             {

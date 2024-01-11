@@ -37,6 +37,8 @@
     }
 
     /**** RefaccionesReq */
+
+
     function FillRefaccionesReq(line_num_selected) {
         if (line_num_selected == undefined) { line_num_selected = 0; }
 
@@ -219,7 +221,7 @@
             $('#btnRefaccionesCerrar').trigger('click');
 
             updateResumenReferencias(response);
-            //$('#MontoTotal').val(CTotal);
+            $('#MontoTotal').val(response.grantotal);
         }
         else {
             alert(response.error.title + '\n' + response.error.message);
@@ -263,7 +265,7 @@
             FillRefaccionesReq();
             // actualizar montos resumen
             updateResumenReferencias(response);
-           
+            $('#MontoTotal').val(response.grantotal);
         }
         else {
             alert(response.error.title + '\n' + response.error.message);
@@ -326,7 +328,7 @@
         $("#lbl_monto_serv_ext").html(monto + ' MXN');
         monto = formatNumber(response.MontoTotal, "#,##0.00");
         $("#lbl_MontoTotal").html(monto + ' MXN');
-        //$("#MontoTotal").html(response.monto_total + ' MXN');
+        $("#MontoTotal").html(response.grantotal + ' MXN');
         $("#Fecha_ultimo_estatus").html(response.fcestatus_update);
     }
     function gotoPrintRefaccionReq() {
