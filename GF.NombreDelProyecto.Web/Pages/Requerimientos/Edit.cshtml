@@ -134,14 +134,16 @@
             let refaccion_req = json_refacciones_req[i];
             if (refaccion_req.lineNum == line_num) {
                 modalActive = 'refaccionesModal';
-                $('#modalRefaccionId').val(refaccion.line_num_ref);
+               // $('#modalRefaccionId').val(refaccion.line_num_ref);
                 $('#modalRefaccionLinea').html(iLine);
-                $('#modalCodigoRefaccion').val(refaccion.codigorefaccion);
-                $('#modalRefaccion').val(refaccion.refaccion);
-                $('#modalCantidad').val(refaccion.cantidad);
-                $('#modalUnidad').val(refaccion.unity);
-                $('#modalPrecioUnit').val(refaccion.precioxuni);
-                $('#modalRefaccionNotas').val(refaccion.notas);
+                $('#modalRefaccionId').val(line_num)
+                $('#modalCodigoRefaccion').val(refaccion_req.itemId);
+                $('#modalRefaccion').val(refaccion_req.refaccion);
+                $('#modalCantidad').val(refaccion_req.cantidad);
+                $('#modalUnidad').val(refaccion_req.unidad);
+                $('#modalPrecioUnit').val(refaccion_req.precioU);
+                $('#modalTotal').val(refaccion_req.Total);
+                //$('#modalRefaccionNotas').val(refaccion.notas);
                 $('#btnRefaccionesModal').trigger('click');
                 return;
             }
@@ -191,12 +193,14 @@
         gotoSaveModal(save_request, HandleSaveModalRefaccionReqResponse);
     }
     function HandleSaveModalRefaccionReqResponse(response) {
+        let CTotal=0;
         enableWindow();
         if (response.lineNum) {
             // buscar si existe el lineNum para saber si es nueva o existente
             let bNew = true;
             let ntop = json_refacciones_req.length;
             for (let i = 0; i < ntop; i++) {
+                //CTotal = CTotal + json_refacciones_req[i].total;
                 let refaccion_req = json_refacciones_req[i];
                 if (refaccion_req.lineNum == response.lineNum) {
                     json_refacciones_req[i] = response;
@@ -215,6 +219,7 @@
             $('#btnRefaccionesCerrar').trigger('click');
 
             updateResumenReferencias(response);
+            //$('#MontoTotal').val(CTotal);
         }
         else {
             alert(response.error.title + '\n' + response.error.message);
@@ -891,7 +896,7 @@
                 <div class="modal-header">
                     <h5 class="modal-title" id="refaccionesModalLabel">Refacción Línea <b id="modalRefaccionLinea"></b></h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                    <input type="hidden" name="modalRefaccionId" id="modalRefaccionId" value="">
+                    <input type="hidden" name="modalRefaccionId" id="modalRefaccionId" >
                 </div>
                 <div class="modal-body">
                     <div class="row">
