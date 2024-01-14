@@ -107,9 +107,8 @@
         aHTML.push('     <svg xmlns= "http://www.w3.org/2000/svg" width = "16" height = "16" fill = "currentColor" class="bi bi-trash3-fill" viewBox = "0 0 16 16" onclick="delRefaccionReq(' + i + ', ' + refaccion_req.lineNum + ');" style="cursor:pointer;">');
         aHTML.push('       <path d="M11 1.5v1h3.5a.5.5 0 0 1 0 1h-.538l-.853 10.66A2 2 0 0 1 11.115 16h-6.23a2 2 0 0 1-1.994-1.84L2.038 3.5H1.5a.5.5 0 0 1 0-1H5v-1A1.5 1.5 0 0 1 6.5 0h3A1.5 1.5 0 0 1 11 1.5m-5 0v1h4v-1a.5.5 0 0 0-.5-.5h-3a.5.5 0 0 0-.5.5M4.5 5.029l.5 8.5a.5.5 0 1 0 .998-.06l-.5-8.5a.5.5 0 1 0-.998.06Zm6.53-.528a.5.5 0 0 0-.528.47l-.5 8.5a.5.5 0 0 0 .998.058l.5-8.5a.5.5 0 0 0-.47-.528ZM8 4.5a.5.5 0 0 0-.5.5v8.5a.5.5 0 0 0 1 0V5a.5.5 0 0 0-.5-.5" />');
         aHTML.push('     </svg>');
-        aHTML.push('  </td>');
-        aHTML.push('  <td class= "text-center" >');
-        aHTML.push(' <svg xmlns="http://www.w3.org/2000/svg" width = "16" height = "16" fill = "currentColor" class="bi bi-stack" viewBox = "0 0 16 16" onclick = "ConsultaInventario(' + refaccion_req.lineNum + ');" style = "cursor:pointer;" > ');
+        aHTML.push('  &nbsp;');
+        aHTML.push(' <svg xmlns="http://www.w3.org/2000/svg" width = "16" height = "16" fill = "currentColor" class="bi bi-stack" viewBox = "0 0 16 16" onclick = "ConsultaInventario(\'' + refaccion_req.itemId + '\');" style = "cursor:pointer;" > ');
         aHTML.push(' <path d="m14.12 10.163 1.715.858c.22.11.22.424 0 .534L8.267 15.34a.6.6 0 0 1-.534 0L.165 11.555a.299.299 0 0 1 0-.534l1.716-.858 5.317 2.659c.505.252 1.1.252 1.604 0l5.317-2.66zM7.733.063a.6.6 0 0 1 .534 0l7.568 3.784a.3.3 0 0 1 0 .535L8.267 8.165a.6.6 0 0 1-.534 0L.165 4.382a.299.299 0 0 1 0-.535z" />');
         aHTML.push(' <path d="m14.12 6.576 1.715.858c.22.11.22.424 0 .534l-7.568 3.784a.6.6 0 0 1-.534 0L.165 7.968a.299.299 0 0 1 0-.534l1.716-.858 5.317 2.659c.505.252 1.1.252 1.604 0z" />');
         aHTML.push(' </svg>');
@@ -328,19 +327,40 @@
             $('#input_search_refacciones').attr('last-search-value', actualSearchValue);
         }
     }
-    function ConsultaInventario(lineNum) {
+    function ConsultaInventario(itemId) {
 
-        let ntop = json_refacciones_req.length;
-        for (let i = 0; i < ntop; i++) {
-          if (json_refacciones_req[i].lineNum == lineNum) {
-                window.confirm(json_refacciones_req[i].itemId);
-            }
-        }
-
-       
+        $('#modalinventarioLinea').html(itemId);
+        disableWindow();
+        const request = {
+            controller: 'Inventario',
+            ItemId: itemId
+        };
+        inntek_repository.Items.GetSearchItems(request)
+            .then(HandleConsultaInventarioResponse);
     }
 
-
+    function HandleConsultaInventarioResponse(response) {
+        enableWindow();
+        if (response.success) {
+            $(".table_inventario > tbody").html('');
+            let aHTML = [];
+            let ntop = response.data.length;
+            for (let i = 0; i < ntop; i++) {
+                let row_inventario = response.data[i];
+                aHTML.push('<tr>');
+                aHTML.push('  <td>' + row_inventario.idAlmacen + '</td>');
+                aHTML.push('  <td class="text-end" >' + formatNumber(row_inventario.existencia, "#,##0.00") + '</td>');
+                aHTML.push('</tr>');
+            }
+            $(".table_inventario > tbody").append(aHTML.join(''));
+            modalActive = 'inventarioModal';
+            $('#btnInventarioModal').trigger('click');
+        }
+        else {
+            alert(response.error.title + '\n' + response.error.message);
+        }
+    }
+ 
     function updateResumenReferencias(response) {
         let monto;
         monto = formatNumber(response.monto_mo, "#,##0.00");
@@ -980,4 +1000,42 @@
             </div>
         </div>
     </div>
+
+    <!--Ventana para mostrar inventario en todos los almacenes -->
+
+    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#InventarioModal" id="btnInventarioModal" style="display: none;">
+        Inventario
+    </button>
+    <!-- Modal -->
+    <div class="modal fade" id="InventarioModal" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false" aria-labelledby="inventarioModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="inventarioModalLabel">Inventario Disponible <b id="modalinventarioLinea"></b></h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    <input type="hidden" name="modalinventarioId" id="modalinventarioId">
+                </div>
+                <div class="modal-body">
+                    <div class="row" style="min-height: 150px; margin: 0px 16px;">
+                        <table class="table table-sm table-hover table_inventario">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Almacén</th>
+                                    <th scope="col" class="text-end">Existencia</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                            </tbody>
+                        </table>
+                    </div>
+           
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" id="btnInventarioCerrar">Cerrar</button>
+                  
+                </div>
+            </div>
+        </div>
+    </div>
+
 </main>

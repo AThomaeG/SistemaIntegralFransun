@@ -35,7 +35,7 @@ namespace GF.NombreDelProyecto.Data.Models.Inventario
             try
             {
                 string query = "select IDAlmacen, Existencia from [USC-SDBM].[SEQUS_App].[dbo].[vw_ArticuloAlmacenVRS] " +
-                               "Where IDArticulo=" + request.ItemId;
+                               "Where IDArticulo='" + request.ItemId + "'";
 
                                 
                 acciones = _connection.Query<InventariosResponse>(query).ToArray();
