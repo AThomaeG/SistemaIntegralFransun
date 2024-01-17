@@ -10,8 +10,11 @@ namespace GF.NombreDelProyecto.Data.Repositories
     using GF.NombreDelProyecto.Data.Models.Inventario;
     using GF.NombreDelProyecto.Data.Models.Requerimientos;
     using GF.NombreDelProyecto.Data.Models.RefaccionesReq;
+    using GF.NombreDelProyecto.Data.Models.Pedidos;
+    using GF.NombreDelProyecto.Data.Models.RefaccionesPed;
     using GF.NombreDelProyecto.Data.Models.TipoServs;
     using GF.NombreDelProyecto.Data.Models.Unidades;
+  
 
     public class DapperContext : IDisposable
     {
@@ -85,6 +88,22 @@ namespace GF.NombreDelProyecto.Data.Repositories
         {
             get { return _refaccionesReq ??= new RefaccionesReq(Connection); }
         }
+
+        private RefaccionesPed _refaccionesPed;
+        public RefaccionesPed RefaccionesPed
+        {
+            get { return _refaccionesPed ??= new RefaccionesPed(Connection); }
+        }
+
+
+
+        //  Pedidos
+        private Pedidos _pedidos;
+        public Pedidos Pedidos
+        {
+            get { return _pedidos ??= new Pedidos(Connection); }
+        }
+     
 
         // Clientes
         private Clientes _clientes;

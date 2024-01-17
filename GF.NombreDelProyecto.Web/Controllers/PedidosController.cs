@@ -1,0 +1,65 @@
+﻿using Microsoft.AspNetCore.Mvc;
+
+namespace GF.SistemaIntegralFransun.Web.Controllers
+{
+    using GF.NombreDelProyecto.Data.Repositories;
+    using GF.TransferUtilities.Api;
+    using GF.NombreDelProyecto.Data.Models;
+    using GF.NombreDelProyecto.Data.Models.Pedidos;
+    using Microsoft.AspNetCore.Mvc.Rendering;
+    using GF.NombreDelProyecto.Data.Models.TipoServs;
+    using GF.NombreDelProyecto.Data.Models.Permisos;
+    using GF.NombreDelProyecto.Web.Pages.Pedidos;
+    using Microsoft.AspNetCore.Mvc.ViewFeatures;
+    using GF.NombreDelProyecto.Web.Pages.Roles;
+    using Microsoft.AspNetCore.Mvc.RazorPages;
+
+    public class PedidosController : ControllerBase
+    {
+        readonly DapperContext _context;
+
+        public PedidosController(DapperContext contex)
+        {
+            _context = contex;
+        }
+
+        [Route("api/Pedidos/GetPedidos")]
+        [HttpGet]
+        [HttpPost]
+        public DataResult<PedidosResponse[]> GetPedidos(DateFilter filter)
+        {
+            PedidosResponse[] acciones = null;
+            DataResult<PedidosResponse[]> response = null;
+
+            try
+            {
+                acciones = _context.Pedidos.GetPedidos(filter);
+                response = DataResultHelper.Done(acciones);
+            }
+            catch (Exception exception)
+            {
+                response = DataResultHelper.Fail<PedidosResponse[]>(exception);
+            }
+
+            return response;
+        }
+
+        
+        [Route("api/Pedidos/Save")]
+        [HttpGet]
+        [HttpPost]
+        public ResultadoResponse Save(PedidosRequest request)
+        {
+            return _context.Pedidos.Save(request);
+        }
+        
+      /*  [Route("api/Requerimientos/PDF")]
+        [HttpGet]
+        [HttpPost]
+        public RequerimientosResponse PDF(RequerimientosRequest request)
+        {
+            return _context.Requerimientos.PDF(request);
+        }*/
+        
+    }
+}
