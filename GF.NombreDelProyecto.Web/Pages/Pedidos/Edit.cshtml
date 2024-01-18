@@ -376,10 +376,10 @@
     }
     function gotoPrintRefaccionReq() {
         let id_estatus = $('#id_estatus').val();
-        let Nofolio = $('#ReqID').val();
+        let Nofolio = $('#PedidoID').val();
         if (id_estatus != 1/*Dif En Proceso*/ || window.confirm('El Pedido con Folio ' + Nofolio + ', será enviada para autorización al cliente. ¿Está usted seguro de imprimir?')) {
             let Un_id = $('#Un_id').val();
-            let Nofolio = $('#ReqID').val();
+            let Nofolio = $('#PedidoID').val();
             // mandar guardar
             let pdf_request = {
                 controller: ControllerName,

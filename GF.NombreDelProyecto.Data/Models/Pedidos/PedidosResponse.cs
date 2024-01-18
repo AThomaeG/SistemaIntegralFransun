@@ -11,15 +11,15 @@ namespace GF.NombreDelProyecto.Data.Models.Pedidos
     {
         public string? PedidoID { get; set; }
 
-      //  public DateTime FechaPed { get; set; }
+        public DateTime FechaPed { get; set; }
     
-      //  public string? Tipo { get; set; }
-     //   public string? Estado { get; set; }
+       public string? Tipo { get; set; }
+       public string? Estado { get; set; }
      
-     //   public int? Colocado { get; set; }
-     //  public DateTime? FechaColocacion { get; set; }
-     //   public decimal MontoTotal { get; set; }
-     //   public string? ProveedorId { get; set; }
+       public int? Colocado { get; set; }
+       public DateTime? FechaColocacion { get; set; }
+        public decimal MontoTotal { get; set; }
+        public string? ProveedorId { get; set; }
 
 
     }

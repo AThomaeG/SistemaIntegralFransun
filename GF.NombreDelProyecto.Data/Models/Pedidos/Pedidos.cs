@@ -43,19 +43,19 @@ namespace GF.NombreDelProyecto.Data.Models.Pedidos
 
             try
             {
-               // string query = "select PedidoID, FechaPed , Tipo, Estado, Colocado,fechaColocacion,MontoTotal, ProveedorID from Req_Ped_MST WHERE Un_Id=2";
-                string query = "select PedidoID from Req_Ped_MST WHERE Un_Id=2";
+                string query = "select PedidoID, FechaPed , Tipo, Estado, Colocado,fechaColocacion,MontoTotal, ProveedorID from Req_Ped_MST WHERE Un_Id=2";
+              //  string query = "select PedidoID from Req_Ped_MST WHERE Un_Id=2";
                 acciones = _connection.Query<PedidosResponse>(query).ToArray();
-                Console.WriteLine(acciones.ToString());
+               // Console.WriteLine(acciones[0].PedidoID );
             }
             catch (Exception exception)
             {
-                Console.WriteLine("Fallo el query");
+                //Console.WriteLine("Fallo el query");
                 throw exception;
             }
             finally
             {
-                Console.WriteLine("Finally del query");
+               // Console.WriteLine("Finally del query");
                 //_connection?.Dispose();
             }
 
