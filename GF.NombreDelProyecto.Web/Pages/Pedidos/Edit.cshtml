@@ -13,8 +13,8 @@
   //  var tipoServ  = new TipoServs();
   //  var tiposServ = new SelectList(tipoServ.GetListado(), "Tipo_Serv", "Description");
 
-    var sucursal   = new Sucursales();
-    var sucursales = new SelectList(sucursal.GetListado(), "id_sucursal", "sucursal");
+//    var sucursal   = new Sucursales();
+//    var sucursales = new SelectList(sucursal.GetListado(), "id_sucursal", "sucursal");
 }
 <script>
     var ControllerName = '@ControllerName';
@@ -30,7 +30,7 @@
 
         $('.table_refacciones_ped').on('click', 'tbody tr', function(event) {
             $(this).addClass('highlight').siblings().removeClass('highlight');
-            $('#modalRefaccionActividadId').val(this.getAttribute('line_num'));
+           // $('#modalRefaccionActividadId').val(this.getAttribute('linenum'));
         });
 
         
@@ -40,12 +40,12 @@
     /**** RefaccionesPed */
 
 
-    function FillRefaccionesPed(line_num_selected) {
-        if (line_num_selected == undefined) { line_num_selected = 0; }
+    function FillRefaccionesPed(linenum_selected) {
+        if (linenum_selected == undefined) { linenum_selected = 0; }
 
         $(".table_refacciones_ped > tbody").html('');
         let ntop = json_refacciones_ped.length;
-        let first_line_num = 0, refaccion_ped_selected = null, iLineRow = 0;
+        let firstlinenum = 0, refaccion_ped_selected = null, iLineRow = 0;
         let actualSearchValue = $('#input_search_refacciones').val().trim().toLowerCase();
         for (let i = 0; i < ntop; i++) {
             let refaccion_ped = json_refacciones_ped[i];
@@ -59,15 +59,15 @@
                 continue;
             }
 
-            sHighlight = (line_num_selected == refaccion_ped.lineNum || line_num_selected == 0 && first_line_num == 0) ? 'highlight' : '';
+            sHighlight = (linenum_selected == refaccion_ped.lineNum || linenum_selected == 0 && first_linenum == 0) ? 'highlight' : '';
             FillRefaccionPed(i + 1, refaccion_ped, sHighlight);
 
-            if (line_num_selected == 0 && first_line_num == 0) {
-                first_line_num = refaccion_ped.lineNum;
+            if (linenum_selected == 0 && first_linenum == 0) {
+                first_linenum = refaccion_ped.lineNum;
                 refaccion_ped_selected = refaccion_ped;
                 iLineRow = i + 1;
             }
-            else if (line_num_selected == refaccion_ped.lineNum) {
+            else if (linenum_selected == refaccion_ped.lineNum) {
                 refaccion_ped_selected = refaccion_ped;
                 iLineRow = i + 1;
             }
@@ -83,7 +83,7 @@
     function FillRefaccionPed(i, refaccion_ped, sHighlight) {
         if (sHighlight == undefined) { sHighlight = ''; }
         let aHTML = [];
-        aHTML.push('<tr class="' + sHighlight + '" line_row="' + i + '" line_num="' + refaccion_ped.lineNum + '" line_codigo="' + refaccion_ped.itemId + '">');
+        aHTML.push('<tr class="' + sHighlight + '" line_row="' + i + '" linenum="' + refaccion_ped.lineNum + '" line_codigo="' + refaccion_ped.itemId + '">');
         aHTML.push('  <th scope="row" >' + i + '</th>');
         aHTML.push('  <td><a href="#" onclick="editRefaccionPed(' + i + ', ' + refaccion_ped.lineNum + ');">' + refaccion_ped.itemId + '</a></td>');
         aHTML.push('  <td>' + refaccion_ped.refaccion + '</td>');
@@ -124,9 +124,9 @@
         let refaccionId = 0;
         let CodigoRefaccion = '';
         let refaccion = '';
-        let cantidad = '';
+        let cantidad = 0;
         let unidad = '';
-        let precioUnit = '';
+        let precioUnit = 0;
         let refaccionNotas = '';
         modalActive = 'refaccionesModal';
         $('#modalRefaccionId').val(refaccionId);
@@ -136,18 +136,18 @@
         $('#modalCantidad').val(cantidad);
         $('#modalUnidad').val(unidad);
         $('#modalPrecioUnit').val(precioUnit);
-        $('#modalRefaccionNotas').val(refaccionNotas);
+       // $('#modalRefaccionNotas').val(refaccionNotas);
         $('#btnRefaccionesModal').trigger('click');
     }
-    function editRefaccionPed(iLine, line_num) {
+    function editRefaccionPed(iLine, linenum) {
         let ntop = json_refacciones_ped.length;
         for (let i = 0; i < ntop; i++) {
             let refaccion_ped = json_refacciones_ped[i];
-            if (refaccion_ped.lineNum == line_num) {
+            if (refaccion_ped.lineNum == linenum) {
                 modalActive = 'refaccionesModal';
-               // $('#modalRefaccionId').val(refaccion.line_num_ref);
+               // $('#modalRefaccionId').val(refaccion.linenum_ref);
                 $('#modalRefaccionLinea').html(iLine);
-                $('#modalRefaccionId').val(line_num)
+                $('#modalRefaccionId').val(linenum)
                 $('#modalCodigoRefaccion').val(refaccion_ped.itemId);
                 $('#modalRefaccion').val(refaccion_ped.refaccion);
                 $('#modalCantidad').val(refaccion_ped.cantidad);
@@ -194,7 +194,7 @@
             un_id: Un_id,
             PedidoID: Nofolio,
             lineNum: refaccionId,
-          //  line_num_ref: refaccionId,
+          //  linenum_ref: refaccionId,
             ItemId: CodigoRefaccion,
             cantidad: cantidad,
             Unidad: unidad,
@@ -236,7 +236,7 @@
             alert(response.error.title + '\n' + response.error.message);
         }
     }
-    function delRefaccionPed(i, line_num) {
+    function delRefaccionPed(i, linenum) {
         if (window.confirm('¿Desea eliminar la Refacción de Línea #' + i+' ?')) {
             let Un_id = $('#Un_id').val();
             let Nofolio = $('#PedidoID').val();
@@ -245,7 +245,7 @@
                 controller: 'RefaccionesPed',
                 un_Id: Un_id,
                 PedidoID: Nofolio,
-                lineNum: line_num
+                lineNum: linenum
                     
             };
                        
@@ -280,7 +280,7 @@
             alert(response.error.title + '\n' + response.error.message);
         }
     }
-    function setRefaccionPedAccept(i, line_num, oCheckBox) {
+    function setRefaccionPedAccept(i, linenum, oCheckBox) {
         let Un_id = $('#Un_id').val();
         let Nofolio = $('#PedidoID').val();
         let aceptado = (oCheckBox.checked) ? 1 : 0;
@@ -289,18 +289,18 @@
             controller: @ControllerName,
             Un_Id: Un_id,
             PedidoID: Nofolio,
-            Line_Num: line_num,
+            LineNum: linenum,
             aceptado: aceptado
         };
         gotoAccept(accept_request, HandleAcceptRefaccionPedResponse);
     }
     function HandleAcceptRefaccionPedResponse(response) {
         enableWindow();
-        if (response.line_Num) {
+        if (response.lineNum) {
             let ntop = json_refacciones_ped.length;
             for (let i = 0; i < ntop; i++) {
                 let refaccion_ped = json_refacciones_ped[i];
-                if (refaccion_ped.lineNum == response.line_Num) {
+                if (refaccion_ped.lineNum == response.lineNum) {
                     json_refacciones_ped[i].aceptado = response.aceptado;
                     break;
                 }
@@ -308,7 +308,7 @@
             let ntopRef = json_refacciones.length;
             for (let iRef = 0; iRef < ntopRef; iRef++) {
                 let refaccion = json_refacciones[iRef];
-                if (refaccion.lineNum == response.line_Num) {
+                if (refaccion.lineNum == response.lineNum) {
                     json_refacciones[iRef].aceptado = response.aceptado;
                 }
             }

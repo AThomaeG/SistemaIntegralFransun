@@ -81,7 +81,7 @@ namespace GF.NombreDelProyecto.Data.Models.RefaccionesPed
                         @Cantidad = request.cantidad,
                         @Unidad = request.Unidad,
                         @PrecioU = request.precioU,
-                        @Cubierto = 0,
+                        //@Cubierto = 0,
                        // @FechaCubierto = "",
                         @UserId = 1,
                         @Error = 0
@@ -100,6 +100,7 @@ namespace GF.NombreDelProyecto.Data.Models.RefaccionesPed
                         @linenum = request.lineNum,
                         @Itemid = request.ItemId,
                         @EsCore = request.EsCore,
+                        @Cubierto = request.Cubierto,
                         @Cantidad = request.cantidad,
                         @Unidad = request.Unidad,
                         @PrecioU = request.precioU,
