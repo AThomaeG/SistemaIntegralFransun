@@ -17,19 +17,19 @@ namespace GF.SistemaIntegralFransun.Web.Pages.Pedidos
       
         public int? Un_id { get; set; }
         public string? PedidoID { get; set; }
-        public string? id { get; set; }
+       // public string? id { get; set; }
         public string? ReqID { get; set; }
-        public string? SucursalID { get; set; }
+      //  public string? SucursalID { get; set; }
         public string? FechaPed { get; set; }
         public string? Estado { get; set; }
         public string? Tipo { get; set; }
-        public string? Cubierto { get; set; }
-        public string? FechaCubierto { get; set; }
+        public string? Colocado { get; set; }
+        public string? FechaColocacion { get; set; }
         public decimal? MontoTotal { get; set; }
       
         public string? ProveedorID { get; set; }
-        public string? Fecha_Actualizacion { get; set; }
-        public string? Fecha_Creacion { get; set; }
+       // public string? Fecha_Actualizacion { get; set; }
+       // public string? Fecha_Creacion { get; set; }
       
        //public CotizacionesActividades[]? actividades { get; set; }
        public PedidosRefacciones[]? refaccionesPed { get; set; }
@@ -45,7 +45,7 @@ namespace GF.SistemaIntegralFransun.Web.Pages.Pedidos
             var oPedido = new Pedidos();
             var pedidos  = oPedido.Get(this.PedidoID);
             // this.SucursalID = pedidos.SucursalID;
-            this.ReqID = ReqID;
+            //this.ReqID = pedidos.ReqID;
             this.FechaPed = pedidos.FechaPed.ToString("yyyy-MM-dd");
             this.Estado = pedidos.Estado; 
             this.Tipo = pedidos.Tipo;

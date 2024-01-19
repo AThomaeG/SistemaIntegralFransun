@@ -12,6 +12,8 @@ namespace GF.NombreDelProyecto.Data.Models.Pedidos
         public int? un_id { get; set; }
         public string? PedidoID { get; set; }
         public int? lineNum { get; set; }
+
+        public string? ReqId { get; set; }
         public string? ItemId { get; set; }
         public string? refaccion { get; set; }
         public int? EsCore { get; set; }
