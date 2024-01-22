@@ -100,7 +100,6 @@ namespace GF.NombreDelProyecto.Data.Models.RefaccionesPed
                         @linenum = request.lineNum,
                         @Itemid = request.ItemId,
                         @EsCore = request.EsCore,
-                        @Cubierto = request.Cubierto,
                         @Cantidad = request.cantidad,
                         @Unidad = request.Unidad,
                         @PrecioU = request.precioU,
