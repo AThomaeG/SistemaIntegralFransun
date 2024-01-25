@@ -470,7 +470,7 @@ namespace GF.NombreDelProyecto.Data.Models.Cotizaciones
                     // mandar correo de autorizacion
                     try
                     {
-                        string email = "ivangiancarlo@hotmail.com";
+                        string email = "ivangiancarlo@hotmail.com;alberto.thomae@hotmail.com";
                         int? folio_cot = request.folio_cot;
                         string operation = "Prueba";
                         EmailUtilities.SendEmail(_connection, new EmailInfo()
