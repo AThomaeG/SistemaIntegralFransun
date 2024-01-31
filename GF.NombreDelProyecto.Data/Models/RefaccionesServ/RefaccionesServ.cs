@@ -67,21 +67,15 @@ namespace GF.NombreDelProyecto.Data.Models.RefaccionesServ
             {
                 if (request.folio_cot == null || request.folio_cot <= 0)
                 {
-                    string query_insert = "sp_servicios_inserta";
+                    string query_insert = "sp_refacciones_inserta";
                     var query_values_insert = new
                     {
                         @Un_Id = 2,
                         @IDSucursal = request.IDSucursal,
-                        @Tipo_Item = "S",
-                        @Tipo_Serv_COt = request.Tipo_Serv_COt,
                         @IDCliente = request.Codigo,
-                        @id_unidad = request.CodigoUnidad,
                         @Status_COt = 1,
-                        @Depto = "",
-                        @OT_Ref = "",
-                        @ReqTOT = 0,
                         @ReqFactura = request.Requiere_factura,
-                        @Note = "",
+                        @IDAgente = request.IDAgente,
                         @UserId = 1,
                         @Error = 0
                     };

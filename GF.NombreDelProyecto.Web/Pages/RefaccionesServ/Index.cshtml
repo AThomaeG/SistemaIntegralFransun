@@ -141,32 +141,26 @@
                                 <thead>
                                     <tr>
                                         <th class="text-muted text-center" scope="col">Cotización</th>
-                                        <th class="text-muted text-center" scope="col">Unidad</th>
-                                        <th class="text-muted text-center" scope="col">Tipo</th>
-                                        <th class="text-muted text-center" scope="col">Requiere TOT</th>
                                         <th class="text-muted" scope="col">Cliente</th>
-                                        <th class="text-muted" scope="col" style="text-align: right;">Monto MO</th>
-                                        <th class="text-muted" scope="col" style="text-align: right;">Monto Ref</th>
-                                        <th class="text-muted" scope="col" style="text-align: right;">Monto SER</th>
-                                        <th class="text-muted" scope="col" style="text-align: right;">Total</th>
                                         <th class="text-muted text-center" scope="col">Estatus</th>
+                                        <th class="text-muted text-center" scope="col">Fecha</th>
+                                        <th class="text-muted text-center" scope="col">Aceptada</th>
+                                        <th class="text-muted" scope="col" style="text-align: right;">Monto</th>
+                                        <th class="text-muted" scope="col">Asesor</th>
                                         <th class="text-muted text-center" scope="col"></th>
                                     </tr>
                                 </thead>
                                 <tbody class="border-0" v-for="item in filteredItems">
                                     <tr class="border-0" v-on:click="onRowClicked(item)" style="cursor:pointer">
                                         <td class="text-center align-middle" scope="row">{{item.foliocotizacion}}</td>
-                                        <td class="text-center align-middle">{{item.unidad_nombrecorto}}</td>
-                                        <td class="text-center align-middle" scope="row">{{item.clave_servicio}}</td>
+                                        <td class="align-middle">{{item.cliente}}</td>
+                                        <td class="text-center align-middle">{{item.estatus}}</td>
+                                        <td class="text-center align-middle">{{item.fecha}}</td>
                                         <td class="text-center align-middle" scope="row">
                                             <input class="form-check-input" type="checkbox" v-model="item.requiere_tot" v-bind:id="item.nofolio" :id="'req-tot-'.item.nofolio" disabled>
                                         </td>
-                                        <td class="align-middle">{{item.cliente}}</td>
-                                        <td class="align-middle" style="text-align: right;">{{item.smonto_mo}}</td>
-                                        <td class="align-middle" style="text-align: right;">{{item.smonto_ref}}</td>
-                                        <td class="align-middle" style="text-align: right;">{{item.smonto_tot}}</td>
-                                        <td class="align-middle" style="text-align: right;">{{item.stotal}}</td>
-                                        <td class="text-center align-middle">{{item.estatus}}</td>
+                                        <td class="align-middle" style="text-align: right;">{{item.total}}</td>
+                                        <td class="align-middle">{{item.asesor}}</td>
                                         <td class="text-center align-middle" style="text-wrap: nowrap;">
                                             <button title="Aprobar Cotización" v-on:click.stop="approveRefaccionesServ(item)" v-bind:disabled="item.id_estatus !== 2" class="btn btn-nav-option btnStatus" type="button">
                                                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-hand-thumbs-up-fill" viewBox="0 0 16 16" v-bind:style="(item.id_estatus !== 2) ? 'opacity:0.4;' : ''">
