@@ -15,8 +15,8 @@ namespace GF.NombreDelProyecto.Data.Models.Agentes
 
     public class Agentes
     {
-        public string? id_asesor { get; set; }
-        public string? n_asesor { get; set; }
+        public string? id_agente { get; set; }
+        public string? agente { get; set; }
 
         string Log_Donde = Dns.GetHostName();
         private readonly ComunesRepository repository;
@@ -48,7 +48,7 @@ namespace GF.NombreDelProyecto.Data.Models.Agentes
             SqlConnection _connection = GetConnection();
             AgentesResponse[] agentes = null;
 
-            string query = "SELECT  *  FROM [USC-SDBM].[SEQUS_App].[dbo].[vw_GF_CodAsesor] ";
+            string query = "EXEC sp_ListadoAgentes ";
             agentes = _connection.Query<AgentesResponse>(query).ToArray();
 
             return agentes;
