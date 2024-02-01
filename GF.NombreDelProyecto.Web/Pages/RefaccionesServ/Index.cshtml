@@ -160,7 +160,7 @@
                                             <input class="form-check-input" type="checkbox" v-model="item.requiere_tot" v-bind:id="item.nofolio" :id="'req-tot-'.item.nofolio" disabled>
                                         </td>
                                         <td class="align-middle" style="text-align: right;">{{item.total}}</td>
-                                        <td class="align-middle">{{item.asesor}}</td>
+                                        <td class="align-middle">{{item.IDAgente}}</td>
                                         <td class="text-center align-middle" style="text-wrap: nowrap;">
                                             <button title="Aprobar Cotización" v-on:click.stop="approveRefaccionesServ(item)" v-bind:disabled="item.id_estatus !== 2" class="btn btn-nav-option btnStatus" type="button">
                                                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-hand-thumbs-up-fill" viewBox="0 0 16 16" v-bind:style="(item.id_estatus !== 2) ? 'opacity:0.4;' : ''">
