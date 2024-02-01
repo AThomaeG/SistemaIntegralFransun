@@ -26,6 +26,8 @@ namespace GF.NombreDelProyecto.Data.Models.RefaccionesServ
         public string? estatus { get; set; }
         public string? pdf_path { get; set; }
         public string? error_message { get; set; }
+        public string? fecha { get; set; }
+        public string? idagente { get; set; }
 
     }
 }

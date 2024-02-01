@@ -33,6 +33,8 @@ namespace GF.NombreDelProyecto.Data.Models.RefaccionesServ
         public string? Fecha_Creacion { get; set; }
         public int? ReqFactura { get; set; }
         public string? Factura { get; set; }
+        public string? fecha { get; set; }
+        public string? idagente { get; set; }
 
     }
 }

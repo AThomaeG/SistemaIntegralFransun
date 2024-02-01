@@ -75,7 +75,7 @@ namespace GF.NombreDelProyecto.Data.Models.RefaccionesServ
                         @IDCliente = request.Codigo,
                         @Status_COt = 1,
                         @ReqFactura = request.Requiere_factura,
-                        @IDAgente = request.IDAgente,
+                        @IDAgente = request.idagente,
                         @UserId = 1,
                         @Error = 0
                     };
