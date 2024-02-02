@@ -90,7 +90,6 @@ namespace GF.NombreDelProyecto.Data.Models.RefaccionesServ
                         @folio_cot = request.folio_cot,
                         @IDSucursal = request.IDSucursal,
                         @Tipo_Item = "S",
-                        @Tipo_Serv_COt = request.Tipo_Serv_COt,
                         @IDCliente = request.Codigo,
                         @id_unidad = request.CodigoUnidad,
                         @Depto = "",
