@@ -17,8 +17,7 @@ namespace GF.NombreDelProyecto.Data.Models.RefaccionesServ
         public string? clave_servicio { get; set; }
         public bool? requiere_tot { get; set; }
         public string? cliente { get; set; }
-        public float? monto_mo { get; set; }
-        public float? monto_ref { get; set; }
+        public float? monto_descto { get; set; }
         public float? monto_tot { get; set; }
         public float? total { get; set; }
         public int? id_estatus { get; set; }

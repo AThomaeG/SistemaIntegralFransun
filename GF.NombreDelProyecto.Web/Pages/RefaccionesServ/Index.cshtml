@@ -297,7 +297,7 @@
             },
             methods: {
                 onRowClicked(row) {
-                    window.location.href = '@Url.Action("Edit", "Refacciones")/' + row.nofolio;
+                    window.location.href = '@Url.Action("Edit", "RefaccionesServ")/' + row.nofolio;
                 },
                 approveRefaccionesServ(row) {
                     if (window.confirm('Se enviará solicitud de autorizacion de la Cotización con Folio ' + row.nofolio + ' al departamento encargado. ¿Está usted seguro de continuar?')) {

@@ -15,9 +15,6 @@ namespace GF.NombreDelProyecto.Data.Models.Agentes
 
     public class Agentes
     {
-        public string? id_agente { get; set; }
-        public string? agente { get; set; }
-
         string Log_Donde = Dns.GetHostName();
         private readonly ComunesRepository repository;
         private readonly SqlConnection _connection;

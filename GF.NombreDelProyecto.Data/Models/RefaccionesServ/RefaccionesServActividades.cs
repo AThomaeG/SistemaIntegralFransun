@@ -23,7 +23,7 @@ namespace GF.NombreDelProyecto.Data.Models.RefaccionesServ
         public decimal? descuento { get; set; }
         public decimal? total { get; set; }
         public int? aceptado { get; set; }
-        public decimal? monto_mo { get; set; }
+        public decimal? monto_descto { get; set; }
         public decimal? monto_ref { get; set; }
         public decimal? monto_servx { get; set; }
         public decimal? monto_total { get; set; }

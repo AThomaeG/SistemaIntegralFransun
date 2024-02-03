@@ -24,7 +24,7 @@ namespace GF.NombreDelProyecto.Data.Models.RefaccionesServ
         public string? Unidad_NombreCorto { get; set; }
         public string? Num_Economico { get; set; }
         public string? Vin { get; set; }
-        public decimal? Monto_Mo { get; set; }
+        public decimal? Monto_Descto { get; set; }
         public decimal? Monto_Ref { get; set; }
         public decimal? Serv_Ext{ get; set; }
         public decimal? Total { get; set; }
@@ -33,7 +33,7 @@ namespace GF.NombreDelProyecto.Data.Models.RefaccionesServ
         public int? ReqFactura { get; set; }
         public string? Factura { get; set; }
         public string? fecha { get; set; }
-        public string? idagente { get; set; }
+        public string? id_agente { get; set; }
 
     }
 }

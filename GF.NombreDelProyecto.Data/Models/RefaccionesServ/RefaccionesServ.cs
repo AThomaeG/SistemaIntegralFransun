@@ -16,8 +16,11 @@ namespace GF.NombreDelProyecto.Data.Models.RefaccionesServ
     using GF.NombreDelProyecto.Data.Models.Unidades;
     using Microsoft.Extensions.Primitives;
     using Azure;
+
+    
     using GF.NombreDelProyecto.Data.Models.Clientes;
     using GF.NombreDelProyecto.Data.Models.Sucursales;
+    using GF.NombreDelProyecto.Data.Models.Agentes;
     using Microsoft.Win32;
 
     public class RefaccionesServ
@@ -72,10 +75,10 @@ namespace GF.NombreDelProyecto.Data.Models.RefaccionesServ
                     {
                         @Un_Id = 2,
                         @IDSucursal = request.IDSucursal,
+                        @IDAgente   = request.IDAgente,
                         @IDCliente = request.Codigo,
                         @Status_COt = 1,
                         @ReqFactura = request.Requiere_factura,
-                        @IDAgente = request.idagente,
                         @UserId = 1,
                         @Error = 0
                     };
@@ -83,18 +86,16 @@ namespace GF.NombreDelProyecto.Data.Models.RefaccionesServ
                 }
                 else
                 {
-                    string query_update = "sp_servicios_update";
+                    string query_update = "sp_refacciones_update";
                     var query_values_update = new
                     {
                         @Un_Id = request.Un_id,
-                        @folio_cot = request.folio_cot,
+                        @folio_cot  = request.folio_cot,
                         @IDSucursal = request.IDSucursal,
+                        @IDAgente   = request.IDAgente,
                         @Tipo_Item = "S",
                         @IDCliente = request.Codigo,
-                        @id_unidad = request.CodigoUnidad,
-                        @Depto = "",
                         @ReqFactura = request.Requiere_factura,
-                        @Note = "",
                         @UserId = 1,
                         @Error = 0
                     };

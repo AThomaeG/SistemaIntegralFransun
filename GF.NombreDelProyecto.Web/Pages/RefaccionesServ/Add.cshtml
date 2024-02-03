@@ -15,12 +15,12 @@
     var sucursales = new SelectList(sucursal.GetListado(), "id_sucursal", "sucursal");
 
     var agente = new Agentes();
-    var agentes = new SelectList(agente.GetListado(), "id_agente", "n_agente");
+    var agentes = new SelectList(agente.GetListado(), "id_agente", "agente");
 }
 <script>
     var ControllerName = '@ControllerName';
-    var fieldForms = ['IDSucursal', 'Tipo_Serv_COt', 'CodigoUnidad', 'Codigo', 'Requiere_factura'];
-    var labelForms = ['Sucursal', 'Tipo', 'Unidad', 'Cliente', 'Requiere factura'];
+    var fieldForms = ['IDSucursal', 'IDAgente', 'Codigo', 'Requiere_factura'];
+    var labelForms = ['Sucursal', 'Agente' , 'Cliente', 'Requiere factura'];
 </script>
 @section Actions {
     <div id="actions_bar" class="container">

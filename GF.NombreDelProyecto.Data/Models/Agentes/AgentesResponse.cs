@@ -10,7 +10,7 @@ namespace GF.NombreDelProyecto.Data.Models.Agentes
     public class AgentesResponse
     {
         public string? id_agente { get; set; }
-        public string? n_agente { get; set; }
+        public string? agente { get; set; }
 
     }
 }
