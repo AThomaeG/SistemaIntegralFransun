@@ -28,8 +28,6 @@
         }
 
         let monto;
-        monto = formatNumber(@Model.Monto_Descto, "#,##0.00");
-        $("#lbl_monto_descto").html(monto+' MXN');
         monto = formatNumber(@Model.Total, "#,##0.00");
         $("#lbl_monto_total").html(monto+' MXN');
 
@@ -53,6 +51,7 @@
 
     /**** INICIA EL INSERT DE LA ACTIVIDADES    *********************************************************************************************************************************************************/
     function FillActividades(line_num_selected) {
+
         if (line_num_selected == undefined) { line_num_selected = 0; }
 
         $(".table_actividades > tbody").html('');
@@ -84,16 +83,8 @@
                 iLineRow = i + 1;
             }
         }
-
-        if (actividad_selected) {
-            $('#modalRefaccionActividadId').val(actividad_selected.line_num);
-            FillRefacciones(iLineRow, actividad_selected.line_num, actividad_selected.codigo);
-        }
-        else {
-            $('#modalRefaccionActividadId').val('');
-            FillRefacciones('#', -1, '-----');
-        }
     }
+
     function FillActividad(i, actividad, sHighlight) {
         if (sHighlight == undefined) { sHighlight = ''; }
         let aHTML = [];
@@ -102,6 +93,7 @@
         aHTML.push('  <td><a href="#" onclick="editActividad(' + i + ', ' + actividad.line_num + ');">' + actividad.codigo + '</a></td>');
         aHTML.push('  <td>' + actividad.nombreactividad + '</td>');
         aHTML.push('  <td class="text-end" >' + formatNumber(actividad.ctdhoras, "#,##0") + '</td>');
+        aHTML.push('  <td class="text-end" >' + actividad.unity + '</td>');
         aHTML.push('  <td class="text-end" >' + formatNumber(actividad.precioxhr, "#,##0.00") + '</td>');
         aHTML.push('  <td class="text-end" >' + formatNumber(actividad.descuento, "#,##0.00") + '</td>');
         aHTML.push('  <td class="text-end" >' + formatNumber(actividad.total, "#,##0.00") + '</td>');
@@ -323,6 +315,7 @@
             $('#input_search_actividades').attr('last-search-value', actualSearchValue);
         }
     }
+  
     /**** INICIA EL INSERT DE LA REFACCIONES   *********************************************************************************************************************************************************/
     function FillRefacciones(iLine, line_num, codigoActividad) {
         $('#infoLinea').html(iLine);
@@ -389,7 +382,7 @@
         let cantidad = '';
         let unidad = '';
         let precioUnit = '';
-        let refaccionNotas = '';
+        let refaccionNotas = ''; 
 
         modalActive = 'refaccionesModal';
         $('#modalRefaccionId').val(refaccionId);
@@ -425,7 +418,7 @@
         // obtener info
         let Un_id = $('#Un_id').val();
         let Nofolio = $('#Nofolio').val();
-        let refaccionActividadId = $('#modalRefaccionActividadId').val();
+        let refaccionActividadId = 0;
         let refaccionId = $('#modalRefaccionId').val();
         let CodigoRefaccion = $('#modalCodigoRefaccion').val().trim();
         let cantidad = parseFloat($('#modalCantidad').val().trim());
@@ -451,7 +444,7 @@
 
         // mandar guardar
         let save_request = {
-            controller: 'Refacciones',
+            controller: 'RefaccionesServ',
             un_id: Un_id,
             Folio_COt: Nofolio,
             line_num: refaccionActividadId,
@@ -644,7 +637,7 @@
                         <ol class="breadcrumb m-0">
                             <li class="breadcrumb-item">Ventas</li>
                             <li class="breadcrumb-item">Refacciones</li>
-                            <li class="breadcrumb-item active" title="Ir al Listado" aria-current="page" onclick='document.location.href="@Url.Action("Index", "Cotizaciones")"'>Cotizaciones</li>
+                            <li class="breadcrumb-item active" title="Ir al Listado" aria-current="page" onclick='document.location.href="@Url.Action("Index", "RefaccionesServ")"'>Cotizaciones</li>
                         </ol>
                     </nav>
                 </div>
@@ -1152,7 +1145,7 @@
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" id="btnActividadesCerrar">Cerrar</button>
-                    <button type="button" class="btn btn-primary" onclick="saveActividad();">Guardar</button>
+                    <button type="button" class="btn btn-primary" onclick="saveRefaccion();">Guardar</button>
                 </div>
             </div>
         </div>
@@ -1223,7 +1216,7 @@
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" id="btnRefaccionesCerrar">Cerrar</button>
-                    <button type="button" class="btn btn-primary" onclick="saveRefaccion();">Guardar</button>
+                    <button type="button" class="btn btn-primary" onclick="saveActividad();">Guardar</button>
                 </div>
             </div>
         </div>

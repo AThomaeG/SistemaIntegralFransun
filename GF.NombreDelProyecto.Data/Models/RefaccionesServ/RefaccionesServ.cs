@@ -159,7 +159,7 @@ namespace GF.NombreDelProyecto.Data.Models.RefaccionesServ
 
             try
             {
-                string query = "EXEC sp_servicios_actividad_listado " + Un_id + ", " + Nofolio;
+                string query = "EXEC sp_refacciones_refaccion_listado " + Un_id + ", " + Nofolio;
                 actividades = _connection.Query<RefaccionesServActividades>(query).ToArray();
             }
             catch (Exception exception)
