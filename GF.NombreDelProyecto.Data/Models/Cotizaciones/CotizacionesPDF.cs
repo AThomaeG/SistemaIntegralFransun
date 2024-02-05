@@ -39,5 +39,6 @@ namespace GF.NombreDelProyecto.Data.Models.Cotizaciones
         public float? subtotal { get; set; }
         public float? descuento { get; set; }
         public float? importe { get; set; }
+        public string? id_agente { get; set; }
     }
 }

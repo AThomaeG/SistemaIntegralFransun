@@ -214,6 +214,15 @@
             return 'Estatus no encontrado';
         }
 
+        function getNombreSucursal(id_sucursal) {
+            for (let i in json_sucursales) {
+                if (id_sucursal == json_sucursales[i].id_sucursal) {
+                    return json_sucursales[i].sucursal;
+                }
+            }
+            return '';
+        }
+
         /*  Generación de controladores */
         const WindowController = {
             data() {
@@ -325,6 +334,11 @@
                             Un_id: 2,
                             folio_cot: row.nofolio,
                             statusnew: 5,
+                            status: getNombreEstatus(5),
+                            IDAsesor: row.id_agente,
+                            Cliente: row.cliente,
+                            Sucursal: getNombreSucursal(row.id_sucursal),
+                            Unidad: row.unidad_nombrecorto,
                             href: window.location.href.substring(0, window.location.href.lastIndexOf('/Index')),
                         };
                         disableWindow();

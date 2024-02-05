@@ -37,6 +37,7 @@ namespace GF.SistemaIntegralFransun.Web.Pages.Cotizaciones
         public string? Fecha_Creacion { get; set; }
         public int? ReqFactura { get; set; }
         public string? Factura { get; set; }
+        public string? IDAsesor { get; set; }
         public CotizacionesActividades[]? actividades { get; set; }
         public CotizacionesRefacciones[]? refacciones { get; set; }
         public CotizacionesSeguimiento? seguimiento { get; set; }
@@ -69,6 +70,7 @@ namespace GF.SistemaIntegralFransun.Web.Pages.Cotizaciones
             this.ReqFactura = cotizacion.ReqFactura;
             this.Factura = cotizacion.Factura;
             this.id_estatus = cotizacion.id_estatus;
+            this.IDAsesor = cotizacion.id_agente;
 
             this.actividades = oCotizacion.GetActividades(this.Un_id, this.Nofolio);
             this.refacciones = oCotizacion.GetRefacciones(this.Un_id, this.Nofolio);

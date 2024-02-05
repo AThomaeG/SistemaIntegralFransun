@@ -10,6 +10,7 @@ namespace GF.SistemaIntegralFransun.Web.Pages.Cotizaciones
     {
         public string? Tipo_Serv_COt { get; set; }
         public string? IDSucursal { get; set; }
+        public string? IDAsesor { get; set; }
         public void OnGet()
         {
         }

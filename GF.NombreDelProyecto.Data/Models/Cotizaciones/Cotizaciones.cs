@@ -85,6 +85,7 @@ namespace GF.NombreDelProyecto.Data.Models.Cotizaciones
                         @ReqFactura = request.Requiere_factura,
                         @Note = "",
                         @UserId = 1,
+                        @AgentId = request.IDAsesor,
                         @Error = 0
                     };
                     resultado = _connection.QueryFirstOrDefault<ResultadoResponse>(query_insert, query_values_insert, commandType: CommandType.StoredProcedure);
@@ -105,6 +106,7 @@ namespace GF.NombreDelProyecto.Data.Models.Cotizaciones
                         @ReqFactura = request.Requiere_factura,
                         @Note = "",
                         @UserId = 1,
+                        @AgentId = request.IDAsesor,
                         @Error = 0
                     };
                     resultado = _connection.QueryFirstOrDefault<ResultadoResponse>(query_update, query_values_update, commandType: CommandType.StoredProcedure);
@@ -253,7 +255,7 @@ namespace GF.NombreDelProyecto.Data.Models.Cotizaciones
                         builder.Replace("{{empresa_correo}}", row.empresa_correo);
 
                         builder.Replace("{{folio}}", row.folio);
-                        builder.Replace("{{usuario_nombre}}", row.usuario_nombre);
+                        builder.Replace("{{usuario_nombre}}", row.id_agente);
                         builder.Replace("{{fecha}}", row.fecha);
                         builder.Replace("{{usuario_celular}}", row.usuario_celular);
                         builder.Replace("{{cliente_nombre}}", row.cliente_nombre);
@@ -480,11 +482,11 @@ namespace GF.NombreDelProyecto.Data.Models.Cotizaciones
                             Subject = $"Sistema Integral Fransun - {operation}",
                             Notas = "",
                             Titulo = operation,
-                            Asesor = "Asesor", // registro.SellManagerCode ?? "-"
-                            Cliente = "Cliente",
-                            Estado = "Estado",
-                            Sucursal = "Sucursal",
-                            Unidad = "Unidad",
+                            Asesor = request.IDAsesor ?? "-",
+                            Cliente = request.Cliente ?? "-",
+                            Estado = request.status ?? "-",
+                            Sucursal = request.Sucursal ?? "-",
+                            Unidad = request.Unidad ?? "-",
                             Descripcion = operation,
                             LinkPortalApprove = $"{request.href}/Approve/{folio_cot}",
                             LinkPortalPause   = $"{request.href}/Pause/{folio_cot}",
