@@ -13,6 +13,7 @@ namespace GF.SistemaIntegralFransun.Web.Controllers
     using Microsoft.AspNetCore.Mvc.ViewFeatures;
     using GF.NombreDelProyecto.Web.Pages.Roles;
     using Microsoft.AspNetCore.Mvc.RazorPages;
+    using Azure.Core;
 
     public class PedidosController : ControllerBase
     {
@@ -52,14 +53,22 @@ namespace GF.SistemaIntegralFransun.Web.Controllers
         {
             return _context.Pedidos.Save(request);
         }
-        
-      /*  [Route("api/Requerimientos/PDF")]
+
+        [Route("api/Pedidos/GenerarPedidosAutomaticos")]
         [HttpGet]
         [HttpPost]
-        public RequerimientosResponse PDF(RequerimientosRequest request)
+        public ResultadoResponse GenerarPedidosAutomaticos()
         {
-            return _context.Requerimientos.PDF(request);
-        }*/
-        
+            return _context.Pedidos.GenerarPedidosAutomaticos();
+        }
+
+        /*  [Route("api/Requerimientos/PDF")]
+          [HttpGet]
+          [HttpPost]
+          public RequerimientosResponse PDF(RequerimientosRequest request)
+          {
+              return _context.Requerimientos.PDF(request);
+          }*/
+
     }
 }
