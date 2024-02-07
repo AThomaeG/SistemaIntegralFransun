@@ -13,6 +13,7 @@ namespace GF.NombreDelProyecto.Data.Repositories
     using GF.NombreDelProyecto.Data.Models.Pedidos;
     using GF.NombreDelProyecto.Data.Models.RefaccionesPed;
     using GF.NombreDelProyecto.Data.Models.RefaccionesServ;
+    using GF.NombreDelProyecto.Data.Models.ActividadesRefaccionesServ;
     using GF.NombreDelProyecto.Data.Models.TipoServs;
     using GF.NombreDelProyecto.Data.Models.Unidades;
   
@@ -81,6 +82,13 @@ namespace GF.NombreDelProyecto.Data.Repositories
         public RefaccionesServ RefaccionesServ
         {
             get { return _refaccionesServ ??= new RefaccionesServ(Connection); }
+        }
+
+        // ActividadesRefaccionesServ
+        private ActividadesRefaccionesServ _ActividadesrefaccionesServ;
+        public ActividadesRefaccionesServ ActividadesRefaccionesServ
+        {
+            get { return _ActividadesrefaccionesServ ??= new ActividadesRefaccionesServ(Connection); }
         }
 
         // Requerimientos

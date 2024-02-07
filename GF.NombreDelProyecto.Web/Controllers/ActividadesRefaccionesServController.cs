@@ -9,6 +9,7 @@ namespace GF.SistemaIntegralFransun.Web.Controllers
     using Microsoft.AspNetCore.Mvc.Rendering;
     using GF.NombreDelProyecto.Data.Models.TipoServs;
     using GF.NombreDelProyecto.Data.Models.RefaccionesServ;
+    using GF.NombreDelProyecto.Data.Models.Cotizaciones;
 
     public class ActividadesRefaccionesServController : ControllerBase
     {
@@ -43,7 +44,7 @@ namespace GF.SistemaIntegralFransun.Web.Controllers
         [Route("api/ActividadesRefaccionesServ/Save")]
         [HttpGet]
         [HttpPost]
-        public ActividadesRefaccionesServ Save(ActividadesRefaccionesServSave request)
+        public RefaccionesServActividades Save(ActividadesRefaccionesServSave request)
         {
             return _context.ActividadesRefaccionesServ.Save(request);
         }
@@ -61,7 +62,7 @@ namespace GF.SistemaIntegralFransun.Web.Controllers
         [HttpPost]
         public ActividadesRefaccionesServSave Accept(ActividadesRefaccionesServSave request)
         {
-            return _context.Actividades.Accept(request);
+            return _context.ActividadesRefaccionesServ.Accept(request);
         }
     }
 }
