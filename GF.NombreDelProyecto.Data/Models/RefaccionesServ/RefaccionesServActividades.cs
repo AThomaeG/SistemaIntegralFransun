@@ -12,6 +12,7 @@ namespace GF.NombreDelProyecto.Data.Models.RefaccionesServ
         public int? Folio_COt { get; set; }
         public int? un_id { get; set; }
         public int? line_num { get; set; }
+        public int? line_num_ref { get; set; }
         public string? item_id { get; set; }
         public string? codigo { get; set; }
         public string? nombreactividad { get; set; }

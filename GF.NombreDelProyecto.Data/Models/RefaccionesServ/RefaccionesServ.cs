@@ -92,9 +92,8 @@ namespace GF.NombreDelProyecto.Data.Models.RefaccionesServ
                         @Un_Id = request.Un_id,
                         @folio_cot  = request.folio_cot,
                         @IDSucursal = request.IDSucursal,
-                        @IDAgente   = request.IDAgente,
-                        @Tipo_Item = "S",
                         @IDCliente = request.Codigo,
+                        @IDAgente = request.IDAgente,
                         @ReqFactura = request.Requiere_factura,
                         @UserId = 1,
                         @Error = 0

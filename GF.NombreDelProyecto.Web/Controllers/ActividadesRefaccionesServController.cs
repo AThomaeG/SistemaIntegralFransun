@@ -9,7 +9,6 @@ namespace GF.SistemaIntegralFransun.Web.Controllers
     using Microsoft.AspNetCore.Mvc.Rendering;
     using GF.NombreDelProyecto.Data.Models.TipoServs;
     using GF.NombreDelProyecto.Data.Models.RefaccionesServ;
-    using GF.NombreDelProyecto.Data.Models.Cotizaciones;
 
     public class ActividadesRefaccionesServController : ControllerBase
     {

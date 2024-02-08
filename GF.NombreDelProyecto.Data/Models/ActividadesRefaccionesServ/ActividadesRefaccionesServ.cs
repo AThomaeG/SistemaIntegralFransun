@@ -57,9 +57,9 @@ namespace GF.NombreDelProyecto.Data.Models.ActividadesRefaccionesServ
             RefaccionesServActividades resultado = null;
             try
             {
-                if (request.Line_Num == 0)
+                if (request.Line_Num_Ref == 0)
                 {
-                    string query_insert = "sp_servicios_actividad_inserta";
+                    string query_insert = "sp_refacciones_refaccion_inserta";
                     var query_values_insert = new
                     {
                         @Un_Id = request.Un_Id,
@@ -67,7 +67,6 @@ namespace GF.NombreDelProyecto.Data.Models.ActividadesRefaccionesServ
                         @Item_id = request.Item_id,
                         @quantity = request.quantity,
                         @unitPrice = request.unitPrice,
-                        @discount = request.discount,
                         @notes = request.notes,
                         @UserId = 1,
                         @Error = 0
@@ -76,16 +75,15 @@ namespace GF.NombreDelProyecto.Data.Models.ActividadesRefaccionesServ
                 }
                 else
                 {
-                    string query_update = "sp_servicios_actividad_update";
+                    string query_update = "sp_refacciones_refaccion_update";
                     var query_values_update = new
                     {
                         @Un_Id = request.Un_Id,
                         @Folio_Cot = request.Folio_Cot,
-                        @Line_Num = request.Line_Num,
+                        @Line_Num_Ref = request.Line_Num_Ref,
                         @Item_id = request.Item_id,
                         @quantity = request.quantity,
                         @unitPrice = request.unitPrice,
-                        @discount = request.discount,
                         @notes = request.notes,
                         @UserId = 1,
                         @Error = 0
@@ -111,7 +109,7 @@ namespace GF.NombreDelProyecto.Data.Models.ActividadesRefaccionesServ
             ActividadesRefaccionesServSave resultado = null;
             try
             {
-                string query_delete = "sp_servicios_actividad_delete";
+                string query_delete = "sp_refacciones_refaccion_delete";
                 var query_values_delete = new
                 {
                     @Un_Id = request.Un_Id,
@@ -141,7 +139,7 @@ namespace GF.NombreDelProyecto.Data.Models.ActividadesRefaccionesServ
             ActividadesRefaccionesServSave resultado = null;
             try
             {
-                string query_accept = "sp_servicios_actividad_aceptado";
+                string query_accept = "sp_refacciones_refaccion_aceptado";
                 var query_values_accept = new
                 {
                     @Un_Id = request.Un_Id,

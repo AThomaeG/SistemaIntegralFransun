@@ -7,7 +7,7 @@
 @{
     ViewData["Title"] = "Refacciones";
     var claims = User.Identity as System.Security.Claims.ClaimsIdentity;
-    var ControllerName = "Cotizaciones";
+    var ControllerName = "RefaccionesServ";
 
     var sucursal    = new Sucursales();
     var sucursales  = new SelectList(sucursal.GetListado(), "id_sucursal", "sucursal");
@@ -34,7 +34,7 @@
         $('.table_actividades').on('click', 'tbody tr', function(event) {
             $(this).addClass('highlight').siblings().removeClass('highlight');
             $('#modalRefaccionActividadId').val(this.getAttribute('line_num'));
-            FillRefacciones(this.getAttribute('line_row'), this.getAttribute('line_num'), this.getAttribute('line_codigo'));
+            //FillRefacciones(this.getAttribute('line_row'), this.getAttribute('line_num'), this.getAttribute('line_codigo'));
         });
 
         FillActividades();
@@ -88,9 +88,9 @@
     function FillActividad(i, actividad, sHighlight) {
         if (sHighlight == undefined) { sHighlight = ''; }
         let aHTML = [];
-        aHTML.push('<tr class="' + sHighlight + '" line_row="' + i + '" line_num="' + actividad.line_num + '" line_codigo="' + actividad.codigo + '">');
+        aHTML.push('<tr class="' + sHighlight + '" line_row="' + i + '" line_num_ref="' + actividad.line_num_ref + '" line_codigo="' + actividad.codigo + '">');
         aHTML.push('  <th scope="row" >' + i + '</th>');
-        aHTML.push('  <td><a href="#" onclick="editActividad(' + i + ', ' + actividad.line_num + ');">' + actividad.codigo + '</a></td>');
+        aHTML.push('  <td><a href="#" onclick="editRefaccion(' + i + ', ' + actividad.line_num_ref + ');">' + actividad.codigo + '</a></td>');
         aHTML.push('  <td>' + actividad.nombreactividad + '</td>');
         aHTML.push('  <td class="text-end" >' + formatNumber(actividad.ctdhoras, "#,##0") + '</td>');
         aHTML.push('  <td class="text-end" >' + actividad.unity + '</td>');
@@ -135,13 +135,14 @@
         $('#modalActividadNotas').val(actividadNotas);
         $('#btnActividadesModal').trigger('click');
     }
-    function editActividad(iLine, line_num) {
+
+    function editActividad(iLine, line_num_ref) {
         let ntop = json_actividades.length;
         for (let i = 0; i < ntop; i++) {
             let actividad = json_actividades[i];
-            if (actividad.line_num == line_num) {
+            if (actividad.line_num_ref == line_num_ref) {
                 modalActive = 'actividadesModal';
-                $('#modalActividadId').val(actividad.line_num);
+                $('#modalActividadId').val(actividad.line_num_ref);
                 $('#modalActividadLinea').html(iLine);
                 $('#modalCodigoActividad').val(actividad.codigo);
                 $('#modalActividad').val(actividad.nombreactividad);
@@ -154,7 +155,8 @@
             }
         }
     }
-    function saveActividad() {
+
+    function saveActividad_BORRAR() {
         // obtener info
         let Un_id = $('#Un_id').val();
         let Nofolio = $('#Nofolio').val();
@@ -299,7 +301,7 @@
             }
             let iLine = $('#infoLinea').html();
             let codigoActividad = $('#infoCodigo').html();
-            FillRefacciones(iLine, response.line_Num, codigoActividad);
+            //FillRefacciones(iLine, response.line_Num, codigoActividad);
 
             updateResumenReferencias(response);
         }
@@ -346,7 +348,7 @@
         let aHTML = [];
         aHTML.push('<tr>');
         aHTML.push('  <th scope="row" >' + i + '</th>');
-        aHTML.push('  <td><a href="#" onclick="editRefaccion(' + i + ', ' + refaccion.line_num + ', ' + refaccion.line_num_ref + ');">' + refaccion.codigorefaccion + '</a></td>');
+        aHTML.push('  <td><a href="#" onclick="editRefaccion(' + i + ', ' + refaccion.line_num + ', ' + refaccion.line_num_ref + ', ' + refaccion.codigorefaccion + ');">' + refaccion.codigorefaccion + '</a></td>');
         aHTML.push('  <td>' + refaccion.refaccion + '</td>');
         aHTML.push('  <td class="text-end" >' + formatNumber(refaccion.cantidad, "#,##0") + '</td>');
         aHTML.push('  <td class="text-center" >' + refaccion.unity + '</td>');
@@ -395,19 +397,19 @@
         $('#modalRefaccionNotas').val(refaccionNotas);
         $('#btnRefaccionesModal').trigger('click');
     }
-    function editRefaccion(iLine, line_num, line_num_ref) {
-        let ntop = json_refacciones.length;
+    function editRefaccion(iLine, line_num_ref) {
+        let ntop = json_actividades.length;
         for (let i = 0; i < ntop; i++) {
-            let refaccion = json_refacciones[i];
-            if (refaccion.line_num == line_num && refaccion.line_num_ref == line_num_ref) {
+            let refaccion = json_actividades[i];
+            if (refaccion.line_num_ref == line_num_ref) {
                 modalActive = 'refaccionesModal';
                 $('#modalRefaccionId').val(refaccion.line_num_ref);
                 $('#modalRefaccionLinea').html(iLine);
-                $('#modalCodigoRefaccion').val(refaccion.codigorefaccion);
-                $('#modalRefaccion').val(refaccion.refaccion);
-                $('#modalCantidad').val(refaccion.cantidad);
+                $('#modalCodigoRefaccion').val(refaccion.item_id);
+                $('#modalRefaccion').val(refaccion.nombreactividad);
+                $('#modalCantidad').val(refaccion.ctdhoras);
                 $('#modalUnidad').val(refaccion.unity);
-                $('#modalPrecioUnit').val(refaccion.precioxuni);
+                $('#modalPrecioUnit').val(refaccion.precioxhr);
                 $('#modalRefaccionNotas').val(refaccion.notas);
                 $('#btnRefaccionesModal').trigger('click');
                 return;
@@ -444,20 +446,50 @@
 
         // mandar guardar
         let save_request = {
-            controller: 'RefaccionesServ',
-            un_id: Un_id,
+            controller: 'ActividadesRefaccionesServ', 
+            Un_Id: Un_id,
             Folio_COt: Nofolio,
-            line_num: refaccionActividadId,
-            line_num_ref: refaccionId,
-            codigorefaccion: CodigoRefaccion,
-            cantidad: cantidad,
-            Unity: unidad,
-            precioxuni: precioUnit,
-            notas: refaccionNotas
+            Line_Num_Ref: refaccionId,
+            Item_id: CodigoRefaccion,
+            quantity: cantidad,
+            unitPrice: precioUnit,
+            notes: refaccionNotas
         };
         gotoSaveModal(save_request, HandleSaveModalRefaccionResponse);
     }
+        
     function HandleSaveModalRefaccionResponse(response) {
+        enableWindow();
+        if (response.line_num_ref) {
+            // buscar si existe el line_num para saber si es nueva o existente
+            let bNew = true;
+            let ntop = json_actividades.length;
+            for (let i = 0; i < ntop; i++) {
+                let actividad = json_actividades[i];
+                if (actividad.line_num_ref == response.line_num_ref) {
+                    json_actividades[i] = response;
+                    bNew = false;
+                    break;
+                }
+            }
+            if (bNew) {
+                json_actividades.push(response);
+                FillActividad(json_actividades.length, response);
+            }
+            else {
+                FillActividades(response.line_num_ref);
+            }
+            
+            $('#btnActividadesCerrar').trigger('click');
+
+            updateResumenReferencias(response);
+        }
+        else {
+            alert(response.error.title + '\n' + response.error.message);
+        }
+    }
+
+    function HandleSaveModalRefaccionResponse_BORRAR(response) {
         enableWindow();
         if (response.line_num && response.line_num_ref) {
             // buscar si existe el line_num y line_num_ref para saber si es nueva o existente
@@ -482,7 +514,7 @@
             else {
                 let iLine = $('#infoLinea').html();
                 let codigoActividad = $('#infoCodigo').html();
-                FillRefacciones(iLine, response.line_num, codigoActividad);
+                //FillRefacciones(iLine, response.line_num, codigoActividad);
             }
 
             $('#btnRefaccionesCerrar').trigger('click');
@@ -525,7 +557,7 @@
             // repintar grid
             let iLine = $('#infoLinea').html();
             let codigoActividad = $('#infoCodigo').html();
-            FillRefacciones(iLine, response.line_num, codigoActividad);
+            //FillRefacciones(iLine, response.line_num, codigoActividad);
             // actualizar montos resumen
             updateResumenReferencias(response);
         }
@@ -577,7 +609,7 @@
         }
         json_refacciones = jsonAux;
         $('#modalRefaccionActividadId').val('');
-        FillRefacciones('#', line_num, '-----');
+        //FillRefacciones('#', line_num, '-----');
     }
     function filterRefacciones() {
         let actualSearchValue = $('#input_search_refacciones').val().trim().toLowerCase();
@@ -585,7 +617,7 @@
         if (actualSearchValue != lastSearchValue) {
             let iLine = $('#infoLinea').html();
             let codigoActividad = $('#infoCodigo').html();
-            FillRefacciones(iLine, $('#modalRefaccionActividadId').val(), codigoActividad);
+            //FillRefacciones(iLine, $('#modalRefaccionActividadId').val(), codigoActividad);
             $('#input_search_refacciones').attr('last-search-value', actualSearchValue);
         }
     }
@@ -627,7 +659,11 @@
             alert(response.error.title + '\n' + response.error.message);
         }
     }
+
+    /**** TERMINA  *********************************************************************************************************************************************************/
+
 </script>
+
 @section Actions {
     <div id="actions_bar" class="container">
         <div class="row">
@@ -1077,75 +1113,6 @@
                             </div>
                         </div>
                     </div>
-                </div>
-            </div>
-        </div>
-    </div>
-    <!-- Button trigger modal -->
-    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#actividadesModal" id="btnActividadesModal" style="display: none;">
-        Actividades
-    </button>
-    <!-- Modal -->
-    <div class="modal fade" id="actividadesModal" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false" aria-labelledby="actividadesModalLabel" aria-hidden="true">
-        <div class="modal-dialog">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="actividadesModalLabel">Actividad Línea <b id="modalActividadLinea"></b></h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                    <input type="hidden" name="modalActividadId" id="modalActividadId" value="">
-                </div>
-                <div class="modal-body">
-                    <div class="row">
-                        <div class="form-group col-md-1"></div>
-                        <div class="form-group col-md-10">
-                            <label for="modalCodigoActividad">Código *</label>
-                            <input type="text" class="form-control form-control-sm" id="modalCodigoActividad" placeholder="Código" required readonly>
-                        </div>
-                    </div>
-                    <div class="row" style="padding-top: 8px;">
-                        <div class="form-group col-md-1"></div>
-                        <div class="form-group col-md-10">
-                            <label for="modalActividad">Actividad</label>
-                            <div class="input-group">
-                                <input type="search" class="form-control form-control-sm" id="modalActividad" placeholder="Actividad">
-                                <div class="input-group-append">
-                                    <button class="btn btn-outline-secondary btnBuscar" type="button" controller="Actividades" showcols="nombreArticulo" setinputs="modalCodigoActividad=idArticulo,modalActividad=nombreArticulo">Buscar</button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="row" style="padding-top: 8px;">
-                        <div class="form-group col-md-1"></div>
-                        <div class="form-group col-md-10">
-                            <label for="modalHrsEst">Horas Est *</label>
-                            <input type="number" class="form-control form-control-sm" id="modalHrsEst" placeholder="Horas Est" required onkeypress="OnlyNumbers();">
-                        </div>
-                    </div>
-                    <div class="row" style="padding-top: 8px;">
-                        <div class="form-group col-md-1"></div>
-                        <div class="form-group col-md-10">
-                            <label for="modalPrecioHr">Precio/Hr *</label>
-                            <input type="number" class="form-control form-control-sm" id="modalPrecioHr" placeholder="Precio/Hr" required onkeypress="OnlyFloat();">
-                        </div>
-                    </div>
-                    <div class="row" style="padding-top: 8px;">
-                        <div class="form-group col-md-1"></div>
-                        <div class="form-group col-md-10">
-                            <label for="modalDescuento">Descuento *</label>
-                            <input type="number" class="form-control form-control-sm" id="modalDescuento" placeholder="Descuento" required onkeypress="OnlyFloat();">
-                        </div>
-                    </div>
-                    <div class="row" style="padding-top: 8px;">
-                        <div class="form-group col-md-1"></div>
-                        <div class="form-group col-md-10">
-                            <label for="modalActividadNotas">Notas</label>
-                            <textarea class="form-control form-control-sm" id="modalActividadNotas" placeholder="Notas"></textarea>
-                        </div>
-                    </div>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" id="btnActividadesCerrar">Cerrar</button>
-                    <button type="button" class="btn btn-primary" onclick="saveRefaccion();">Guardar</button>
                 </div>
             </div>
         </div>
