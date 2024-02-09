@@ -32,6 +32,11 @@ function gotoBuscar(oBtn) {
 		f2CompDiv.setAttribute('input-controller', oBtn.getAttribute('controller'));
 		f2CompDiv.setAttribute('input-set', oBtn.getAttribute('setinputs'));
 		f2CompDiv.setAttribute('input-showcols', oBtn.getAttribute('showcols'));
+		let foliocot = oBtn.getAttribute('foliocot');
+		if (foliocot == undefined || foliocot == '') {
+			foliocot = 0;
+		}
+		f2CompDiv.setAttribute('input-foliocot', foliocot);
 		f2CompDiv.style.width = width+'px';
 		f2CompDiv.style.left  = (position.left+modalLeft)+'px';
 		f2CompDiv.style.top   = (position.top+height+modalTop)+'px';
@@ -67,12 +72,14 @@ function GetF2Listado(f2CompDiv) {
 	let controller = f2CompDiv.getAttribute('input-controller');
 	let inputsSet  = f2CompDiv.getAttribute('input-set');
 	let showcols   = f2CompDiv.getAttribute('input-showcols');
+	let foliocot   = f2CompDiv.getAttribute('input-foliocot');
 	const request  = {
 		controller: controller,
 		sLike: sLike,
 		inputId: inputId,
 		inputsSet: inputsSet,
 		showcols: showcols,
+		foliocot: foliocot,
 	};
     inntek_repository.Items.GetSearchItems(request)
         .then(HandleF2ListadoResponse);

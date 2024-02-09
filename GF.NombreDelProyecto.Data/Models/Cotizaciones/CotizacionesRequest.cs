@@ -18,5 +18,10 @@ namespace GF.NombreDelProyecto.Data.Models.Cotizaciones
         public string? Codigo { get; set; }
         public string? href { get; set; }
         public int? Requiere_factura{ get; set; }
+        public string? IDAsesor { get; set; }
+        public string? Cliente { get; set; }
+        public string? Sucursal { get; set; }
+        public string? Unidad { get; set; }
+        public string? status { get; set; }
     }
 }

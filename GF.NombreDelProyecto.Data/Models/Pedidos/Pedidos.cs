@@ -482,5 +482,24 @@ namespace GF.NombreDelProyecto.Data.Models.Pedidos
             return response;
         }
         */
+        public ResultadoResponse GenerarPedidosAutomaticos()
+        {
+            ResultadoResponse resultado = null;
+            try
+            {
+                string query = "EXEC sp_Req_Ped_AUT_inserta  2, 1106 , 22, 0";
+                resultado = _connection.Query<ResultadoResponse>(query).First();
+            }
+            catch (Exception exception)
+            {
+                throw exception;
+            }
+            finally
+            {
+                //_connection?.Dispose();
+            }
+
+            return resultado;
+        }
     }
 }

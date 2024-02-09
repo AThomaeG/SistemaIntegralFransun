@@ -33,6 +33,8 @@ namespace GF.NombreDelProyecto.Data.Models.Cotizaciones
         public string? Fecha_Creacion { get; set; }
         public int? ReqFactura { get; set; }
         public string? Factura { get; set; }
+        public string? IDAsesor { get; set; }
+        public string? id_agente { get; set; }
 
     }
 }

@@ -14,5 +14,6 @@ namespace GF.NombreDelProyecto.Data.Models.Refacciones
         public string? inputId { get; set; }
         public string? inputsSet { get; set; }
         public string? showcols { get; set; }
+        public int? foliocot { get; set; }
     }
 }

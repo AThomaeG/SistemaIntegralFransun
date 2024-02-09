@@ -365,6 +365,10 @@ class PedidosController {
 	GetPedidos(request) {
 		return Requests('POST', this.Url + "/GetPedidos", request);
 	}
+
+	GenerarPedidosAutomaticos(request) {
+		return Requests('POST', this.Url + "/GenerarPedidosAutomaticos", request);
+	}
 }
 
 class UtilsController {

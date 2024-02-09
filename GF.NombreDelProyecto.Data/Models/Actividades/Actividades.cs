@@ -34,10 +34,7 @@ namespace GF.NombreDelProyecto.Data.Models.Actividades
 
             try
             {
-                string query = "SELECT top 50 * " +
-                    "FROM [USC-SDBM].[SEQUS_App].[dbo].[vw_CatalogoArticulosVRS]  where um = 'SER' " +
-                    "and (IDArticulo like '%" + request.sLike + "%' or NombreArticulo like '%" + request.sLike + "%') " +
-                    "order by NombreArticulo";
+                string query = "EXEC sp_ListadoArticulosxCotizacion '" + request.sLike + "', 'S' , " + request.foliocot;
                 acciones = _connection.Query<ActividadesResponse>(query).ToArray();
             }
             catch (Exception exception)
