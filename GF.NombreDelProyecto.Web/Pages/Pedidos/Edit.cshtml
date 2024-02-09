@@ -45,7 +45,7 @@
 
         $(".table_refacciones_ped > tbody").html('');
         let ntop = json_refacciones_ped.length;
-        let firstlinenum = 0, refaccion_ped_selected = null, iLineRow = 0;
+        let first_linenum = 0, refaccion_ped_selected = null, iLineRow = 0;
         let actualSearchValue = $('#input_search_refacciones').val().trim().toLowerCase();
         for (let i = 0; i < ntop; i++) {
             let refaccion_ped = json_refacciones_ped[i];
