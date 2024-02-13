@@ -128,7 +128,7 @@
         let precioUnit = '';
         let refaccionNotas = ''; 
 
-        modalActive = 'actividadesRefaccionServModal';
+        modalActive = 'refaccionesModal';
         $('#modalRefaccionId').val(refaccionId);
         $('#modalRefaccionLinea').html(linea);
         $('#modalCodigoRefaccion').val(CodigoRefaccion);
@@ -145,7 +145,7 @@
         for (let i = 0; i < ntop; i++) {
             let refaccion = json_actividades[i];
             if (refaccion.line_num_ref == line_num_ref) {
-                modalActive = 'actividadesRefaccionServModal';
+                modalActive = 'refaccionesModal';
                 $('#modalRefaccionId').val(refaccion.line_num_ref);
                 $('#modalRefaccionLinea').html(iLine);
                 $('#modalCodigoRefaccion').val(refaccion.item_id);
