@@ -128,8 +128,8 @@
         let precioUnit = '';
         let refaccionNotas = ''; 
 
-        modalActive = 'actividadesRefaccionServModal';
-        $('#modalRefaccionId').val(refaccionId);
+        modalActive = 'refaccionesModal';
+        $('#modalActividadRefaccionId').val(refaccionId);
         $('#modalRefaccionLinea').html(linea);
         $('#modalCodigoRefaccion').val(CodigoRefaccion);
         $('#modalRefaccion').val(refaccion);
@@ -137,6 +137,7 @@
         $('#modalUnidad').val(unidad);
         $('#modalPrecioUnit').val(precioUnit);
         $('#modalRefaccionNotas').val(refaccionNotas);
+        $('#btnModalSearchActividad').attr('foliocot', $('#folio_cot').val());
         $('#btnRefaccionesModal').trigger('click');
     }
  
@@ -145,8 +146,8 @@
         for (let i = 0; i < ntop; i++) {
             let refaccion = json_actividades[i];
             if (refaccion.line_num_ref == line_num_ref) {
-                modalActive = 'actividadesRefaccionServModal';
-                $('#modalRefaccionId').val(refaccion.line_num_ref);
+                modalActive = 'refaccionesModal';
+                $('#modalActividadRefaccionId').val(refaccion.line_num_ref);
                 $('#modalRefaccionLinea').html(iLine);
                 $('#modalCodigoRefaccion').val(refaccion.item_id);
                 $('#modalRefaccion').val(refaccion.nombreactividad);
@@ -154,6 +155,7 @@
                 $('#modalUnidad').val(refaccion.unity);
                 $('#modalPrecioUnit').val(refaccion.precioxhr);
                 $('#modalRefaccionNotas').val(refaccion.notas);
+                $('#btnModalSearchActividad').attr('foliocot', $('#folio_cot').val());
                 $('#btnRefaccionesModal').trigger('click');
                 return;
             }
@@ -165,12 +167,13 @@
         let Un_id = $('#Un_id').val();
         let Nofolio = $('#Nofolio').val();
         let refaccionActividadId = 0;
-        let refaccionId = $('#modalRefaccionId').val();
+        let refaccionId = $('#modalActividadRefaccionId').val();
         let CodigoRefaccion = $('#modalCodigoRefaccion').val().trim();
         let cantidad = parseFloat($('#modalCantidad').val().trim());
         let unidad = $('#modalUnidad').val().trim();
         let precioUnit = parseFloat($('#modalPrecioUnit').val().trim());
         let refaccionNotas = $('#modalRefaccionNotas').val().trim();
+
         if (isNaN(cantidad)) { cantidad = 0; }
         if (isNaN(precioUnit)) { precioUnit = 0; }
 
@@ -906,7 +909,6 @@
                 <div class="modal-header">
                     <h5 class="modal-title" id="refaccionesModalLabel">Refacción Línea <b id="modalRefaccionLinea"></b></h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-                    <input type="hidden" name="modalRefaccionActividadId" id="modalRefaccionActividadId" value="">
                     <input type="hidden" name="modalRefaccionId" id="modalRefaccionId" value="">
                 </div>
                 <div class="modal-body">
@@ -924,7 +926,8 @@
                             <div class="input-group">
                                 <input type="search" class="form-control form-control-sm" id="modalRefaccion" placeholder="Refacción">
                                 <div class="input-group-append">
-                                    <button class="btn btn-outline-secondary btnBuscar" type="button" controller="Refacciones" showcols="nombreArticulo" setinputs="modalCodigoRefaccion=idArticulo,modalRefaccion=nombreArticulo,modalUnidad=um">Buscar</button>
+                                    <!-- <button class="btn btn-outline-secondary btnBuscar" type="button" controller="Refacciones" showcols="nombreArticulo" setinputs="modalCodigoRefaccion=idArticulo,modalRefaccion=nombreArticulo,modalUnidad=um">Buscar</button>-->
+                                    <button id="btnModalSearchActividad" class="btn btn-outline-secondary btnBuscar" type="button" controller="ActividadesRefaccionesServ" showcols="nombreArticulo" foliocot="" setinputs="modalCodigoRefaccion=idArticulo,modalRefaccion=nombreArticulo,modalPrecioHr=precioxhora">Buscar</button>
                                 </div>
                             </div>
                         </div>
