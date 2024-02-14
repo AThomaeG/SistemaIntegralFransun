@@ -108,7 +108,7 @@
         aHTML.push('     </div>');
         aHTML.push('  </td>');
         aHTML.push('  <td class= "text-center" >');
-        aHTML.push('     <svg xmlns= "http://www.w3.org/2000/svg" width = "16" height = "16" fill = "currentColor" class="bi bi-trash3-fill" viewBox = "0 0 16 16" onclick="delActividad(' + i + ', ' + actividad.line_num + ');" style="cursor:pointer;">');
+        aHTML.push('     <svg xmlns= "http://www.w3.org/2000/svg" width = "16" height = "16" fill = "currentColor" class="bi bi-trash3-fill" viewBox = "0 0 16 16" onclick="deleteRefaccion(' + i + ', ' + actividad.line_num + ', ' + actividad.line_num_ref + ');" style="cursor:pointer;">');
         aHTML.push('       <path d="M11 1.5v1h3.5a.5.5 0 0 1 0 1h-.538l-.853 10.66A2 2 0 0 1 11.115 16h-6.23a2 2 0 0 1-1.994-1.84L2.038 3.5H1.5a.5.5 0 0 1 0-1H5v-1A1.5 1.5 0 0 1 6.5 0h3A1.5 1.5 0 0 1 11 1.5m-5 0v1h4v-1a.5.5 0 0 0-.5-.5h-3a.5.5 0 0 0-.5.5M4.5 5.029l.5 8.5a.5.5 0 1 0 .998-.06l-.5-8.5a.5.5 0 1 0-.998.06Zm6.53-.528a.5.5 0 0 0-.528.47l-.5 8.5a.5.5 0 0 0 .998.058l.5-8.5a.5.5 0 0 0-.47-.528ZM8 4.5a.5.5 0 0 0-.5.5v8.5a.5.5 0 0 0 1 0V5a.5.5 0 0 0-.5-.5" />');
         aHTML.push('     </svg>');
         aHTML.push('  </td>');
@@ -234,13 +234,13 @@
             alert(response.error.title + '\n' + response.error.message);
         }
     }
-    function delActividad(i, line_num, line_num_ref) {
+    function deleteRefaccion(i, line_num, line_num_ref) {
         if (window.confirm('¿Desea eliminar la Refacción de Línea #' + i)) {
             let Un_id = $('#Un_id').val();
             let Nofolio = $('#Nofolio').val();
             // mandar guardar
             let delete_request = {
-                controller: 'Refacciones',
+                controller: 'RefaccionesServ',
                 Un_Id: Un_id,
                 Folio_Cot: Nofolio,
                 Line_Num: line_num,
@@ -251,7 +251,7 @@
     }
     function HandleDeleteActividadResponse(response) {
         enableWindow();
-        if (response.line_num && response.line_num_ref) {
+        if (response.line_num_ref) {
             // quitar del json el elemento
             var jsonAux = [];
             let ntop = json_refacciones.length;
@@ -339,7 +339,17 @@
         };
         gotoAccept(accept_request, HandleAcceptRefaccionResponse);
     }
-  
+
+    function updateResumenReferencias(response) {
+        let monto;
+       //' monto = formatNumber(response.monto_descto, "#,##0.00");
+       // $("#lbl_monto_descto").html(monto + ' MXN');
+        monto = formatNumber(response.Total, "#,##0.00");
+        $("#lbl_monto_total").html(monto + ' MXN');
+        $("#Fecha_ultimo_estatus").html(response.fcestatus_update);
+    }
+
+   
     /**** INICIA EL INSERT DE LA REFACCIONES   *********************************************************************************************************************************************************/
     /*
 
@@ -399,14 +409,7 @@
             $('#input_search_refacciones').attr('last-search-value', actualSearchValue);
         }
     }
-    function updateResumenReferencias(response) {
-        let monto;
-        monto = formatNumber(response.monto_descto, "#,##0.00");
-        $("#lbl_monto_descto").html(monto + ' MXN');
-        monto = formatNumber(response.monto_total, "#,##0.00");
-        $("#lbl_monto_total").html(monto + ' MXN');
-        $("#Fecha_ultimo_estatus").html(response.fcestatus_update);
-    }
+  
     function gotoPrintCotizacion() {
         let id_estatus = $('#id_estatus').val();
         let Nofolio = $('#Nofolio').val();
