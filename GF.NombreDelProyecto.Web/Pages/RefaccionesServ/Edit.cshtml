@@ -16,7 +16,7 @@
     var agentes    = new SelectList(agente.GetListado(), "id_agente", "agente");
 }
 <script>
-// TEST
+// 20241302 09:42PM
     var ControllerName = '@ControllerName';
     var json_actividades = @Json.Serialize(@Model.actividades);
     var fieldForms = ['Un_id', 'folio_cot', 'IDSucursal',  'Codigo', 'Requiere_factura'];
@@ -116,7 +116,7 @@
         $(".table_actividades > tbody").append(aHTML.join(''));
     }
     function AddActividad() {
-
+        
         let refaccionActividadId = parseInt($('#modalRefaccionActividadId').val());
         if (isNaN(refaccionActividadId)) { refaccionActividadId = 0; }
 
@@ -129,7 +129,7 @@
         let precioUnit = '';
         let refaccionNotas = ''; 
 
-        modalActive = 'actividadesRefaccionServModal';
+        modalActive = 'refaccionesModal';
         $('#modalRefaccionId').val(refaccionId);
         $('#modalRefaccionLinea').html(linea);
         $('#modalCodigoRefaccion').val(CodigoRefaccion);
@@ -138,6 +138,7 @@
         $('#modalUnidad').val(unidad);
         $('#modalPrecioUnit').val(precioUnit);
         $('#modalRefaccionNotas').val(refaccionNotas);
+        $('#btnModalSearchRefaccion').attr('foliocot', $('#folio_cot').val());
         $('#btnRefaccionesModal').trigger('click');
     }
  
@@ -146,7 +147,7 @@
         for (let i = 0; i < ntop; i++) {
             let refaccion = json_actividades[i];
             if (refaccion.line_num_ref == line_num_ref) {
-                modalActive = 'actividadesRefaccionServModal';
+                modalActive = 'refaccionesModal';
                 $('#modalRefaccionId').val(refaccion.line_num_ref);
                 $('#modalRefaccionLinea').html(iLine);
                 $('#modalCodigoRefaccion').val(refaccion.item_id);
@@ -155,6 +156,7 @@
                 $('#modalUnidad').val(refaccion.unity);
                 $('#modalPrecioUnit').val(refaccion.precioxhr);
                 $('#modalRefaccionNotas').val(refaccion.notas);
+                $('#btnModalSearchRefaccion').attr('foliocot', $('#folio_cot').val());
                 $('#btnRefaccionesModal').trigger('click');
                 return;
             }
@@ -925,7 +927,8 @@
                             <div class="input-group">
                                 <input type="search" class="form-control form-control-sm" id="modalRefaccion" placeholder="Refacción">
                                 <div class="input-group-append">
-                                    <button class="btn btn-outline-secondary btnBuscar" type="button" controller="Refacciones" showcols="nombreArticulo" setinputs="modalCodigoRefaccion=idArticulo,modalRefaccion=nombreArticulo,modalUnidad=um">Buscar</button>
+                                    <!--<button class="btn btn-outline-secondary btnBuscar" type="button" controller="Refacciones" showcols="nombreArticulo" setinputs="modalCodigoRefaccion=idArticulo,modalRefaccion=nombreArticulo,modalUnidad=um">Buscar</button>-->
+                                    <button id="btnModalSearchRefaccion" class="btn btn-outline-secondary btnBuscar" type="button" controller="Refacciones" showcols="nombreArticulo" foliocot="" setinputs="modalCodigoRefaccion=idArticulo,modalRefaccion=nombreArticulo,modalUnidad=um,modalPrecioUnit=precioxhora">Buscar</button>
                                 </div>
                             </div>
                         </div>
