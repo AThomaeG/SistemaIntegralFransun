@@ -137,7 +137,7 @@
         $('#modalUnidad').val(unidad);
         $('#modalPrecioUnit').val(precioUnit);
         $('#modalRefaccionNotas').val(refaccionNotas);
-        $('#btnModalSearchActividad').attr('foliocot', $('#folio_cot').val());
+        $('#btnModalSearchRefaccion').attr('foliocot', $('#folio_cot').val());
         $('#btnRefaccionesModal').trigger('click');
     }
  
@@ -155,7 +155,7 @@
                 $('#modalUnidad').val(refaccion.unity);
                 $('#modalPrecioUnit').val(refaccion.precioxhr);
                 $('#modalRefaccionNotas').val(refaccion.notas);
-                $('#btnModalSearchActividad').attr('foliocot', $('#folio_cot').val());
+                $('#btnModalSearchRefaccion').attr('foliocot', $('#folio_cot').val());
                 $('#btnRefaccionesModal').trigger('click');
                 return;
             }
@@ -926,8 +926,7 @@
                             <div class="input-group">
                                 <input type="search" class="form-control form-control-sm" id="modalRefaccion" placeholder="Refacción">
                                 <div class="input-group-append">
-                                    <!-- <button class="btn btn-outline-secondary btnBuscar" type="button" controller="Refacciones" showcols="nombreArticulo" setinputs="modalCodigoRefaccion=idArticulo,modalRefaccion=nombreArticulo,modalUnidad=um">Buscar</button>-->
-                                    <button id="btnModalSearchActividad" class="btn btn-outline-secondary btnBuscar" type="button" controller="ActividadesRefaccionesServ" showcols="nombreArticulo" foliocot="" setinputs="modalCodigoRefaccion=idArticulo,modalRefaccion=nombreArticulo,modalPrecioHr=precioxhora">Buscar</button>
+                                    <button class="btn btn-outline-secondary btnBuscar" type="button" controller="Refacciones" showcols="nombreArticulo" setinputs="modalCodigoRefaccion=idArticulo,modalRefaccion=nombreArticulo,modalUnidad=um">Buscar</button>
                                 </div>
                             </div>
                         </div>
