@@ -234,39 +234,39 @@
             alert(response.error.title + '\n' + response.error.message);
         }
     }
-    function deleteRefaccion(i, line_num, line_num_ref) {
-        if (window.confirm('¿Desea eliminar la Refacción de Línea #' + i)) {
+    function deleteRefaccion(i, line_num, line_Num_Ref) {
+        if (window.confirm('¿Desea eliminar la Refacción #' + i)) {
             let Un_id = $('#Un_id').val();
             let Nofolio = $('#Nofolio').val();
             // mandar guardar
             let delete_request = {
-                controller: 'RefaccionesServ',
+                controller: 'ActividadesRefaccionesServ',
                 Un_Id: Un_id,
                 Folio_Cot: Nofolio,
                 Line_Num: line_num,
-                Line_Num_Ref: line_num_ref,
+                Line_Num_Ref: line_Num_Ref,
             };
-            gotoDelete(delete_request, HandleDeleteActividadResponse);
+            gotoDelete(delete_request, HandleDeleteRefaccionResponse);
         }
     }
-    function HandleDeleteActividadResponse(response) {
+    function HandleDeleteRefaccionResponse(response) {
         enableWindow();
-        if (response.line_num_ref) {
+        if (response.line_Num_Ref) {
             // quitar del json el elemento
             var jsonAux = [];
-            let ntop = json_refacciones.length;
+            let ntop = json_actividades.length;
             for (let i = 0; i < ntop; i++) {
-                let refaccion = json_refacciones[i];
-                if (refaccion.line_num == response.line_num && refaccion.line_num_ref == response.line_num_ref) {
+                let refaccion = json_actividades[i];
+                if (refaccion.line_num_ref == response.line_Num_Ref) {
                     continue;
                 }
                 jsonAux.push(refaccion);
             }
-            json_refacciones = jsonAux;
+            json_actividades = jsonAux;
             // repintar grid
             let iLine = $('#infoLinea').html();
             let codigoActividad = $('#infoCodigo').html();
-            //FillRefacciones(iLine, response.line_num, codigoActividad);
+            FillActividades(response.line_Num_Ref);
             // actualizar montos resumen
             updateResumenReferencias(response);
         }
