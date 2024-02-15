@@ -102,7 +102,7 @@
         aHTML.push('       <input type="hidden" name="actividad_' + actividad.line_num_ref + '" value="0" > ');
         aHTML.push('       <input type="checkbox" class="onoffswitch-checkbox" id="actividad_' + actividad.line_num_ref + '"');
         aHTML.push('              name="actividad_' + actividad.line_num_ref + '" value="1"');
-        aHTML.push('              onchange = "setActividadAccept(' + i + ',0, ' + actividad.line_num_ref + ', this);" ' + (actividad.aceptado ? ' checked' : ''));
+        aHTML.push('              onchange = "setActividadAccept(' + i + ', ' + actividad.line_num_ref + ', this);" ' + (actividad.aceptado ? ' checked' : ''));
         aHTML.push('       >');
         aHTML.push('       <label id="label-actividad_' + actividad.line_num_ref + '" class="onoffswitch-label" for= "actividad_' + actividad.line_num_ref + '" > </label>');
         aHTML.push('     </div>');
