@@ -144,7 +144,7 @@ namespace GF.NombreDelProyecto.Data.Models.ActividadesRefaccionesServ
                 {
                     @Un_Id = request.Un_Id,
                     @Folio_Cot = request.Folio_Cot,
-                    @Line_Num = request.Line_Num,
+                    @Line_Num_Ref = request.Line_Num_Ref,
                     @aceptado = request.aceptado,
                     @UserId = 1,
                     @Error = 0

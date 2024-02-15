@@ -264,8 +264,6 @@
             }
             json_actividades = jsonAux;
             // repintar grid
-            let iLine = $('#infoLinea').html();
-            let codigoActividad = $('#infoCodigo').html();
             FillActividades(response.line_Num_Ref);
             // actualizar montos resumen
             updateResumenReferencias(response);
@@ -274,42 +272,34 @@
             alert(response.error.title + '\n' + response.error.message);
         }
     }
-    function setActividadAccept(i, line_num, oCheckBox) {
+    function setActividadAccept(i, line_Num_Ref, oCheckBox) {
         let Un_id = $('#Un_id').val();
         let Nofolio = $('#Nofolio').val();
         let aceptado = (oCheckBox.checked) ? 1 : 0;
         // mandar guardar
         let accept_request = {
-            controller: 'Actividades',
+            controller: 'ActividadesRefaccionesServ',
             Un_Id: Un_id,
             Folio_Cot: Nofolio,
-            Line_Num: line_num,
+            line_Num_Ref: line_Num_Ref,
             aceptado: aceptado
         };
         gotoAccept(accept_request, HandleAcceptActividadResponse);
     }
     function HandleAcceptActividadResponse(response) {
         enableWindow();
-        if (response.line_Num) {
+        if (response.line_Num_Ref) {
             let ntop = json_actividades.length;
             for (let i = 0; i < ntop; i++) {
-                let actividad = json_actividades[i];
-                if (actividad.line_num == response.line_Num) {
+                let refaccion = json_actividades[i];
+                if (refaccion.line_num_ref == response.line_Num_Ref) {
                     json_actividades[i].aceptado = response.aceptado;
                     break;
                 }
             }
-            let ntopRef = json_refacciones.length;
-            for (let iRef = 0; iRef < ntopRef; iRef++) {
-                let refaccion = json_refacciones[iRef];
-                if (refaccion.line_num == response.line_Num) {
-                    json_refacciones[iRef].aceptado = response.aceptado;
-                }
-            }
-            let iLine = $('#infoLinea').html();
-            let codigoActividad = $('#infoCodigo').html();
-            //FillRefacciones(iLine, response.line_Num, codigoActividad);
-
+            // repintar grid
+            FillActividades(response.line_Num_Ref);
+            // actualizar montos resumen
             updateResumenReferencias(response);
         }
         else {
@@ -324,22 +314,6 @@
             $('#input_search_actividades').attr('last-search-value', actualSearchValue);
         }
     }
-    function setActividadAccept(i, line_num, line_num_ref, oCheckBox) {
-        let Un_id = $('#Un_id').val();
-        let Nofolio = $('#Nofolio').val();
-        let aceptado = (oCheckBox.checked) ? 1 : 0;
-        // mandar guardar
-        let accept_request = {
-            controller: 'Refacciones',
-            Un_Id: Un_id,
-            Folio_Cot: Nofolio,
-            Line_Num: line_num,
-            Line_Num_Ref: line_num_ref,
-            aceptado: aceptado
-        };
-        gotoAccept(accept_request, HandleAcceptRefaccionResponse);
-    }
-
     function updateResumenReferencias(response) {
         let monto;
        //' monto = formatNumber(response.monto_descto, "#,##0.00");
