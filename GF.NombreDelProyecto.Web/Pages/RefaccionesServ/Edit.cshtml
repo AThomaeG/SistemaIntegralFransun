@@ -95,7 +95,7 @@
         aHTML.push('  <td class="text-end" >' + formatNumber(actividad.ctdhoras, "#,##0") + '</td>');
         aHTML.push('  <td class="text-end" >' + actividad.unity + '</td>');
         aHTML.push('  <td class="text-end" >' + formatNumber(actividad.precioxhr, "#,##0.00") + '</td>');
-        aHTML.push('  <td class="text-end" >' + formatNumber(actividad.descuento, "#,##0.00") + '</td>');
+        //aHTML.push('  <td class="text-end" >' + formatNumber(actividad.descuento, "#,##0.00") + '</td>');
         aHTML.push('  <td class="text-end" >' + formatNumber(actividad.total, "#,##0.00") + '</td>');
         aHTML.push('  <td class="text-center" >');
         aHTML.push('     <div class="onoffswitch" >');
@@ -316,9 +316,7 @@
     }
     function updateResumenReferencias(response) {
         let monto;
-       //' monto = formatNumber(response.monto_descto, "#,##0.00");
-       // $("#lbl_monto_descto").html(monto + ' MXN');
-        monto = formatNumber(response.Total, "#,##0.00");
+        monto = formatNumber(response.monto_total, "#,##0.00");
         $("#lbl_monto_total").html(monto + ' MXN');
         $("#Fecha_ultimo_estatus").html(response.fcestatus_update);
     }
@@ -723,7 +721,7 @@
                                             <th scope="col" class="text-end">Cantidad</th>
                                             <th scope="col" class="text-end">Unidad</th>
                                             <th scope="col" class="text-end">Precio Unit</th>
-                                            <th scope="col" class="text-end">Descuento</th>
+                                            <!--<th scope="col" class="text-end">Descuento</th>-->
                                             <th scope="col" class="text-end">Total Linea</th>
                                             <th scope="col" class="text-center">Aceptado</th>
                                             <th scope="col" class="text-center">Acciones</th>
@@ -845,19 +843,10 @@
 
                             <div class="row">
                                 <div class="form-group col-md-7">
-                                    <label class="lbl_costos_desc">Descuento</label>
+                                    <label class="lbl_monto_total">Total</label>
                                 </div>
                                 <div class="form-group col-md-5 text-right">
-                                    <label id="lbl_costos_descuento" class="lbl_costos_descuento">@Model.Monto_Descto MXN</label>
-                                </div>
-                            </div>
-
-                            <div class="row">
-                                <div class="form-group col-md-7">
-                                    <label class="lbl_costos_total">Total</label>
-                                </div>
-                                <div class="form-group col-md-5 text-right">
-                                    <label id="lbl_costos_total" class="lbl_costos_total">@Model.Total MXN</label>
+                                    <label id="lbl_monto_total" class="v">@Model.Total MXN</label>
                                 </div>
                             </div>
 
