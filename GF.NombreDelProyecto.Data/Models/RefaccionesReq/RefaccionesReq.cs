@@ -35,8 +35,7 @@ namespace GF.NombreDelProyecto.Data.Models.RefaccionesReq
             repository = new ComunesRepository();
         }
 
-        
-
+     
         public RefaccionesReqResponse[] GetSearchItems(RefaccionesReqRequest request)
         {
             
@@ -44,11 +43,14 @@ namespace GF.NombreDelProyecto.Data.Models.RefaccionesReq
 
             try
             {
-                string query = "SELECT top 50 * " +
+                /*
+                    string query = "SELECT top 50 * " +
                     "FROM [USC-SDBM].[SEQUS_App].[dbo].[vw_CatalogoArticulosVRS]  where um <> 'SER' " +
                     "and (IDArticulo like '%" + request.sLike + "%' or NombreArticulo like '%" + request.sLike + "%') " +
                     "order by NombreArticulo";
-                acciones = _connection.Query<RefaccionesReqResponse>(query).ToArray();
+                  */
+                    string query = "EXEC sp_ListadoArticulosxCotizacionSinMargen '" + request.sLike + "', 'A' , 0 " ;
+                    acciones = _connection.Query<RefaccionesReqResponse>(query).ToArray();
             }
             catch (Exception exception)
             {
