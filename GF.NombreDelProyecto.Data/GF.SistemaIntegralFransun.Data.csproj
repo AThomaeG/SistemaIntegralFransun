@@ -18,7 +18,7 @@
 
   <ItemGroup>
     <Reference Include="GF.TransferUtilities.Api">
-      <HintPath>..\..\..\GF.TransferUtilities.Api.dll</HintPath>
+      <HintPath>..\..\GF.TransferUtilities.Api.dll</HintPath>
     </Reference>
   </ItemGroup>
 
