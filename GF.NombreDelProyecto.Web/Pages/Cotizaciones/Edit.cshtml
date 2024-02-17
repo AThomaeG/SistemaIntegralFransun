@@ -29,10 +29,7 @@
     var aAgentes = [];
     
     function OnStart() {
-        let id_estatus = $('#id_estatus').val();
-        if (id_estatus == 1/*En Proceso*/ || id_estatus == 2/*Enviada al cliente*/) {
-            $('#GuardarCotizacion').prop('disabled', false);
-        }
+        enableModuleButtons();
 
         let monto;
         monto = formatNumber(@Model.Monto_Mo, "#,##0.00");
@@ -60,6 +57,18 @@
         });
     }
 
+    function enableModuleButtons() {
+        let id_estatus = $('#id_estatus').val();
+        if (id_estatus == 1/*En Proceso*/ || id_estatus == 2/*Enviada al cliente*/) {
+            $('#GuardarCotizacion').prop('disabled', false);
+            $('.btnBuscar').prop('disabled', false);
+            $('.btnAddPartida').prop('disabled', false);
+        }
+        else {
+            $('.btnBuscar').prop('disabled', true);
+            $('.btnAddPartida').prop('disabled', true);
+        }
+    }
     function setaAgentes() {
         for (let i in json_agentes) {
             aAgentes[json_agentes[i].value] = json_agentes[i].text;
@@ -125,10 +134,18 @@
     }
     function FillActividad(i, actividad, sHighlight) {
         if (sHighlight == undefined) { sHighlight = ''; }
+        let id_estatus = $('#id_estatus').val();
+        let bEnabled   = (id_estatus == 1/*En Proceso*/ || id_estatus == 2/*Enviada al cliente*/);
+
         let aHTML = [];
         aHTML.push('<tr class="' + sHighlight + '" line_row="' + i + '" line_num="' + actividad.line_num + '" line_codigo="' + actividad.codigo + '">');
         aHTML.push('  <th scope="row" >' + i + '</th>');
-        aHTML.push('  <td><a href="#" onclick="editActividad(' + i + ', ' + actividad.line_num + ');">' + actividad.codigo + '</a></td>');
+        if (bEnabled) {
+            aHTML.push('  <td><a href="#" onclick="editActividad(' + i + ', ' + actividad.line_num + ');">' + actividad.codigo + '</a></td>');
+        }
+        else {
+            aHTML.push('  <td>' + actividad.codigo + '</td>');
+        }
         aHTML.push('  <td>' + actividad.nombreactividad + '</td>');
         aHTML.push('  <td class="text-end" >' + formatNumber(actividad.ctdhoras, "#,##0") + '</td>');
         aHTML.push('  <td class="text-end" >' + formatNumber(actividad.precioxhr, "#,##0.00") + '</td>');
@@ -139,15 +156,22 @@
         aHTML.push('       <input type="hidden" name="actividad_' + actividad.line_num + '" value="0" > ');
         aHTML.push('       <input type="checkbox" class="onoffswitch-checkbox" id="actividad_' + actividad.line_num + '"');
         aHTML.push('              name="actividad_' + actividad.line_num + '" value="1"');
-        aHTML.push('              onchange = "setActividadAccept(' + i + ', ' + actividad.line_num + ', this);" ' + (actividad.aceptado ? ' checked' : ''));
+        if (bEnabled) {
+            aHTML.push('              onchange = "setActividadAccept(' + i + ', ' + actividad.line_num + ', this);" ' + (actividad.aceptado ? ' checked' : ''));
+        }
+        else {
+            aHTML.push('              disabled ' + (actividad.aceptado ? ' checked' : ''));
+        }
         aHTML.push('       >');
         aHTML.push('       <label id="label-actividad_' + actividad.line_num + '" class="onoffswitch-label" for= "actividad_' + actividad.line_num + '" > </label>');
         aHTML.push('     </div>');
         aHTML.push('  </td>');
         aHTML.push('  <td class= "text-center" >');
-        aHTML.push('     <svg xmlns= "http://www.w3.org/2000/svg" width = "16" height = "16" fill = "currentColor" class="bi bi-trash3-fill" viewBox = "0 0 16 16" onclick="delActividad(' + i + ', ' + actividad.line_num + ');" style="cursor:pointer;">');
-        aHTML.push('       <path d="M11 1.5v1h3.5a.5.5 0 0 1 0 1h-.538l-.853 10.66A2 2 0 0 1 11.115 16h-6.23a2 2 0 0 1-1.994-1.84L2.038 3.5H1.5a.5.5 0 0 1 0-1H5v-1A1.5 1.5 0 0 1 6.5 0h3A1.5 1.5 0 0 1 11 1.5m-5 0v1h4v-1a.5.5 0 0 0-.5-.5h-3a.5.5 0 0 0-.5.5M4.5 5.029l.5 8.5a.5.5 0 1 0 .998-.06l-.5-8.5a.5.5 0 1 0-.998.06Zm6.53-.528a.5.5 0 0 0-.528.47l-.5 8.5a.5.5 0 0 0 .998.058l.5-8.5a.5.5 0 0 0-.47-.528ZM8 4.5a.5.5 0 0 0-.5.5v8.5a.5.5 0 0 0 1 0V5a.5.5 0 0 0-.5-.5" />');
-        aHTML.push('     </svg>');
+        if (bEnabled) {
+            aHTML.push('     <svg xmlns= "http://www.w3.org/2000/svg" width = "16" height = "16" fill = "currentColor" class="bi bi-trash3-fill" viewBox = "0 0 16 16" onclick="delActividad(' + i + ', ' + actividad.line_num + ');" style="cursor:pointer;">');
+            aHTML.push('       <path d="M11 1.5v1h3.5a.5.5 0 0 1 0 1h-.538l-.853 10.66A2 2 0 0 1 11.115 16h-6.23a2 2 0 0 1-1.994-1.84L2.038 3.5H1.5a.5.5 0 0 1 0-1H5v-1A1.5 1.5 0 0 1 6.5 0h3A1.5 1.5 0 0 1 11 1.5m-5 0v1h4v-1a.5.5 0 0 0-.5-.5h-3a.5.5 0 0 0-.5.5M4.5 5.029l.5 8.5a.5.5 0 1 0 .998-.06l-.5-8.5a.5.5 0 1 0-.998.06Zm6.53-.528a.5.5 0 0 0-.528.47l-.5 8.5a.5.5 0 0 0 .998.058l.5-8.5a.5.5 0 0 0-.47-.528ZM8 4.5a.5.5 0 0 0-.5.5v8.5a.5.5 0 0 0 1 0V5a.5.5 0 0 0-.5-.5" />');
+            aHTML.push('     </svg>');
+        }
         aHTML.push('  </td>');
         aHTML.push('</tr>');
         $(".table_actividades > tbody").append(aHTML.join(''));
@@ -381,10 +405,17 @@
         }
     }
     function FillRefaccion(i, refaccion) {
+        let id_estatus = $('#id_estatus').val();
+        let bEnabled   = (id_estatus == 1/*En Proceso*/ || id_estatus == 2/*Enviada al cliente*/);
         let aHTML = [];
         aHTML.push('<tr>');
         aHTML.push('  <th scope="row" >' + i + '</th>');
-        aHTML.push('  <td><a href="#" onclick="editRefaccion(' + i + ', ' + refaccion.line_num + ', ' + refaccion.line_num_ref + ');">' + refaccion.codigorefaccion + '</a></td>');
+        if (bEnabled) {
+            aHTML.push('  <td><a href="#" onclick="editRefaccion(' + i + ', ' + refaccion.line_num + ', ' + refaccion.line_num_ref + ');">' + refaccion.codigorefaccion + '</a></td>');
+        }
+        else {
+            aHTML.push('  <td>' + refaccion.codigorefaccion + '</td>');
+        }
         aHTML.push('  <td>' + refaccion.refaccion + '</td>');
         aHTML.push('  <td class="text-end" >' + formatNumber(refaccion.cantidad, "#,##0") + '</td>');
         aHTML.push('  <td class="text-center" >' + refaccion.unity + '</td>');
@@ -395,15 +426,22 @@
         aHTML.push('       <input type="hidden" name="refaccion_' + refaccion.line_num + '_' + refaccion.line_num_ref + '" value="0" > ');
         aHTML.push('       <input type="checkbox" class="onoffswitch-checkbox" id="refaccion_' + refaccion.line_num + '_' + refaccion.line_num_ref + '"');
         aHTML.push('              name="refaccion_' + refaccion.line_num + '_' + refaccion.line_num_ref + '" value="1"');
-        aHTML.push('              onchange = "setRefaccionAccept(' + i + ', ' + refaccion.line_num + ', ' + refaccion.line_num_ref + ', this);" ' + (refaccion.aceptado ? ' checked' : ''));
+        if (bEnabled) {
+            aHTML.push('              onchange = "setRefaccionAccept(' + i + ', ' + refaccion.line_num + ', ' + refaccion.line_num_ref + ', this);" ' + (refaccion.aceptado ? ' checked' : ''));
+        }
+        else {
+            aHTML.push('              disabled ' + (refaccion.aceptado ? ' checked' : ''));
+        }
         aHTML.push('       >');
         aHTML.push('       <label id="label-refaccion_' + refaccion.line_num + '_' + refaccion.line_num_ref + '" class="onoffswitch-label" for= "refaccion_' + refaccion.line_num + '_' + refaccion.line_num_ref + '" > </label>');
         aHTML.push('     </div>');
         aHTML.push('  </td>');
         aHTML.push('  <td class= "text-center" >');
-        aHTML.push('     <svg xmlns= "http://www.w3.org/2000/svg" width = "16" height = "16" fill = "currentColor" class="bi bi-trash3-fill" viewBox = "0 0 16 16" onclick="delRefaccion(' + i + ', ' + refaccion.line_num + ', ' + refaccion.line_num_ref + ');" style="cursor:pointer;">');
-        aHTML.push('       <path d="M11 1.5v1h3.5a.5.5 0 0 1 0 1h-.538l-.853 10.66A2 2 0 0 1 11.115 16h-6.23a2 2 0 0 1-1.994-1.84L2.038 3.5H1.5a.5.5 0 0 1 0-1H5v-1A1.5 1.5 0 0 1 6.5 0h3A1.5 1.5 0 0 1 11 1.5m-5 0v1h4v-1a.5.5 0 0 0-.5-.5h-3a.5.5 0 0 0-.5.5M4.5 5.029l.5 8.5a.5.5 0 1 0 .998-.06l-.5-8.5a.5.5 0 1 0-.998.06Zm6.53-.528a.5.5 0 0 0-.528.47l-.5 8.5a.5.5 0 0 0 .998.058l.5-8.5a.5.5 0 0 0-.47-.528ZM8 4.5a.5.5 0 0 0-.5.5v8.5a.5.5 0 0 0 1 0V5a.5.5 0 0 0-.5-.5" />');
-        aHTML.push('     </svg>');
+        if (bEnabled) {
+            aHTML.push('     <svg xmlns= "http://www.w3.org/2000/svg" width = "16" height = "16" fill = "currentColor" class="bi bi-trash3-fill" viewBox = "0 0 16 16" onclick="delRefaccion(' + i + ', ' + refaccion.line_num + ', ' + refaccion.line_num_ref + ');" style="cursor:pointer;">');
+            aHTML.push('       <path d="M11 1.5v1h3.5a.5.5 0 0 1 0 1h-.538l-.853 10.66A2 2 0 0 1 11.115 16h-6.23a2 2 0 0 1-1.994-1.84L2.038 3.5H1.5a.5.5 0 0 1 0-1H5v-1A1.5 1.5 0 0 1 6.5 0h3A1.5 1.5 0 0 1 11 1.5m-5 0v1h4v-1a.5.5 0 0 0-.5-.5h-3a.5.5 0 0 0-.5.5M4.5 5.029l.5 8.5a.5.5 0 1 0 .998-.06l-.5-8.5a.5.5 0 1 0-.998.06Zm6.53-.528a.5.5 0 0 0-.528.47l-.5 8.5a.5.5 0 0 0 .998.058l.5-8.5a.5.5 0 0 0-.47-.528ZM8 4.5a.5.5 0 0 0-.5.5v8.5a.5.5 0 0 0 1 0V5a.5.5 0 0 0-.5-.5" />');
+            aHTML.push('     </svg>');
+        }
         aHTML.push('  </td>');
         aHTML.push('</tr>');
         $(".table_refacciones > tbody").append(aHTML.join(''));
@@ -828,6 +866,14 @@
         border-color: #2196F3;
     }
 
+    .onoffswitch-checkbox:checked:disabled + .onoffswitch-label {
+        background-color: #7cbdf0;
+    }
+
+    .onoffswitch-checkbox:checked:disabled + .onoffswitch-label, .onoffswitch-checkbox:checked:disabled + .onoffswitch-label:before {
+        border-color: #7cbdf0;
+    }
+
     .onoffswitch-checkbox:checked + .onoffswitch-label:before {
         right: 0px;
     }
@@ -1005,7 +1051,7 @@
                                     </div>
                                 </div>
                                 <div class="form-group col-md-4 text-end">
-                                    <button type="button" class="btn btn-outline-dark btn-sm" style="font-size: 13px;" onclick="AddActividad();">
+                                    <button type="button" class="btn btn-outline-dark btn-sm btnAddPartida" style="font-size: 13px;" onclick="AddActividad();">
                                         Agregar
                                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-plus-circle" viewBox="0 0 16 16">
                                             <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16" />
@@ -1050,7 +1096,7 @@
                                     </div>
                                 </div>
                                 <div class="form-group col-md-3 text-end">
-                                    <button type="button" class="btn btn-outline-dark btn-sm" style="font-size: 13px;" onclick="AddRefaccion();">
+                                    <button type="button" class="btn btn-outline-dark btn-sm btnAddPartida" style="font-size: 13px;" onclick="AddRefaccion();">
                                         Agregar
                                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-plus-circle" viewBox="0 0 16 16">
                                             <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16" />
@@ -1058,7 +1104,7 @@
                                         </svg>
                                     </button>
                                     &nbsp;
-                                    <button type="button" class="btn btn-outline-dark btn-sm" style="font-size: 13px;">
+                                    <button type="button" class="btn btn-outline-dark btn-sm btnAddPartida" style="font-size: 13px;">
                                         Recordar
                                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-clock-history" viewBox="0 0 16 16">
                                             <path d="M8.515 1.019A7 7 0 0 0 8 1V0a8 8 0 0 1 .589.022zm2.004.45a7.003 7.003 0 0 0-.985-.299l.219-.976c.383.086.76.2 1.126.342zm1.37.71a7.01 7.01 0 0 0-.439-.27l.493-.87a8.025 8.025 0 0 1 .979.654l-.615.789a6.996 6.996 0 0 0-.418-.302zm1.834 1.79a6.99 6.99 0 0 0-.653-.796l.724-.69c.27.285.52.59.747.91l-.818.576zm.744 1.352a7.08 7.08 0 0 0-.214-.468l.893-.45a7.976 7.976 0 0 1 .45 1.088l-.95.313a7.023 7.023 0 0 0-.179-.483m.53 2.507a6.991 6.991 0 0 0-.1-1.025l.985-.17c.067.386.106.778.116 1.17l-1 .025zm-.131 1.538c.033-.17.06-.339.081-.51l.993.123a7.957 7.957 0 0 1-.23 1.155l-.964-.267c.046-.165.086-.332.12-.501zm-.952 2.379c.184-.29.346-.594.486-.908l.914.405c-.16.36-.345.706-.555 1.038l-.845-.535m-.964 1.205c.122-.122.239-.248.35-.378l.758.653a8.073 8.073 0 0 1-.401.432l-.707-.707z" />
@@ -1080,7 +1126,7 @@
                                             <th scope="col" class="text-center">Unidad</th>
                                             <th scope="col" class="text-end">Precio Unit</th>
                                             <th scope="col" class="text-end">Total Línea</th>
-                                            <!--<th scope="col" class="text-center">Aceptado</th>-->
+                                            <th scope="col" class="text-center">Aceptado</th>
                                             <th scope="col" class="text-center">Acciones</th>
                                         </tr>
                                     </thead>
