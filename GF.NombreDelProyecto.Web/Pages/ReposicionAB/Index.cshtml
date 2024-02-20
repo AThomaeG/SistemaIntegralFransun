@@ -3,27 +3,34 @@
 @{
     ViewData["Title"] = "Home Page";
 }
-<div>
-    <button class="btn btn-primary" onclick="alert('Botón 1 presionado')">Botón 1</button>
-    <button class="btn btn-secondary" onclick="alert('Botón 2 presionado')">Botón 2</button>
-</div>
 
-<div>
-    <h2>Reposición de Inventario A y B</h2>
+
+
+<h1>Reposición de Inventario A y B</h1>
+
+<form method="post">
     <table class="table">
         <thead>
             <tr>
-                <th>Columna 1</th>
-                <th>Columna 2</th>
+                <th>Item Code</th>
+                <th>Item Name</th>
+                <th>Por Pedir</th>
             </tr>
         </thead>
         <tbody>
-            <tr>
-                <td>Dato 1</td>
-                <td>Dato 2</td>
-            </tr>
-           
+            @for (var i = 0; i < Model.Items.Count; i++)
+            {
+                <tr>
+                    <td>@Model.Items[i].ItemCode</td>
+                    <td>@Model.Items[i].ItemName</td>
+                    <td>
+                        <input type="number" step="0.01" asp-for="@Model.Items[i].PorPedir" />
+                        <input type="hidden" asp-for="@Model.Items[i].ItemCode" />
+                    </td>
+                </tr>
+            }
         </tbody>
     </table>
-</div>
 
+    <button type="submit">Guardar Cambios</button>
+</form>

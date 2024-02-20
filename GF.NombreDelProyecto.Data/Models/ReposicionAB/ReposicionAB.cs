@@ -1,0 +1,54 @@
+﻿using System;
+
+namespace GF.NombreDelProyecto.Data.Models.ReposicionAB
+{
+    using Dapper;
+    using GF.NombreDelProyecto.Data.Models;
+    using GF.TransferUtilities.Api;
+    using NombreDelProyecto.Data.Repositories;
+    using NombreDelProyecto.Data.Models.ReposicionAB;
+    using Microsoft.Data.SqlClient;
+    using System.Data;
+    using System.Net;
+    using GF.NombreDelProyecto.Data.Models.Cotizaciones;
+
+    public class ReposicionAB
+    {
+        string Log_Donde = Dns.GetHostName();
+        private readonly ComunesRepository repository;
+        private readonly SqlConnection _connection;
+
+        public ReposicionAB(SqlConnection connection)
+        {
+            _connection = connection;
+        }
+
+        public ReposicionAB()
+        {
+            repository = new ComunesRepository();
+        }
+
+        public ReposicionABResponse[] GetSearchItems(ReposicionABRequest request)
+        {
+            ReposicionABResponse[] acciones = null;
+
+            try { 
+
+                string query = "EXEC Calc_Act_ABC";
+                                        
+                acciones = _connection.Query<ReposicionABResponse>(query).ToArray();
+            }
+            catch (Exception exception)
+            {
+                throw exception;
+            }
+            finally
+            {
+                //_connection?.Dispose();
+            }
+
+            return acciones;
+        }
+              
+    }
+}

@@ -8,6 +8,7 @@ namespace GF.NombreDelProyecto.Data.Repositories
     using GF.NombreDelProyecto.Data.Models.Cotizaciones;
     using GF.NombreDelProyecto.Data.Models.Refacciones;
     using GF.NombreDelProyecto.Data.Models.Inventario;
+    using GF.NombreDelProyecto.Data.Models.ReposicionAB;
     using GF.NombreDelProyecto.Data.Models.Requerimientos;
     using GF.NombreDelProyecto.Data.Models.RefaccionesReq;
     using GF.NombreDelProyecto.Data.Models.Pedidos;
@@ -154,6 +155,13 @@ namespace GF.NombreDelProyecto.Data.Repositories
         public Inventario Inventario
         {
             get { return _inventario ??= new Inventario(Connection); }
+        }
+
+        // ReposicionAB
+        private ReposicionAB _reposicionAB;
+        public ReposicionAB ReposicionAB
+        {
+            get { return _reposicionAB ??= new ReposicionAB(Connection); }
         }
 
         // TipoServs 
