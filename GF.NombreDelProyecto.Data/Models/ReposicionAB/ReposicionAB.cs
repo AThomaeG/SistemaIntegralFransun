@@ -32,7 +32,9 @@ namespace GF.NombreDelProyecto.Data.Models.ReposicionAB
         {
             ReposicionABResponse[] acciones = null;
 
-            try { 
+
+            try {
+                Console.WriteLine("ANTES DE EXEC");
 
                 string query = "EXEC Calc_Act_ABC";
                                         

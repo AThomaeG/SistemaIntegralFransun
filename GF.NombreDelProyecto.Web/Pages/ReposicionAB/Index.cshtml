@@ -126,8 +126,7 @@
                                         <td class="align-middle" style="text-align: right;">{{item.porpedir}}</td>
                                         <td class="align-middle" style="text-align: right;">{{item.especial}}</td>
 
-
-                                    </tr>
+                                       </tr>
                                 </tbody>
                             </table>
                         </div>
@@ -153,7 +152,7 @@
                     cards: [
                     ],
                     filter: {
-                        searchText: null,
+                        //searchText: null,
                         //from: '@(DateTime.Now.Year)-01-01',
                        // to: '@(DateTime.Now.Year)-12-31',
                        // selectedStatusOptionId: 0,
@@ -238,7 +237,7 @@
                         
                         }
                         */
-
+                        
                         this.items = regs;
                         this.vitems = this.items.length;
                     }
@@ -246,6 +245,7 @@
                 }
             },
             async mounted() {
+                
                 await this.onLoadTable();
             }
         };
