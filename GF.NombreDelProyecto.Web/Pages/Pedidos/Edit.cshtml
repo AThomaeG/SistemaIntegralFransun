@@ -53,8 +53,7 @@
                 actualSearchValue != '' && 
                 (i+1) != actualSearchValue &&
                 (refaccion_ped.itemId + '').toLowerCase().indexOf(actualSearchValue) == -1 &&
-                (refaccion_ped.nombreactividad+'').toLowerCase().indexOf(actualSearchValue) == -1 &&
-                (refaccion_ped.notas + '').toLowerCase().indexOf(actualSearchValue) == -1
+                (refaccion_ped.refaccion+'').toLowerCase().indexOf(actualSearchValue) == -1
             ) {
                 continue;
             }
@@ -153,7 +152,6 @@
                 $('#modalCantidad').val(refaccion_ped.cantidad);
                 $('#modalUnidad').val(refaccion_ped.unidad);
                 $('#modalPrecioUnit').val(refaccion_ped.precioU);
-                $('#modalTotal').val(refaccion_ped.Total);
                 //$('#modalRefaccionNotas').val(refaccion.notas);
                 $('#btnRefaccionesModal').trigger('click');
                 return;
@@ -191,15 +189,15 @@
         // mandar guardar
         let save_request = {
             controller: 'RefaccionesPed',
+            lineNum: refaccionId,
             un_id: Un_id,
             PedidoID: Nofolio,
-            lineNum: refaccionId,
-          //  linenum_ref: refaccionId,
+            ReqID: "",
             ItemId: CodigoRefaccion,
+            EsCore: 0,
             cantidad: cantidad,
             Unidad: unidad,
             precioU: precioUnit
-            //notas: refaccionNotas
         };
         gotoSaveModal(save_request, HandleSaveModalRefaccionPedResponse);
     }
@@ -243,24 +241,20 @@
             // mandar guardar
             let delete_request = {
                 controller: 'RefaccionesPed',
-                un_Id: Un_id,
+                un_id: Un_id,
                 PedidoID: Nofolio,
                 lineNum: linenum
-                    
             };
                        
-                gotoDelete(delete_request, HandleDeleteRefaccionPedResponse);
-            
+            gotoDelete(delete_request, HandleDeleteRefaccionPedResponse);
         }
     }
     function HandleDeleteRefaccionPedResponse(response) {
         enableWindow();
     
-     
         if (response.lineNum) {
             // quitar del json el elemento
-            var jsonAux = [];
-           
+            var jsonAux = [];       
             let ntop = json_refacciones_ped.length;
             for (let i = 0; i < ntop; i++) {
                // refaccion_ped = json_refacciones_ped[i];

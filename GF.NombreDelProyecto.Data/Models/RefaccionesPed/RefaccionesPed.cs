@@ -76,14 +76,14 @@ namespace GF.NombreDelProyecto.Data.Models.RefaccionesPed
                     {
                         @Un_Id = request.un_id,
                         @PedidoID = request.PedidoID,
-                        @ReqID = request.ReqID,
+                        @ReqID = "",
+                        @SucursalId = "",
+                        @Estado = 1,
                         @ItemId = request.ItemId,
                         @EsCore = request.EsCore,
                         @Cantidad = request.cantidad,
                         @Unidad = request.Unidad,
                         @PrecioU = request.precioU,
-                        //@Cubierto = 0,
-                       // @FechaCubierto = "",
                         @UserId = 1,
                         @Error = 0
                     };
@@ -97,9 +97,11 @@ namespace GF.NombreDelProyecto.Data.Models.RefaccionesPed
                     {
                         @Un_Id = request.un_id,
                         @PedidoID = request.PedidoID,
-                        @ReqID = request.ReqID,
-                        @linenum = request.lineNum,
-                        @Itemid = request.ItemId,
+                        @LineNum = request.lineNum,
+                        @ReqID = "",
+                        @SucursalId = "",
+                        @Estado = 1,
+                        @ItemId = request.ItemId,
                         @EsCore = request.EsCore,
                         @Cantidad = request.cantidad,
                         @Unidad = request.Unidad,
@@ -126,7 +128,6 @@ namespace GF.NombreDelProyecto.Data.Models.RefaccionesPed
 
         public PedidosRefacciones Delete(RefaccionesPedSave request)
         {
-            PedidosRefacciones response;
             PedidosRefacciones resultado = new PedidosRefacciones();
             try
             {
@@ -135,15 +136,12 @@ namespace GF.NombreDelProyecto.Data.Models.RefaccionesPed
                 {
                     @Un_Id = request.un_id,
                     @PedidoID = request.PedidoID,
-                    @lineNum = request.lineNum,
-                    @UserId = 1,
+                    @LineNum = request.lineNum,
+                    //@UserId = 1,
                     @Error = 0
                 };
-               // Console.WriteLine(query_values_delete.ToString());
                 resultado = _connection.QueryFirstOrDefault<PedidosRefacciones>(query_delete, query_values_delete, commandType: CommandType.StoredProcedure);
-                //resultado.lineNum = request.lineNum;
-               // Console.WriteLine(resultado.lineNum.ToString()+"<>"+resultado.grantotal.ToString());
-
+                resultado.lineNum = request.lineNum;
             }
             catch (Exception exception)
             {

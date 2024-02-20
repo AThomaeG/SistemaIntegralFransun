@@ -1,0 +1,42 @@
+﻿using Microsoft.AspNetCore.Mvc;
+
+namespace GF.SistemaIntegralFransun.Web.Controllers
+{
+    using GF.NombreDelProyecto.Data.Repositories;
+    using GF.TransferUtilities.Api;
+    using GF.NombreDelProyecto.Data.Models;
+    using GF.NombreDelProyecto.Data.Models.ReposicionAB;
+    using Microsoft.AspNetCore.Mvc.Rendering;
+
+    public class ReposicionABController : ControllerBase
+    {
+        readonly DapperContext _context;
+
+        public ReposicionABController(DapperContext contex)
+        {
+            _context = contex;
+        }
+
+        [Route("api/ReposicionAB/GetSearchItems")]
+        [HttpGet]
+        [HttpPost]
+        public DataResult<ReposicionABResponse[]> GetSearchItems(ReposicionABRequest request)
+        {
+            ReposicionABResponse[] acciones = null;
+            DataResult<ReposicionABResponse[]> response = null;
+
+            try
+            {
+                acciones = _context.ReposicionAB.GetSearchItems(request);
+                response = DataResultHelper.Done(acciones);
+            }
+            catch (Exception exception)
+            {
+                response = DataResultHelper.Fail<ReposicionABResponse[]>(exception);
+            }
+
+            return response;
+        }
+
+    }
+}
