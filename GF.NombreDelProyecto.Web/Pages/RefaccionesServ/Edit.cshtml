@@ -322,6 +322,37 @@
     }
 
    
+    function gotoPrintCotizacionRef() {
+        let id_estatus = $('#id_estatus').val();
+        let Nofolio = $('#Nofolio').val();
+        if (id_estatus != 1 || window.confirm('La Cotización con Folio ' + Nofolio + ', será enviada para autorización al cliente. ¿Está usted seguro de imprimir?')) {
+            let Un_id = $('#Un_id').val();
+            let Nofolio = $('#Nofolio').val();
+            // mandar guardar
+            let pdf_request = {
+                controller: ControllerName,
+                Un_id: Un_id,
+                folio_cot: Nofolio
+            };
+            disableWindow();
+            inntek_repository.Items.PDF(pdf_request)
+                .then(HandlePDFResponse);
+        }
+    }
+    function HandlePDFResponse(response) {
+        enableWindow();
+        if (response.pdf_path) {
+            window.open('../../'+response.pdf_path, '_blank');
+            let id_estatus = $('#id_estatus').val();
+            if (id_estatus == 1 ) {
+                $('#id_estatus').val(2); // Enviada al Cliente
+            }
+        }
+        else {
+            alert(response.error.title + '\n' + response.error.message);
+        }
+    }
+    
     /**** INICIA EL INSERT DE LA REFACCIONES   *********************************************************************************************************************************************************/
     /*
 
@@ -381,38 +412,6 @@
             $('#input_search_refacciones').attr('last-search-value', actualSearchValue);
         }
     }
-  
-    function gotoPrintCotizacion() {
-        let id_estatus = $('#id_estatus').val();
-        let Nofolio = $('#Nofolio').val();
-        if (id_estatus != 1 || window.confirm('La Cotización con Folio ' + Nofolio + ', será enviada para autorización al cliente. ¿Está usted seguro de imprimir?')) {
-            let Un_id = $('#Un_id').val();
-            let Nofolio = $('#Nofolio').val();
-            // mandar guardar
-            let pdf_request = {
-                controller: ControllerName,
-                Un_id: Un_id,
-                folio_cot: Nofolio
-            };
-            disableWindow();
-            inntek_repository.Items.PDF(pdf_request)
-                .then(HandlePDFResponse);
-        }
-    }
-    function HandlePDFResponse(response) {
-        enableWindow();
-        if (response.pdf_path) {
-            window.open('../../'+response.pdf_path, '_blank');
-            let id_estatus = $('#id_estatus').val();
-            if (id_estatus == 1 ) {
-                $('#id_estatus').val(2); // Enviada al Cliente
-            }
-        }
-        else {
-            alert(response.error.title + '\n' + response.error.message);
-        }
-    }
-
     */
 
     /**** TERMINA  *********************************************************************************************************************************************************/
@@ -435,7 +434,7 @@
             </div>
             <div class="col-8">
                 <div class="d-flex justify-content-end align-items-center gap-3 p-2">
-                    <button title="Imprimir cotización" onclick="gotoPrintCotizacion();" name="ImprimirCotizacion" class="btn btn-nav-option" type="button">
+                    <button title="Imprimir cotización" onclick="gotoPrintCotizacionRef();" name="ImprimirCotizacion" class="btn btn-nav-option" type="button">
                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-printer-fill" viewBox="0 0 16 16" style="width: 16px;">
                             <path d="M5 1a2 2 0 0 0-2 2v1h10V3a2 2 0 0 0-2-2zm6 8H5a1 1 0 0 0-1 1v3a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-3a1 1 0 0 0-1-1" />
                             <path d="M0 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-1v-2a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v2H2a2 2 0 0 1-2-2zm2.5 1a.5.5 0 1 0 0-1 .5.5 0 0 0 0 1" />

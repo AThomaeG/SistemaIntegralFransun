@@ -223,7 +223,7 @@ namespace GF.NombreDelProyecto.Data.Models.RefaccionesServ
 
             try
             {
-                string query = "EXEC sp_servicios_reporte " + request.Un_id + ", " + request.folio_cot + ", 1";
+                string query = "EXEC sp_refaccioneserv_reporte " + request.Un_id + ", " + request.folio_cot + ", 1";
                 reporte = _connection.Query<RefaccionesServPDF>(query).ToArray();
                 response.pdf_path = "documentos/temp/refaccionesserv_" + request.folio_cot + ".pdf";
 
@@ -444,7 +444,7 @@ namespace GF.NombreDelProyecto.Data.Models.RefaccionesServ
             RefaccionesServResponse resultado = null;
             try
             {
-                string query = "sp_servicios_estatus";
+                string query = "sp_refaccionesserv_estatus";
                 var query_values = new
                 {
                     @Un_Id = request.Un_id,
