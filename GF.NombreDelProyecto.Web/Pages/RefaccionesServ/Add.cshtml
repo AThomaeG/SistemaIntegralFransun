@@ -15,12 +15,35 @@
     var sucursales = new SelectList(sucursal.GetListado(), "id_sucursal", "sucursal");
 
     var agente = new Agentes();
-    var agentes = new SelectList(agente.GetListado(), "id_agente", "agente");
+    var agentes = new SelectList(agente.GetListado(), "id_agente", "id_agente");
+    var json_agentes = new SelectList(agente.GetListado(), "id_agente", "agente");
 }
 <script>
     var ControllerName = '@ControllerName';
-    var fieldForms = ['IDSucursal', 'IDAgente', 'Codigo', 'Requiere_factura'];
-    var labelForms = ['Sucursal', 'Agente' , 'Cliente', 'Requiere factura'];
+    var fieldForms = ['IDSucursal', 'Codigo', 'Requiere_factura', 'IDAsesor'];
+    var labelForms = ['Sucursal', 'Cliente', 'Requiere factura', 'Asesor'];
+    var json_agentes = @Json.Serialize(json_agentes );
+    var aAgentes = [];
+
+    function OnStart() {
+        setaAgentes();
+        setInputAsesor();
+
+        $("#IDAsesor").on("change", function () {
+            setInputAsesor();
+        });
+    }
+
+    function setaAgentes() {
+        for (let i in json_agentes) {
+            aAgentes[json_agentes[i].value] = json_agentes[i].text;
+        }
+    }
+    function setInputAsesor() {
+        let clave_asesor = $('#IDAsesor').val();
+        let asesor = (aAgentes[clave_asesor]) ? aAgentes[clave_asesor] : '';
+        $('#asesor_nombre').val(asesor);
+    }
 </script>
 @section Actions {
     <div id="actions_bar" class="container">
@@ -204,10 +227,6 @@
                                     @Html.DropDownListFor(model => model.IDSucursal, (SelectList)sucursales, "Seleccione una sucursal", new { @class = "form-select form-select-sm", required = "required" })
                                 </div>
 
-                                <div class="form-group col-md-3">
-                                    <label for="Agente">Agente *</label>
-                                    @Html.DropDownListFor(model => model.IDAgente, (SelectList)agentes, "Seleccione un Agente", new { @class = "form-select form-select-sm", required = "required" })
-                                </div>
                             </div>
 
                             <br>
@@ -254,6 +273,23 @@
                             <div class="form-group col-md-9">
                                 <label for="numero_factura">Número de factura</label>
                                 <input type="text" class="form-control form-control-sm" id="numero_factura" placeholder="Número de factura" readonly>
+                            </div>
+                        </div>
+
+                        <br>
+
+                        <h5>Datos del Asesor</h5>
+                        <label class="labelH5">Asesor asociado a esta cotización.</label>
+                        <hr class="hrH5">
+
+                        <div class="row">
+                            <div class="form-group col-md-3">
+                                <label for="Departamento">Clave del Asesor</label>
+                                @Html.DropDownListFor(model => model.IDAgente, (SelectList)agentes, "Seleccione un asesor", new { @class = "form-select form-select-sm" })
+                            </div>
+                            <div class="form-group col-md-9">
+                                <label for="asesor_nombre">Nombre del Asesor</label>
+                                <input type="text" class="form-control form-control-sm" id="asesor_nombre" placeholder="Nombre del Asesor" readonly>
                             </div>
                         </div>
 

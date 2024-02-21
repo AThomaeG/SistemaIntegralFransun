@@ -33,6 +33,7 @@ namespace GF.NombreDelProyecto.Data.Models.RefaccionesServ
         public int? ReqFactura { get; set; }
         public string? Factura { get; set; }
         public string? fecha { get; set; }
+        public string? IDAsesor { get; set; }
         public string? id_agente { get; set; }
 
     }

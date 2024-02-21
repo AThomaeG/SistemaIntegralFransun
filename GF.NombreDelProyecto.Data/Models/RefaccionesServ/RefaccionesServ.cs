@@ -16,8 +16,8 @@ namespace GF.NombreDelProyecto.Data.Models.RefaccionesServ
     using GF.NombreDelProyecto.Data.Models.Unidades;
     using Microsoft.Extensions.Primitives;
     using Azure;
-
-    
+    using Ener.Cotizaciones.Data.Models;
+    using Ener.Cotizaciones.Data;
     using GF.NombreDelProyecto.Data.Models.Clientes;
     using GF.NombreDelProyecto.Data.Models.Sucursales;
     using GF.NombreDelProyecto.Data.Models.Agentes;
@@ -75,7 +75,7 @@ namespace GF.NombreDelProyecto.Data.Models.RefaccionesServ
                     {
                         @Un_Id = 2,
                         @IDSucursal = request.IDSucursal,
-                        @IDAgente   = request.IDAgente,
+                        @IDAgente   = request.IDAsesor,
                         @IDCliente = request.Codigo,
                         @Status_COt = 1,
                         @ReqFactura = request.Requiere_factura,
@@ -93,7 +93,7 @@ namespace GF.NombreDelProyecto.Data.Models.RefaccionesServ
                         @folio_cot  = request.folio_cot,
                         @IDSucursal = request.IDSucursal,
                         @IDCliente = request.Codigo,
-                        @IDAgente = request.IDAgente,
+                        @IDAgente = request.IDAsesor,
                         @ReqFactura = request.Requiere_factura,
                         @UserId = 1,
                         @Error = 0
@@ -223,7 +223,7 @@ namespace GF.NombreDelProyecto.Data.Models.RefaccionesServ
 
             try
             {
-                string query = "EXEC sp_refaccioneserv_reporte " + request.Un_id + ", " + request.folio_cot + ", 1";
+                string query = "EXEC sp_refacciones_reporte " + request.Un_id + ", " + request.folio_cot + ", 1";
                 reporte = _connection.Query<RefaccionesServPDF>(query).ToArray();
                 response.pdf_path = "documentos/temp/refaccionesserv_" + request.folio_cot + ".pdf";
 
@@ -444,7 +444,7 @@ namespace GF.NombreDelProyecto.Data.Models.RefaccionesServ
             RefaccionesServResponse resultado = null;
             try
             {
-                string query = "sp_refaccionesserv_estatus";
+                string query = "sp_refacciones_estatus";
                 var query_values = new
                 {
                     @Un_Id = request.Un_id,
@@ -463,7 +463,8 @@ namespace GF.NombreDelProyecto.Data.Models.RefaccionesServ
                     {
                         string email = "vlnieto@hotmail.com";
                         int? folio_cot = request.folio_cot;
-                        string operation = "Prueba";/*
+                        string operation = "Cotizacion de Refacciones No : "; 
+                       
                         EmailUtilities.SendEmail(_connection, new EmailInfo()
                         {
                             EmailAddress = email,
@@ -479,7 +480,7 @@ namespace GF.NombreDelProyecto.Data.Models.RefaccionesServ
                             Descripcion = operation,
                             LinkPortalApprove = $"{request.href}/Approve/{folio_cot}",
                             LinkPortalPause   = $"{request.href}/Pause/{folio_cot}",
-                        });*/
+                        }); 
                     }
                     catch (Exception)
                     {
