@@ -103,9 +103,20 @@
                                     <tr>
                                         <th class="text-muted text-center" scope="col">Código</th>
                                         <th class="text-muted text-center" scope="col">Descripción</th>
-                                        <th class="text-muted text-center" scope="col">Clas</th>
+                                        <th class="text-muted text-center" scope="col">Clasificacion</th>
                                         <th class="text-muted text-center" scope="col">Sucursal</th>
                                         <th class="text-muted" scope="col" style="text-align: right;">M12</th>
+                                        <th class="text-muted" scope="col" style="text-align: right;">M11</th>
+                                        <th class="text-muted" scope="col" style="text-align: right;">M10</th>
+                                        <th class="text-muted" scope="col" style="text-align: right;">M9</th>
+                                        <th class="text-muted" scope="col" style="text-align: right;">M8</th>
+                                        <th class="text-muted" scope="col" style="text-align: right;">M7</th>
+                                        <th class="text-muted" scope="col" style="text-align: right;">M6</th>
+                                        <th class="text-muted" scope="col" style="text-align: right;">M5</th>
+                                        <th class="text-muted" scope="col" style="text-align: right;">M4</th>
+                                        <th class="text-muted" scope="col" style="text-align: right;">M3</th>
+                                        <th class="text-muted" scope="col" style="text-align: right;">M2</th>
+                                        <th class="text-muted" scope="col" style="text-align: right;">M1</th>
                                         <th class="text-muted" scope="col" style="text-align: right;">Prom</th>
                                         <th class="text-muted" scope="col" style="text-align: right;">Disp</th>
                                         <th class="text-muted" scope="col" style="text-align: right;">Por pedir</th>
@@ -116,14 +127,25 @@
                                 </thead>
                                 <tbody class="border-0" v-for="item in filteredItems">
                                     <tr class="border-0" v-on:click="onRowClicked(item)" style="cursor:pointer">
-                                        <td class="text-center align-middle" scope="row">{{item.itemcode}}</td>
-                                        <td class="text-center align-middle" scope="row">{{item.itemName}}</td>
-                                        <td class="text-center align-middle" scope="row">{{abc_code}}</td>
+                                        <td class="text-left align-left" scope="row">{{item.itemCode}}</td>
+                                        <td class="text-left align-left" scope="row">{{item.itemName}}</td>
+                                        <td class="text-center align-middle">{{item.abcCode}}</td>
                                         <td class="text-center align-middle">{{item.idSucursal}}</td>
-                                        <td class="align-middle" style="text-align: right;">{{item.m12}}</td>
+                                        <td class="align-middle" style="text-align: right;">{{item.mes12}}</td>
+                                        <td class="align-middle" style="text-align: right;">{{item.mes11}}</td>
+                                        <td class="align-middle" style="text-align: right;">{{item.mes10}}</td>
+                                        <td class="align-middle" style="text-align: right;">{{item.mes9}}</td>
+                                        <td class="align-middle" style="text-align: right;">{{item.mes8}}</td>
+                                        <td class="align-middle" style="text-align: right;">{{item.mes7}}</td>
+                                        <td class="align-middle" style="text-align: right;">{{item.mes6}}</td>
+                                        <td class="align-middle" style="text-align: right;">{{item.mes5}}</td>
+                                        <td class="align-middle" style="text-align: right;">{{item.mes4}}</td>
+                                        <td class="align-middle" style="text-align: right;">{{item.mes3}}</td>
+                                        <td class="align-middle" style="text-align: right;">{{item.mes2}}</td>
+                                        <td class="align-middle" style="text-align: right;">{{item.mes1}}</td>
                                         <td class="align-middle" style="text-align: right;">{{item.prom}}</td>
                                         <td class="align-middle" style="text-align: right;">{{item.disponible}}</td>
-                                        <td class="align-middle" style="text-align: right;">{{item.porpedir}}</td>
+                                        <td class="align-middle" style="text-align: right;">{{item.porPedir}}</td>
                                         <td class="align-middle" style="text-align: right;">{{item.especial}}</td>
 
                                        </tr>

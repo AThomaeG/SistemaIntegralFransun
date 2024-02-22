@@ -11,8 +11,8 @@ namespace GF.NombreDelProyecto.Data.Models.ReposicionAB
     {
         public string? ItemCode { get; set; }
         public string? ItemName { get; set; }
-        public string? ABCCodeAnt { get; set; }
-        public string? ABCCode { get; set; }
+        public string? AbcCodeAnt { get; set; }
+        public string? AbcCode { get; set; }
         public string? IdSucursal { get; set; }
         public string? NombreSuc {  get; set; }
         public decimal Mes12 { get; set; }
