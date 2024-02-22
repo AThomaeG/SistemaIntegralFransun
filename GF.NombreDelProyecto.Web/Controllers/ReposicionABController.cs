@@ -17,17 +17,17 @@ namespace GF.SistemaIntegralFransun.Web.Controllers
             _context = contex;
         }
 
-        [Route("api/ReposicionAB/GetSearchItems")]
+        [Route("api/ReposicionAB/GetReposicionAB")]
         [HttpGet]
         [HttpPost]
-        public DataResult<ReposicionABResponse[]> GetSearchItems(ReposicionABRequest request)
+        public DataResult<ReposicionABResponse[]> GetReposicionAB(ReposicionABRequest request)
         {
             ReposicionABResponse[] acciones = null;
             DataResult<ReposicionABResponse[]> response = null;
 
             try
             {
-                acciones = _context.ReposicionAB.GetSearchItems(request);
+                acciones = _context.ReposicionAB.GetReposicionAB(request);
                 response = DataResultHelper.Done(acciones);
             }
             catch (Exception exception)

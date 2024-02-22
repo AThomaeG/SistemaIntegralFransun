@@ -28,15 +28,15 @@ namespace GF.NombreDelProyecto.Data.Models.ReposicionAB
             repository = new ComunesRepository();
         }
 
-        public ReposicionABResponse[] GetSearchItems(ReposicionABRequest request)
+        public ReposicionABResponse[] GetReposicionAB(ReposicionABRequest request)
         {
             ReposicionABResponse[] acciones = null;
 
 
             try {
-                Console.WriteLine("ANTES DE EXEC");
+                //Console.WriteLine("ANTES DE EXEC");
 
-                string query = "EXEC Calc_Act_ABC";
+                string query = "EXEC Calc_Act_ABC 0";
                                         
                 acciones = _connection.Query<ReposicionABResponse>(query).ToArray();
             }

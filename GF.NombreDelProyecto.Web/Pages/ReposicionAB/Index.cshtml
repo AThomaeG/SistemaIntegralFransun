@@ -217,9 +217,12 @@
                     }
 
                     try {
+                        disableWindow();
                         response = await repository.ReposicionAB.GetReposicionAB(filter);
+                        enableWindow();
                     }
                     catch (error) {
+                        enableWindow();
                         console.log(error);
                        
                         return;

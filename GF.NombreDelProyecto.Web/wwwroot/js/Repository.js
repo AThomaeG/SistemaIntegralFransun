@@ -70,6 +70,7 @@ class Repository {
 		this._requerimientos = null;
 		this._items = null;
 		this._pedidos = null;
+		this._reposicionab = null;
 	}
 
 	get Login() {
@@ -172,6 +173,14 @@ class Repository {
 		}
 
 		return this._pedidos;
+	}
+
+	get ReposicionAB() {
+		if (!this._reposicionab) {
+			this._reposicionab = new ReposicionABController(this.Url);
+		}
+
+		return this._reposicionab;
 	}
 }
 
