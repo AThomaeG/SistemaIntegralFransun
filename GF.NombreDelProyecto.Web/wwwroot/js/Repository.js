@@ -371,6 +371,21 @@ class PedidosController {
 	}
 }
 
+class ReposicionABController {
+	constructor(url = '') {
+		this.Url = url + 'ReposicionAB';
+	}
+
+	GetReposicionAB(request) {
+		return Requests('POST', this.Url + "/GetReposicionAB", request);
+	}
+
+	/*GenerarPedidosAutomaticos(request) {
+		return Requests('POST', this.Url + "/GenerarPedidosAutomaticos", request);
+	}*/
+}
+
+
 class UtilsController {
 	constructor(url = '') {
 		this.Url = url;

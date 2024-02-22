@@ -10,7 +10,7 @@ namespace GF.NombreDelProyecto.Data.Models.ReposicionAB
     using Microsoft.Data.SqlClient;
     using System.Data;
     using System.Net;
-    using GF.NombreDelProyecto.Data.Models.Cotizaciones;
+   // using GF.NombreDelProyecto.Data.Models.Cotizaciones;
 
     public class ReposicionAB
     {
@@ -32,7 +32,9 @@ namespace GF.NombreDelProyecto.Data.Models.ReposicionAB
         {
             ReposicionABResponse[] acciones = null;
 
-            try { 
+
+            try {
+                Console.WriteLine("ANTES DE EXEC");
 
                 string query = "EXEC Calc_Act_ABC";
                                         
