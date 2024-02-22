@@ -44,8 +44,9 @@ namespace GF.NombreDelProyecto.Data.Models.Requerimientos
 
             try
             {
-                string query = "select ReqID, SucursalID, FechaReq , Tipo, Estado, MontoTotal,PedidoID, AsesorID from Req_Suc_MST WHERE Un_Id=2";
+                string query = "Exec sp_req_suc_mst_listado 2";
                 acciones = _connection.Query<RequerimientosResponse>(query).ToArray();
+                
                 
             }
             catch (Exception exception)

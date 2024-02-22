@@ -1,5 +1,6 @@
 ﻿@page
 @using GF.NombreDelProyecto.Data.Models.Sucursales;
+@using GF.NombreDelProyecto.Data.Models.Agentes;
 @using GF.NombreDelProyecto.Data.Models.Estatus;
 @model GF.SistemaIntegralFransun.Web.Pages.Requerimientos.IndexModel
 @{
@@ -208,6 +209,16 @@
         var json_estatus = @Json.Serialize(estatus.GetListado());
 
         const repository = new Repository();
+
+
+        function getNombreSucursal(id_sucursal) {
+            for (let i in json_sucursales) {
+                if (id_sucursal == json_sucursales[i].id_sucursal) {
+                    return json_sucursales[i].sucursal;
+                }
+            }
+            return '';
+        }
 
         /*  Generación de controladores */
         const WindowController = {

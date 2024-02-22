@@ -2,6 +2,7 @@
 @using GF.NombreDelProyecto.Data.Models.TipoServs;
 @using GF.NombreDelProyecto.Data.Models.RefaccionesReq;
 @using GF.NombreDelProyecto.Data.Models.Sucursales;
+@using GF.NombreDelProyecto.Data.Models.Agentes;
 @using GF.NombreDelProyecto.Data.Models.Inventario;
 @using Newtonsoft.Json;
 @model GF.SistemaIntegralFransun.Web.Pages.Requerimientos.EditModel
@@ -615,9 +616,14 @@
                                     <label for="Departamento">Sucursal *</label>
                                     Html.DropDownListFor(model => model.SucursalID, (SelectList)sucursales, "Seleccione una sucursal", new { class = "form-select form-select-sm", required = "required" })
                                 </div>-->
-                                <div class="form-group col-md-3">
+                               <!-- <div class="form-group col-md-3">
                                     <label for="SucursalID">Sucursal</label>
                                     <input type="text" class="form-control form-control-sm" id="SucursalID" placeholder="Sucursal" required readonly asp-for="SucursalID">
+                                </div>-->
+                                                                                             
+                                <div class="form-group col-md-3">
+                                    <label for="Departamento">Sucursal *</label>
+                                    @Html.DropDownListFor(model => Model.SucursalID, (SelectList)sucursales, "Seleccione una sucursal", new { @class = "form-select form-select-sm", required = "required" , disabled = "disabled" })
                                 </div>
                                 <div class="form-group col-md-3">
                                     <input type="radio" id="opcion1" name="Tipo" value="U" asp-for="Tipo">

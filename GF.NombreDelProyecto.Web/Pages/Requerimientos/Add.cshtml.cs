@@ -10,8 +10,9 @@ namespace GF.SistemaIntegralFransun.Web.Pages.Requerimientos
 
            
         //public string? Tipo_Serv_COt { get; set; }
-        //public string? IDSucursal { get; set; }
-    
+        public string? SucursalID { get; set; }
+        public string? IDAsesor { get; set; }
+
         public void OnGet()
         {
         }
