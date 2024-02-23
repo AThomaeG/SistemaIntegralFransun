@@ -10,7 +10,7 @@ namespace GF.SistemaIntegralFransun.Web.Pages.RefaccionesServ
     {
         public string? Tipo_Serv_COt { get; set; }
         public string? IDSucursal { get; set; }
-        public string? IDAgente { get; set; }
+        public string? IDAsesor { get; set; }
         public void OnGet()
         {
         }

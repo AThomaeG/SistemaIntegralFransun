@@ -20,7 +20,6 @@ namespace GF.NombreDelProyecto.Data.Models.RefaccionesServ
     using Ener.Cotizaciones.Data;
     using GF.NombreDelProyecto.Data.Models.Clientes;
     using GF.NombreDelProyecto.Data.Models.Sucursales;
-    using GF.NombreDelProyecto.Data.Models.Agentes;
     using Microsoft.Win32;
 
     public class RefaccionesServ
@@ -75,7 +74,7 @@ namespace GF.NombreDelProyecto.Data.Models.RefaccionesServ
                     {
                         @Un_Id = 2,
                         @IDSucursal = request.IDSucursal,
-                        @IDAgente   = request.IDAsesor,
+                        @AgentId = request.IDAsesor,
                         @IDCliente = request.Codigo,
                         @Status_COt = 1,
                         @ReqFactura = request.Requiere_factura,
@@ -93,8 +92,8 @@ namespace GF.NombreDelProyecto.Data.Models.RefaccionesServ
                         @folio_cot  = request.folio_cot,
                         @IDSucursal = request.IDSucursal,
                         @IDCliente = request.Codigo,
-                        @IDAgente = request.IDAsesor,
                         @ReqFactura = request.Requiere_factura,
+                        @AgentId = request.IDAsesor,
                         @UserId = 1,
                         @Error = 0
                     };

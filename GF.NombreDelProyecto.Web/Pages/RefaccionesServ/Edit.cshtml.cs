@@ -20,8 +20,6 @@ namespace GF.SistemaIntegralFransun.Web.Pages.RefaccionesServ
         public string? Tipo_Serv_COt { get; set; }
         public string? IDSucursal { get; set; }
         public string? Sucursal { get; set; }
-        public string? IDAgente { get; set; }
-        public string? Agente { get; set; }
         public string? FolioCotizacion { get; set; }
         public string? Ot_Ref { get; set; }
         public string? IdCliente { get; set; }
@@ -34,6 +32,7 @@ namespace GF.SistemaIntegralFransun.Web.Pages.RefaccionesServ
         public string? Fecha_Creacion { get; set; }
         public int? ReqFactura { get; set; }
         public string? Factura { get; set; }
+        public string? IDAsesor { get; set; }
         public RefaccionesServActividades[]? actividades { get; set; } 
         public RefaccionesServSeguimiento? seguimiento { get; set; }
 
@@ -45,8 +44,6 @@ namespace GF.SistemaIntegralFransun.Web.Pages.RefaccionesServ
             var cotizacion          = oCotizacion.Get(this.Un_id, this.Nofolio);
             this.IDSucursal         = cotizacion.ID_Sucursal;
             this.Sucursal           = cotizacion.Sucursal;
-            this.IDAgente           = cotizacion.id_agente;
-            this.Agente             = cotizacion.id_agente;
             this.FolioCotizacion    = cotizacion.FolioCotizacion;
             this.Ot_Ref             = cotizacion.Ot_Ref;
             this.IdCliente          = cotizacion.IdCliente;
@@ -58,6 +55,7 @@ namespace GF.SistemaIntegralFransun.Web.Pages.RefaccionesServ
             this.ReqFactura             = cotizacion.ReqFactura;
             this.Factura                = cotizacion.Factura;
             this.id_estatus             = cotizacion.id_estatus;
+            this.IDAsesor               = cotizacion.id_agente;
 
             this.actividades = oCotizacion.GetActividades(this.Un_id, this.Nofolio);
             this.seguimiento = oCotizacion.GetSeguimiento(this.Un_id, this.Nofolio);
