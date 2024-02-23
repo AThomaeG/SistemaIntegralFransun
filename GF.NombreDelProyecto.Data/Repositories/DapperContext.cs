@@ -99,7 +99,7 @@ namespace GF.NombreDelProyecto.Data.Repositories
             get { return _requerimientos ??= new Requerimientos(Connection); }
         }
 
-        // Refacciones
+        // RefaccionesReq
         private RefaccionesReq _refaccionesReq;
         public RefaccionesReq RefaccionesReq
         {

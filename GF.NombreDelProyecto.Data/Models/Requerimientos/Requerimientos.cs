@@ -117,6 +117,7 @@ namespace GF.NombreDelProyecto.Data.Models.Requerimientos
                         @UserId=1  ,
                         @Error = 0
                     };
+                    Console.WriteLine("Insertando: " + query_values_insert.ToString()) ;
                     resultado = _connection.QueryFirstOrDefault<ResultadoResponse>(query_insert, query_values_insert, commandType: CommandType.StoredProcedure);
                 }
                 else
@@ -134,6 +135,7 @@ namespace GF.NombreDelProyecto.Data.Models.Requerimientos
                     };
                     Console.WriteLine(query_values_update.ToString());
                     resultado = _connection.QueryFirstOrDefault<ResultadoResponse>(query_update, query_values_update, commandType: CommandType.StoredProcedure);
+                   
                 }
             }
             catch (Exception exception)
