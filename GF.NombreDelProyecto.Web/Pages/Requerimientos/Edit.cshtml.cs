@@ -26,7 +26,7 @@ namespace GF.SistemaIntegralFransun.Web.Pages.Requerimientos
         public string? FechaCubierto { get; set; }
         public decimal? MontoTotal { get; set; }
         public string? PedidoID { get; set; }
-        public string? AsesorID { get; set; }
+        public string? IDAsesor { get; set; }
         public string? Fecha_Actualizacion { get; set; }
         public string? Fecha_Creacion { get; set; }
       
@@ -42,15 +42,15 @@ namespace GF.SistemaIntegralFransun.Web.Pages.Requerimientos
             
             var oRequerimiento = new Requerimientos();
             var requerimiento  = oRequerimiento.Get(this.ReqID);
-            this.SucursalID = requerimiento.SucursalID;
+          //  this.SucursalID = requerimiento.SucursalID;
             this.FechaReq = requerimiento.FechaReq.ToString("yyyy-MM-dd");
             this.Estado = requerimiento.Estado; 
             this.Tipo = requerimiento.Tipo;
-            //this.Cubierto = requerimiento.Cubierto;
-            //this.FechaCubierto = requerimiento.FechaCubierto;
+           // this.Cubierto = requerimiento.Cubierto;
+           // this.FechaCubierto = requerimiento.FechaCubierto;
             this.MontoTotal = requerimiento.MontoTotal;
             this.PedidoID = requerimiento.PedidoID;
-            this.AsesorID = requerimiento.AsesorID.ToString();
+            this.IDAsesor = requerimiento.IDAsesor;
             /*this.Fecha_Actualizacion = requerimiento.Fecha_Actualizacion;
             this.Fecha_Creacion = requerimiento.Fecha_Creacion;*/
     

@@ -113,8 +113,8 @@ namespace GF.NombreDelProyecto.Data.Models.Requerimientos
                         @SucursalID = request.SucursalID,
                         @FechaReq = request.FechaReq.ToString("yyyyMMdd"),
                         @Tipo = request.Tipo,
-                        @AsesorID = 1,
-                        @UserId=1,
+                        @IDAsesor = request.IDAsesor,
+                        @UserId=1  ,
                         @Error = 0
                     };
                     resultado = _connection.QueryFirstOrDefault<ResultadoResponse>(query_insert, query_values_insert, commandType: CommandType.StoredProcedure);
@@ -126,18 +126,13 @@ namespace GF.NombreDelProyecto.Data.Models.Requerimientos
                     {
                         @Un_Id = 2,
                         @ReqID = request.ReqID,
-                        @SucursalID = request.SucursalID,
                         @FechaReq = request.FechaReq.ToString("yyyyMMdd"),
-                        @Estado = request.Estado,
                         @Tipo = request.Tipo,
-                        @Cubierto = request.Cubierto,
-                        //@FechaCubierto = request.FechaCubierto.ToString("yyyyMMdd"),
-                        @MontoTotal = request.MontoTotal,
-                        @PedidoID = request.PedidoID,
-                        @AsesorID = request.AsesorId,
+                        @IDAsesor = request.IDAsesor,
                         @UserId = 1,
                         @Error = 0
                     };
+                    Console.WriteLine(query_values_update.ToString());
                     resultado = _connection.QueryFirstOrDefault<ResultadoResponse>(query_update, query_values_update, commandType: CommandType.StoredProcedure);
                 }
             }
