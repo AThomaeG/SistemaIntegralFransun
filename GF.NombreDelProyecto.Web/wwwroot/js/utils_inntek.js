@@ -306,13 +306,16 @@ function Chr(AsciiNum) {
 
 /* PAGINATE */
 let tableRows;
-let itemsPerPage = 20; // Change this value to adjust items per page
+let itemsPerPage   = 20; // Change this value to adjust items per page
+let maxPagesToShow =  5; // Adjust this value to change the number of pagination links shown
 let totalPages;
+let currentPage = 1;
 function tbPaginate(id_table) {
 	let table = document.getElementById(id_table);
 	if (table) {
 		tableRows = table.getElementsByTagName('tbody');
 		totalPages = Math.ceil(tableRows.length / itemsPerPage);
+		displayPage(currentPage);
 	}
 }
 // Function to display the specified page
@@ -320,7 +323,7 @@ function displayPage(page) {
 	if (!tableRows) { return; }
 
 	const startIndex = (page - 1) * itemsPerPage;
-	const endIndex = startIndex + itemsPerPage;
+	const endIndex = Math.min(startIndex + itemsPerPage, tableRows.length);
 
 	for (let i = 0; i < tableRows.length; i++) {
 		if (i >= startIndex && i < endIndex) {
@@ -334,26 +337,74 @@ function displayPage(page) {
 // Function to generate pagination links
 function generatePagination(id_pagination) {
 	const pagination = document.getElementById(id_pagination);
-	if (!pagination || !totalPages) { return; }
+	if (!pagination || !tableRows) { return; }
+	pagination.innerHTML = '';
 
-	for (let i = 1; i <= totalPages; i++) {
+	let startPage = Math.max(1, currentPage - Math.floor(maxPagesToShow / 2));
+	let endPage = Math.min(startPage + maxPagesToShow - 1, totalPages);
+
+	if (endPage - startPage + 1 < maxPagesToShow) {
+		startPage = Math.max(1, endPage - maxPagesToShow + 1);
+	}
+
+	for (let i = startPage; i <= endPage; i++) {
 		const li = document.createElement('li');
 		const link = document.createElement('a');
 		link.textContent = i;
 		link.addEventListener('click', function () {
-			displayPage(i);
-			const current = pagination.querySelector('.active');
-			if (current) {
-				current.classList.remove('active');
-			}
-			li.classList.add('active');
+			currentPage = i;
+			displayPage(currentPage);
+			highlightCurrentPage(id_pagination);
 		});
 		li.appendChild(link);
 		pagination.appendChild(li);
 	}
+	
+	highlightCurrentPage(id_pagination);
+}
 
-	// Display the first page initially
-	displayPage(1);
-	pagination.querySelector('li').classList.add('active');
+// Function to highlight the current page link
+function highlightCurrentPage(id_pagination) {
+	const paginationLinks = document.querySelectorAll('#' + id_pagination +' li');
+	paginationLinks.forEach((link, index) => {
+		let liPage = parseInt(link.innerHTML.replace('<a>', '').replace('</a>', ''));
+		if (liPage === currentPage) {
+			link.classList.add('active');
+		} else {
+			link.classList.remove('active');
+		}
+	});
+}
+
+// Event listener for next page button
+function paginationNextPage(objButton) {
+	if (currentPage < Math.ceil(tableRows.length / itemsPerPage)) {
+		currentPage++;
+		displayPage(currentPage);
+		generatePagination(objButton.getAttribute('id_pagination'));
+	}
+}
+
+// Event listener for previous page button
+function paginationPrevPage(objButton) {
+	if (currentPage > 1) {
+		currentPage--;
+		displayPage(currentPage);
+		generatePagination(objButton.getAttribute('id_pagination'));
+	}
+}
+
+// Event listener for first page button
+function paginationFirstPage(objButton) {
+	currentPage = 1;
+	displayPage(currentPage);
+	generatePagination(objButton.getAttribute('id_pagination'));
+}
+
+// Event listener for last page button
+function navigationLastPage(objButton) {
+	currentPage = Math.ceil(tableRows.length / itemsPerPage);
+	displayPage(currentPage);
+	generatePagination(objButton.getAttribute('id_pagination'));
 }
 /* END PAGINATE */

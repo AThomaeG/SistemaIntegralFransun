@@ -5,42 +5,6 @@
     var ControllerName = "ReposicionAB";
 }
 
-<style>
-/* pagination */
-.pagination {
-    display: flex;
-    list-style: none;
-    padding: 0;
-    margin-bottom: 5px;
-    margin-top: 5px;
-}
-
-.pagination li {
-    margin-right: 5px;
-}
-
-.pagination li a {
-    text-decoration: none;
-    padding: 5px 10px;
-    border: 1px solid #ccc;
-    background-color: #f9f9f9;
-    color: #333;
-    cursor: pointer;
-}
-
-.pagination li.active a {
-    background-color: #333;
-    color: #fff;
-}
-
-.card-footer {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-/* end pagination */
-</style>
-
 <h1>Reposición de Inventario A y B</h1>
 
 @section Actions {
@@ -187,9 +151,31 @@
                             </table>
                         </div>
                     </div>
-                    <div class="card-footer border-0">
+                    <div class="card-footer border-0 card-footer-pagination">
                         <p class="m-0 text-muted">{{vitems}} registros</p>
-                        <ul class="pagination" id="pagination_reposicion_ab" v-on="pagination()"><!-- Pagination links will be inserted here --></ul>
+                        <div style="display: flex;">
+                            <button class="btn btn-nav-option btn-pagination" id="firstPage" id_pagination="pagination_reposicion_ab" onclick="paginationFirstPage(this);">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-chevron-bar-left" viewBox="0 0 16 16">
+                                    <path fill-rule="evenodd" d="M11.854 3.646a.5.5 0 0 1 0 .708L8.207 8l3.647 3.646a.5.5 0 0 1-.708.708l-4-4a.5.5 0 0 1 0-.708l4-4a.5.5 0 0 1 .708 0M4.5 1a.5.5 0 0 0-.5.5v13a.5.5 0 0 0 1 0v-13a.5.5 0 0 0-.5-.5" />
+                                </svg>
+                            </button>
+                            <button class="btn btn-nav-option btn-pagination" id="prevPage" id_pagination="pagination_reposicion_ab" onclick="paginationPrevPage(this);">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-chevron-left" viewBox="0 0 16 16">
+                                    <path fill-rule="evenodd" d="M11.354 1.646a.5.5 0 0 1 0 .708L5.707 8l5.647 5.646a.5.5 0 0 1-.708.708l-6-6a.5.5 0 0 1 0-.708l6-6a.5.5 0 0 1 .708 0" />
+                                </svg>
+                            </button>
+                            <ul class="pagination" id="pagination_reposicion_ab" v-on="pagination()"><!-- Pagination links will be inserted here --></ul>
+                            <button class="btn btn-nav-option btn-pagination" id="nextPage" id_pagination="pagination_reposicion_ab" onclick="paginationNextPage(this);">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-chevron-right" viewBox="0 0 16 16">
+                                    <path fill-rule="evenodd" d="M4.646 1.646a.5.5 0 0 1 .708 0l6 6a.5.5 0 0 1 0 .708l-6 6a.5.5 0 0 1-.708-.708L10.293 8 4.646 2.354a.5.5 0 0 1 0-.708" />
+                                </svg>
+                            </button>
+                            <button class="btn btn-nav-option btn-pagination" id="lastPage" id_pagination="pagination_reposicion_ab" onclick="navigationLastPage(this);">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-chevron-bar-right" viewBox="0 0 16 16">
+                                    <path fill-rule="evenodd" d="M4.146 3.646a.5.5 0 0 0 0 .708L7.793 8l-3.647 3.646a.5.5 0 0 0 .708.708l4-4a.5.5 0 0 0 0-.708l-4-4a.5.5 0 0 0-.708 0M11.5 1a.5.5 0 0 1 .5.5v13a.5.5 0 0 1-1 0v-13a.5.5 0 0 1 .5-.5" />
+                                </svg>
+                            </button>
+                        </div>
                     </div>
                 </div>
             </div>
