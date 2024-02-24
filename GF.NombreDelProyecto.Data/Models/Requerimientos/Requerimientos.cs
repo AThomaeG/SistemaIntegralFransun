@@ -111,9 +111,9 @@ namespace GF.NombreDelProyecto.Data.Models.Requerimientos
                     {
                         @Un_Id = 2,
                         @SucursalID = request.SucursalID,
-                        @FechaReq = request.FechaReq.ToString("yyyyMMdd"),
+                        @FechaReq = request.FechaReq.ToString("yyyyMMdd") ?? null,
                         @Tipo = request.Tipo,
-                        @IDAsesor = request.IDAsesor,
+                        @AsesorID = request.IDAsesor,
                         @UserId=1  ,
                         @Error = 0
                     };
@@ -133,7 +133,7 @@ namespace GF.NombreDelProyecto.Data.Models.Requerimientos
                         @UserId = 1,
                         @Error = 0
                     };
-                    Console.WriteLine(query_values_update.ToString());
+                   /* Console.WriteLine(query_values_update.ToString());*/
                     resultado = _connection.QueryFirstOrDefault<ResultadoResponse>(query_update, query_values_update, commandType: CommandType.StoredProcedure);
                    
                 }
