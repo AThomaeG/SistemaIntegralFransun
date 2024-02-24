@@ -303,3 +303,57 @@ function OnlyFloat(e, objInput) {
 function Chr(AsciiNum) {
 	return String.fromCharCode(AsciiNum)
 }
+
+/* PAGINATE */
+let tableRows;
+let itemsPerPage = 20; // Change this value to adjust items per page
+let totalPages;
+function tbPaginate(id_table) {
+	let table = document.getElementById(id_table);
+	if (table) {
+		tableRows = table.getElementsByTagName('tbody');
+		totalPages = Math.ceil(tableRows.length / itemsPerPage);
+	}
+}
+// Function to display the specified page
+function displayPage(page) {
+	if (!tableRows) { return; }
+
+	const startIndex = (page - 1) * itemsPerPage;
+	const endIndex = startIndex + itemsPerPage;
+
+	for (let i = 0; i < tableRows.length; i++) {
+		if (i >= startIndex && i < endIndex) {
+			tableRows[i].style.display = '';
+		} else {
+			tableRows[i].style.display = 'none';
+		}
+	}
+}
+
+// Function to generate pagination links
+function generatePagination(id_pagination) {
+	const pagination = document.getElementById(id_pagination);
+	if (!pagination || !totalPages) { return; }
+
+	for (let i = 1; i <= totalPages; i++) {
+		const li = document.createElement('li');
+		const link = document.createElement('a');
+		link.textContent = i;
+		link.addEventListener('click', function () {
+			displayPage(i);
+			const current = pagination.querySelector('.active');
+			if (current) {
+				current.classList.remove('active');
+			}
+			li.classList.add('active');
+		});
+		li.appendChild(link);
+		pagination.appendChild(li);
+	}
+
+	// Display the first page initially
+	displayPage(1);
+	pagination.querySelector('li').classList.add('active');
+}
+/* END PAGINATE */
