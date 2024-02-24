@@ -36,7 +36,7 @@ namespace GF.NombreDelProyecto.Data.Models.ReposicionAB
             try {
                 //Console.WriteLine("ANTES DE EXEC");
 
-                string query = "EXEC Calc_Act_ABC 0";
+                string query = "EXEC sp_RepABCinvent_listado 0";
                                         
                 acciones = _connection.Query<ReposicionABResponse>(query).ToArray();
             }
