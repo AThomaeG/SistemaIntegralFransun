@@ -127,9 +127,9 @@ namespace GF.NombreDelProyecto.Data.Models.Requerimientos
                     {
                         @Un_Id = 2,
                         @ReqID = request.ReqID,
-                        @FechaReq = request.FechaReq.ToString("yyyyMMdd"),
+                        @FechaReq = request.FechaReq.ToString("yyyyMMdd") ?? null,
                         @Tipo = request.Tipo,
-                        @IDAsesor = request.IDAsesor,
+                        @AsesorID = request.IDAsesor,
                         @UserId = 1,
                         @Error = 0
                     };
