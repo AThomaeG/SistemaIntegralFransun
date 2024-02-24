@@ -15,6 +15,9 @@ namespace GF.NombreDelProyecto.Data.Models.Cotizaciones
         public string? IDSucursal { get; set; }
         public string? Tipo_Serv_COt { get; set; }
         public string? CodigoUnidad { get; set; }
+        public string? Unidad_nombre { get; set; }
+        public string? Unidad_noeconomico { get; set; }
+        public string? Unidad_vin { get; set; }
         public string? Codigo { get; set; }
         public string? href { get; set; }
         public int? Requiere_factura{ get; set; }

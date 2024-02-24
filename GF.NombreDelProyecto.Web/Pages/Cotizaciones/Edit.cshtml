@@ -23,8 +23,8 @@
     var ControllerName = '@ControllerName';
     var json_actividades = @Json.Serialize(@Model.actividades);
     var json_refacciones = @Json.Serialize(@Model.refacciones);
-    var fieldForms = ['Un_id', 'folio_cot', 'IDSucursal', 'Tipo_Serv_COt', 'CodigoUnidad', 'Codigo', 'Requiere_factura', 'IDAsesor'];
-    var labelForms = ['Un_id', 'Nofolio', 'Sucursal', 'Tipo', 'Unidad', 'Cliente', 'Requiere factura', 'Asesor'];
+    var fieldForms = ['Un_id', 'folio_cot', 'IDSucursal', 'Tipo_Serv_COt',  'CodigoUnidad',  'Codigo', 'Requiere_factura', 'IDAsesor', 'Unidad_nombre', 'Unidad_noeconomico', 'Unidad_vin'];
+    var labelForms = ['Un_id',   'Nofolio',   'Sucursal',          'Tipo', 'Código Unidad', 'Cliente', 'Requiere factura',   'Asesor',        'Unidad',     'Núm. económico',        'VIN'];
     var json_agentes = @Json.Serialize(json_agentes );
     var aAgentes = [];
     
@@ -945,29 +945,29 @@
 
                             <div class="row">
                                 <div class="form-group col-md-3">
-                                    <label for="CodigoUnidad">Código Unidad *</label>
-                                    <input type="text" class="form-control form-control-sm" id="CodigoUnidad" placeholder="Código Unidad" required readonly asp-for="Id_Unidad">
+                                    <label for="CodigoUnidad">Código Unidad</label>
+                                    <input type="text" class="form-control form-control-sm" id="CodigoUnidad" placeholder="Código Unidad" asp-for="Id_Unidad">
                                 </div>
                                 <div class="form-group col-md-3">
-                                    <label for="Unidad">
+                                    <label for="Unidad_nombre">
                                         <svg style="margin-top: -3px;" xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-truck" viewBox="0 0 16 16">
                                             <path d="M0 3.5A1.5 1.5 0 0 1 1.5 2h9A1.5 1.5 0 0 1 12 3.5V5h1.02a1.5 1.5 0 0 1 1.17.563l1.481 1.85a1.5 1.5 0 0 1 .329.938V10.5a1.5 1.5 0 0 1-1.5 1.5H14a2 2 0 1 1-4 0H5a2 2 0 1 1-3.998-.085A1.5 1.5 0 0 1 0 10.5zm1.294 7.456A1.999 1.999 0 0 1 4.732 11h5.536a2.01 2.01 0 0 1 .732-.732V3.5a.5.5 0 0 0-.5-.5h-9a.5.5 0 0 0-.5.5v7a.5.5 0 0 0 .294.456M12 10a2 2 0 0 1 1.732 1h.768a.5.5 0 0 0 .5-.5V8.35a.5.5 0 0 0-.11-.312l-1.48-1.85A.5.5 0 0 0 13.02 6H12zm-9 1a1 1 0 1 0 0 2 1 1 0 0 0 0-2m9 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2" />
                                         </svg> Unidad
                                     </label>
                                     <div class="input-group">
-                                        <input type="search" class="form-control form-control-sm" id="Unidad" placeholder="Unidad" required asp-for="Unidad">
+                                        <input type="search" class="form-control form-control-sm" id="Unidad_nombre" placeholder="Unidad" asp-for="Unidad">
                                         <div class="input-group-append">
-                                            <button class="btn btn-outline-secondary btnBuscar" type="button" controller="Unidades" showcols="n_unidad" setinputs="CodigoUnidad=id_unidad,Unidad=n_unidad,Num_economico=no_serie,VIN=n_modelo">Buscar</button>
+                                            <button class="btn btn-outline-secondary btnBuscar" type="button" controller="Unidades" showcols="n_unidad" setinputs="CodigoUnidad=id_unidad,Unidad_nombre=n_unidad,Unidad_noeconomico=no_serie,Unidad_vin=n_modelo">Buscar</button>
                                         </div>
                                     </div>
                                 </div>
                                 <div class="form-group col-md-3">
-                                    <label for="Num_economico">Núm. económico</label>
-                                    <input type="text" class="form-control form-control-sm" id="Num_economico" placeholder="Núm. económico" readonly asp-for="Num_Economico">
+                                    <label for="Unidad_noeconomico">Núm. económico</label>
+                                    <input type="text" class="form-control form-control-sm" id="Unidad_noeconomico" placeholder="Núm. económico" asp-for="Num_Economico">
                                 </div>
                                 <div class="form-group col-md-3">
-                                    <label for="VIN">VIN</label>
-                                    <input type="text" class="form-control form-control-sm" id="VIN" placeholder="VIN" readonly asp-for="Vin">
+                                    <label for="Unidad_vin">VIN</label>
+                                    <input type="text" class="form-control form-control-sm" id="Unidad_vin" placeholder="VIN" asp-for="Vin">
                                 </div>
                             </div>
                         </div>
