@@ -51,6 +51,28 @@ namespace GF.NombreDelProyecto.Data.Models.ReposicionAB
 
             return acciones;
         }
-              
+
+        public ResultadoResponse ActCalculoAB()
+        {
+            ResultadoResponse resultado = null;
+            try
+            {
+                string query = "EXEC Calc_Act_ABC_V2 1 , 0";
+                resultado = _connection.Query<ResultadoResponse>(query).First();
+            }
+            catch (Exception exception)
+            {
+                throw exception;
+            }
+            finally
+            {
+                //_connection?.Dispose();
+            }
+
+            return resultado;
+        }
+
+    
+
     }
 }

@@ -389,9 +389,9 @@ class ReposicionABController {
 		return Requests('POST', this.Url + "/GetReposicionAB", request);
 	}
 
-	/*GenerarPedidosAutomaticos(request) {
-		return Requests('POST', this.Url + "/GenerarPedidosAutomaticos", request);
-	}*/
+	ActCalculoAB(request) {
+		return Requests('POST', this.Url + "/ActCalculoAB", request);
+	}
 }
 
 

@@ -38,5 +38,13 @@ namespace GF.SistemaIntegralFransun.Web.Controllers
             return response;
         }
 
+        [Route("api/ReposicionAB/ActCalculoAB")]
+        [HttpGet]
+        [HttpPost]
+        public ResultadoResponse ActCalculoAB()
+        {
+            return _context.ReposicionAB.ActCalculoAB();
+        }
+
     }
 }
