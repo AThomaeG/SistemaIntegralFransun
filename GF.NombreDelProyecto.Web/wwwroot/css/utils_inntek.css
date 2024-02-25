@@ -82,3 +82,23 @@
     align-items: center;
 }
 /* end pagination */
+.monto-grid {
+    width: 85px;
+}
+
+.captura-grid {
+    width: 105px;
+}
+
+tbody td.captura-grid {
+    width: 105px;
+    padding: 0px 8px;
+}
+
+.captura-input {
+    width: inherit;
+    text-align: right;
+    padding: 0px 2px;
+    border: none;
+    height: 40px;
+}

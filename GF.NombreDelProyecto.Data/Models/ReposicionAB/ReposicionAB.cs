@@ -10,7 +10,7 @@ namespace GF.NombreDelProyecto.Data.Models.ReposicionAB
     using Microsoft.Data.SqlClient;
     using System.Data;
     using System.Net;
-   // using GF.NombreDelProyecto.Data.Models.Cotizaciones;
+    // using GF.NombreDelProyecto.Data.Models.Cotizaciones;
 
     public class ReposicionAB
     {
@@ -72,7 +72,34 @@ namespace GF.NombreDelProyecto.Data.Models.ReposicionAB
             return resultado;
         }
 
-    
+        public ReposicionABResponse UpdatePorPedir(ReposicionABRequest request)
+        {
+            ReposicionABResponse resultado = null;
+            try
+            {
+                string query_update = "sp_RepABCinvent_Update";
+                var query_values_update = new
+                {
+                    @Itemcode = request.itemcode,
+                    @abccode = request.abccode,
+                    @IDSucursal = request.idsucursal,
+                    @porpedir = request.monto_por_pedir,
+                    @Error = 0
+                };
+                resultado = _connection.QueryFirstOrDefault<ReposicionABResponse>(query_update, query_values_update, commandType: CommandType.StoredProcedure);
+            }
+            catch (Exception exception)
+            {
+                repository.Exception(_connection, exception);
+                throw exception;
+            }
+            finally
+            {
+                //_connection?.Dispose();
+            }
+
+            return resultado;
+        }
 
     }
 }

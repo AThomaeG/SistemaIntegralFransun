@@ -392,6 +392,10 @@ class ReposicionABController {
 	ActCalculoAB(request) {
 		return Requests('POST', this.Url + "/ActCalculoAB", request);
 	}
+
+	UpdatePorPedir(request) {
+		return Requests('POST', this.Url + "/UpdatePorPedir", request);
+	}
 }
 
 

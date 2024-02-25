@@ -271,9 +271,19 @@ function enableWindow() {
 		fullscreen.css('display', 'none');
 	}
 }
-function OnlyNumbers(e) {
+function OnlyNumbers(e, objInput) {
 	e = (window.event) ? window.event : e;
 	let key = (e.keyCode == 0) ? e.which : e.keyCode;	//codigo de tecla.
+	if (key == 13 && typeof ControllerName !== 'undefined' && (ControllerName == 'ReposicionAB')) {
+		if (typeof (e.preventDefault) != 'undefined') {
+			e.preventDefault();
+		}
+		if (typeof (e.stopPropagation) != 'undefined') {
+			e.stopPropagation();
+		}
+		$(objInput).parent().parent().parent().next().find('input').focus();
+		return;
+	}
 	let c = Chr(key);
 	if ('0123456789'.indexOf(c) == -1) {
 		e.keyCode = 0;
@@ -299,6 +309,22 @@ function OnlyFloat(e, objInput) {
 			e.stopPropagation();
 		}
 	}
+}
+function checkCharacter(e, objInput) {
+	e = (window.event) ? window.event : e;
+	let key = (e.keyCode == 0) ? e.which : e.keyCode;	//codigo de tecla.
+	if (key == 13) {
+		if (typeof (e.preventDefault) != 'undefined') {
+			e.preventDefault();
+		}
+		if (typeof (e.stopPropagation) != 'undefined') {
+			e.stopPropagation();
+		}
+		$(objInput).blur();
+	}
+}
+function selectAllInputText(objInput) {
+	$(objInput).select();
 }
 function Chr(AsciiNum) {
 	return String.fromCharCode(AsciiNum)

@@ -5,7 +5,7 @@
     var ControllerName = "ReposicionAB";
 }
 
-<h1>Reposición de Inventario A y B</h1>
+<h1 style="margin: 5px 12px;">Reposición de Inventario A y B</h1>
 
 @section Actions {
     <div id="actions_bar" class="container">
@@ -49,7 +49,7 @@
     </div>
 }
 <script src="~/lib/vue/vue.global.prod.js"></script>
-<main v-cloak id="app" class="my-4">
+<main v-cloak id="app" class="my-4" style="margin-top: 0px !important;">
     <section class="container-fluid">
         <div class="row g-3 mb-4" v-if="cardsVisible" style="display: none;">
             <template v-for="card in cards" v-key="card.id">
@@ -110,29 +110,29 @@
                             </div>
                         </div>
                         <div v-else="isLoading" class="table-responsive">
-                            <table class="table table-hover m-0" id="tb_reposicion_ab">
+                            <table class="table table-hover m-0" id="tb_reposicion_ab" style="width: max-content;">
                                 <thead>
                                     <tr>
                                         <th class="text-muted text-center" scope="col">Código</th>
                                         <th class="text-muted text-center" scope="col">Descripción</th>
                                         <th class="text-muted text-center" scope="col">Clasificacion</th>
                                         <th class="text-muted text-center" scope="col">Sucursal</th>
-                                        <th class="text-muted" scope="col" style="text-align: right;">M12</th>
-                                        <th class="text-muted" scope="col" style="text-align: right;">M11</th>
-                                        <th class="text-muted" scope="col" style="text-align: right;">M10</th>
-                                        <th class="text-muted" scope="col" style="text-align: right;">M9</th>
-                                        <th class="text-muted" scope="col" style="text-align: right;">M8</th>
-                                        <th class="text-muted" scope="col" style="text-align: right;">M7</th>
-                                        <th class="text-muted" scope="col" style="text-align: right;">M6</th>
-                                        <th class="text-muted" scope="col" style="text-align: right;">M5</th>
-                                        <th class="text-muted" scope="col" style="text-align: right;">M4</th>
-                                        <th class="text-muted" scope="col" style="text-align: right;">M3</th>
-                                        <th class="text-muted" scope="col" style="text-align: right;">M2</th>
-                                        <th class="text-muted" scope="col" style="text-align: right;">M1</th>
-                                        <th class="text-muted" scope="col" style="text-align: right;">Prom</th>
-                                        <th class="text-muted" scope="col" style="text-align: right;">Disp</th>
-                                        <th class="text-muted" scope="col" style="text-align: right;">Por pedir</th>
-                                        <th class="text-muted" scope="col" style="text-align: right;">Especial</th>
+                                        <th class="text-muted monto-grid" scope="col" style="text-align: right;">M12</th>
+                                        <th class="text-muted monto-grid" scope="col" style="text-align: right;">M11</th>
+                                        <th class="text-muted monto-grid" scope="col" style="text-align: right;">M10</th>
+                                        <th class="text-muted monto-grid" scope="col" style="text-align: right;">M9</th>
+                                        <th class="text-muted monto-grid" scope="col" style="text-align: right;">M8</th>
+                                        <th class="text-muted monto-grid" scope="col" style="text-align: right;">M7</th>
+                                        <th class="text-muted monto-grid" scope="col" style="text-align: right;">M6</th>
+                                        <th class="text-muted monto-grid" scope="col" style="text-align: right;">M5</th>
+                                        <th class="text-muted monto-grid" scope="col" style="text-align: right;">M4</th>
+                                        <th class="text-muted monto-grid" scope="col" style="text-align: right;">M3</th>
+                                        <th class="text-muted monto-grid" scope="col" style="text-align: right;">M2</th>
+                                        <th class="text-muted monto-grid" scope="col" style="text-align: right;">M1</th>
+                                        <th class="text-muted monto-grid" scope="col" style="text-align: right;">Prom</th>
+                                        <th class="text-muted monto-grid" scope="col" style="text-align: right;">Disp</th>
+                                        <th class="text-muted captura-grid" scope="col" style="text-align: right;">Por pedir</th>
+                                        <th class="text-muted monto-grid" scope="col" style="text-align: right;">Especial</th>
 
 
                                     </tr>
@@ -143,22 +143,24 @@
                                         <td class="text-left align-left" scope="row">{{item.itemName}}</td>
                                         <td class="text-center align-middle">{{item.abcCode}}</td>
                                         <td class="text-center align-middle">{{item.idSucursal}}</td>
-                                        <td class="align-middle" style="text-align: right;">{{item.mes12}}</td>
-                                        <td class="align-middle" style="text-align: right;">{{item.mes11}}</td>
-                                        <td class="align-middle" style="text-align: right;">{{item.mes10}}</td>
-                                        <td class="align-middle" style="text-align: right;">{{item.mes9}}</td>
-                                        <td class="align-middle" style="text-align: right;">{{item.mes8}}</td>
-                                        <td class="align-middle" style="text-align: right;">{{item.mes7}}</td>
-                                        <td class="align-middle" style="text-align: right;">{{item.mes6}}</td>
-                                        <td class="align-middle" style="text-align: right;">{{item.mes5}}</td>
-                                        <td class="align-middle" style="text-align: right;">{{item.mes4}}</td>
-                                        <td class="align-middle" style="text-align: right;">{{item.mes3}}</td>
-                                        <td class="align-middle" style="text-align: right;">{{item.mes2}}</td>
-                                        <td class="align-middle" style="text-align: right;">{{item.mes1}}</td>
-                                        <td class="align-middle" style="text-align: right;">{{item.prom}}</td>
-                                        <td class="align-middle" style="text-align: right;">{{item.disponible}}</td>
-                                        <td class="align-middle" style="text-align: right;">{{item.porPedir}}</td>
-                                        <td class="align-middle" style="text-align: right;">{{item.especial}}</td>
+                                        <td class="align-middle monto-grid" style="text-align: right;">{{item.mes12}}</td>
+                                        <td class="align-middle monto-grid" style="text-align: right;">{{item.mes11}}</td>
+                                        <td class="align-middle monto-grid" style="text-align: right;">{{item.mes10}}</td>
+                                        <td class="align-middle monto-grid" style="text-align: right;">{{item.mes9}}</td>
+                                        <td class="align-middle monto-grid" style="text-align: right;">{{item.mes8}}</td>
+                                        <td class="align-middle monto-grid" style="text-align: right;">{{item.mes7}}</td>
+                                        <td class="align-middle monto-grid" style="text-align: right;">{{item.mes6}}</td>
+                                        <td class="align-middle monto-grid" style="text-align: right;">{{item.mes5}}</td>
+                                        <td class="align-middle monto-grid" style="text-align: right;">{{item.mes4}}</td>
+                                        <td class="align-middle monto-grid" style="text-align: right;">{{item.mes3}}</td>
+                                        <td class="align-middle monto-grid" style="text-align: right;">{{item.mes2}}</td>
+                                        <td class="align-middle monto-grid" style="text-align: right;">{{item.mes1}}</td>
+                                        <td class="align-middle monto-grid" style="text-align: right;">{{item.prom}}</td>
+                                        <td class="align-middle monto-grid" style="text-align: right;">{{item.disponible}}</td>
+                                        <td class="align-middle captura-grid" style="text-align: right;">
+                                            <input type="text" class="captura-input" autocomplete="off" spellcheck="false" v-bind:itemCode="item.itemCode" v-bind:abcCode="item.abcCode" v-bind:idSucursal="item.idSucursal" v-bind:value="item.porPedir" v-bind:oldvalue="item.porPedir" onblur="updatePorPedir(this);" onkeypress="OnlyNumbers(event, this);" onfocus="selectAllInputText(this);" />
+                                        </td>
+                                        <td class="align-middle monto-grid" style="text-align: right;">{{item.especial}}</td>
 
                                        </tr>
                                 </tbody>
@@ -201,6 +203,7 @@
     <script>
     
         const repository = new Repository();
+        const ControllerName = '@ControllerName';
 
         /*  Generación de controladores */
         const WindowController = {
@@ -321,6 +324,34 @@
                 controller.onLoadTable();
                 enableWindow();
             }
+        }
+
+        function updatePorPedir(inputPorPedir) {
+            let itemcode   = inputPorPedir.getAttribute('itemcode');
+            let abccode    = inputPorPedir.getAttribute('abccode');
+            let idsucursal = inputPorPedir.getAttribute('idsucursal');
+            let monto_por_pedir = parseInt(inputPorPedir.value);
+            let oldvalue   = parseInt(inputPorPedir.getAttribute('oldvalue'));
+            if (isNaN(monto_por_pedir)) { monto_por_pedir = 0; }
+            if (isNaN(oldvalue)) { oldvalue = 0; }
+
+            if (oldvalue != monto_por_pedir) {
+                inputPorPedir.setAttribute('oldvalue', monto_por_pedir);
+                // mandar guardar
+                let save_request = {
+                    controller: 'ReposicionAB',
+                    itemcode: itemcode,
+                    abccode: abccode,
+                    idsucursal: idsucursal,
+                    monto_por_pedir: monto_por_pedir,
+                };
+                disableWindow();
+                inntek_repository.ReposicionAB.UpdatePorPedir(save_request)
+                    .then(HandleUpdatePorPedirResponse);
+            }
+        }
+        function HandleUpdatePorPedirResponse(response) {
+            enableWindow();
         }
     </script>
 }

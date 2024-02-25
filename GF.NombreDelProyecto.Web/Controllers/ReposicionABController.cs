@@ -46,5 +46,22 @@ namespace GF.SistemaIntegralFransun.Web.Controllers
             return _context.ReposicionAB.ActCalculoAB();
         }
 
+        [Route("api/ReposicionAB/UpdatePorPedir")]
+        [HttpGet]
+        [HttpPost]
+        public ReposicionABResponse UpdatePorPedir(ReposicionABRequest request)
+        {
+            ReposicionABResponse response = null;
+
+            try
+            {
+                response = _context.ReposicionAB.UpdatePorPedir(request);
+            }
+            catch (Exception exception)
+            {
+            }
+
+            return response;
+        }
     }
 }

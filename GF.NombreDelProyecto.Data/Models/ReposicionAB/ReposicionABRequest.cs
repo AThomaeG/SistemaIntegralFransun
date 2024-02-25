@@ -10,7 +10,9 @@ namespace GF.NombreDelProyecto.Data.Models.ReposicionAB
     public class ReposicionABRequest
     {
         public string? controller { get; set; }
-       
-     
+        public string? itemcode { get; set; }
+        public string? abccode { get; set; }
+        public string? idsucursal { get; set; }
+        public decimal? monto_por_pedir { get; set; }
     }
 }
