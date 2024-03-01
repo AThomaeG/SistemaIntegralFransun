@@ -1,4 +1,11 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using System.Collections.Generic;
+using System.Security.Claims;
+
+public static class VariablesGlobales
+{
+    public static int Id_Usuario { get; set; }
+}
 
 namespace GF.NombreDelProyecto.Web.Controllers
 {

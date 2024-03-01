@@ -50,6 +50,7 @@ namespace GF.SistemaIntegralFransun.Web.Controllers
         [HttpPost]
         public ResultadoResponse Save(RequerimientosRequest request)
         {
+            
             return _context.Requerimientos.Save(request);
         }
         

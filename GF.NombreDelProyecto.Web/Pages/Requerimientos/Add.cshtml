@@ -6,9 +6,11 @@
 @{
     ViewData["Title"] = "Requerimientos"; 
     var claims = User.Identity as System.Security.Claims.ClaimsIdentity;
+    var Id_Usuario = claims.FindFirst("Id").Value;
     var ControllerName = "Requerimientos";
+
     
-  //  var tipoServ  = new TipoServs();
+    //  var tipoServ  = new TipoServs();
   //  var tiposServ = new SelectList(tipoServ.GetListado(), "Tipo_Serv", "Description");
 
     var sucursal   = new Sucursales();

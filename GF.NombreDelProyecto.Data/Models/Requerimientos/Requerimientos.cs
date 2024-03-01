@@ -2,6 +2,8 @@
 using System.Text;
 using SelectPdf;
 
+
+
 namespace GF.NombreDelProyecto.Data.Models.Requerimientos
 {
     using Dapper;
@@ -15,6 +17,9 @@ namespace GF.NombreDelProyecto.Data.Models.Requerimientos
     using System.Text;
     using GF.NombreDelProyecto.Data.Models.Unidades;
     using Microsoft.Extensions.Primitives;
+    using System.Security.Claims;
+
+  
 
     public class Requerimientos
     {
@@ -25,6 +30,7 @@ namespace GF.NombreDelProyecto.Data.Models.Requerimientos
         private readonly SqlConnection _connection;
         public SqlConnection pConnection;
 
+         
         public Requerimientos(SqlConnection connection)
         {
             _connection = connection;
@@ -104,6 +110,8 @@ namespace GF.NombreDelProyecto.Data.Models.Requerimientos
             ResultadoResponse resultado = null;
             try
             {
+              
+
                 if (request.ReqID == null || (request.ReqID==""))
                 {
                     string query_insert = "sp_Req_Suc_MST_inserta";
@@ -114,7 +122,7 @@ namespace GF.NombreDelProyecto.Data.Models.Requerimientos
                         @FechaReq = request.FechaReq.ToString("yyyyMMdd") ?? null,
                         @Tipo = request.Tipo,
                         @AsesorID = request.IDAsesor,
-                        @UserId=1  ,
+                        @UserId= 1 ,
                         @Error = 0
                     };
                     Console.WriteLine("Insertando: " + query_values_insert.ToString()) ;
