@@ -115,7 +115,7 @@ namespace GF.NombreDelProyecto.Data.Models.Pedidos
                         @FechaPed = request.FechaPed.ToString("yyyyMMdd"),
                         @Tipo = request.Tipo,
                         @ProveedorID = request.ProveedorId,
-                        @UserId=1,
+                        @UserId = request.UserId,
                         @Error = 0
                     };
                     resultado = _connection.QueryFirstOrDefault<ResultadoResponse>(query_insert, query_values_insert, commandType: CommandType.StoredProcedure);
@@ -136,7 +136,7 @@ namespace GF.NombreDelProyecto.Data.Models.Pedidos
                         @FechaColocacion = request.FechaColocacion.ToString("yyyyMMdd"),
                         @MontoTotal = request.MontoTotal,
                         @ProveedorID = request.ProveedorId,
-                        @UserId = 1,
+                        @UserId = request.UserId,
                         @Error = 0
                     };
                     resultado = _connection.QueryFirstOrDefault<ResultadoResponse>(query_update, query_values_update, commandType: CommandType.StoredProcedure);

@@ -78,7 +78,7 @@ namespace GF.NombreDelProyecto.Data.Models.RefaccionesServ
                         @IDCliente = request.Codigo,
                         @Status_COt = 1,
                         @ReqFactura = request.Requiere_factura,
-                        @UserId = 1,
+                        @UserId = request.UserId,
                         @Error = 0
                     };
                     resultado = _connection.QueryFirstOrDefault<ResultadoResponse>(query_insert, query_values_insert, commandType: CommandType.StoredProcedure);
@@ -94,7 +94,7 @@ namespace GF.NombreDelProyecto.Data.Models.RefaccionesServ
                         @IDCliente = request.Codigo,
                         @ReqFactura = request.Requiere_factura,
                         @AgentId = request.IDAsesor,
-                        @UserId = 1,
+                        @UserId = request.UserId,
                         @Error = 0
                     };
                     resultado = _connection.QueryFirstOrDefault<ResultadoResponse>(query_update, query_values_update, commandType: CommandType.StoredProcedure);
@@ -449,7 +449,7 @@ namespace GF.NombreDelProyecto.Data.Models.RefaccionesServ
                     @Un_Id = request.Un_id,
                     @folio_cot = request.folio_cot,
                     @statusnew = request.statusnew,
-                    @UserId = 1,
+                    @UserId = request.UserId,
                     @Error = 0
                 };
                 resultado = _connection.QueryFirstOrDefault<RefaccionesServResponse>(query, query_values, commandType: CommandType.StoredProcedure);

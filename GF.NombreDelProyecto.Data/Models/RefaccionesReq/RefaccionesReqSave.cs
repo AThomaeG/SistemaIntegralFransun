@@ -24,6 +24,7 @@ namespace GF.NombreDelProyecto.Data.Models.RefaccionesReq
         public int? Cubierto { get; set; }
         public DateTime FechaCubierto { get; set; }
         public decimal? grantotal { get; set; }
+        public int? UserId { get; set; }
 
     }
 }

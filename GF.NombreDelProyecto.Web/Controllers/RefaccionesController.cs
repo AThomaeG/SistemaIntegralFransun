@@ -45,6 +45,8 @@ namespace GF.SistemaIntegralFransun.Web.Controllers
         [HttpPost]
         public CotizacionesRefacciones Save(RefaccionesSave request)
         {
+            var claims = User.Identity as System.Security.Claims.ClaimsIdentity;
+            request.UserId = int.Parse(claims.FindFirst("Id").Value);
             return _context.Refacciones.Save(request);
         }
 
@@ -53,6 +55,8 @@ namespace GF.SistemaIntegralFransun.Web.Controllers
         [HttpPost]
         public RefaccionesSave Delete(RefaccionesSave request)
         {
+            var claims = User.Identity as System.Security.Claims.ClaimsIdentity;
+            request.UserId = int.Parse(claims.FindFirst("Id").Value);
             return _context.Refacciones.Delete(request);
         }
 
@@ -61,6 +65,8 @@ namespace GF.SistemaIntegralFransun.Web.Controllers
         [HttpPost]
         public RefaccionesSave Accept(RefaccionesSave request)
         {
+            var claims = User.Identity as System.Security.Claims.ClaimsIdentity;
+            request.UserId = int.Parse(claims.FindFirst("Id").Value);
             return _context.Refacciones.Accept(request);
         }
     }

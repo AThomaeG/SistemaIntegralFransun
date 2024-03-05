@@ -26,5 +26,6 @@ namespace GF.NombreDelProyecto.Data.Models.Cotizaciones
         public string? Sucursal { get; set; }
         public string? Unidad { get; set; }
         public string? status { get; set; }
+        public int? UserId { get; set; }
     }
 }

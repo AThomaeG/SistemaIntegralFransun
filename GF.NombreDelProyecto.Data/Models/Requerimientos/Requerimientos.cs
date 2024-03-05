@@ -122,7 +122,7 @@ namespace GF.NombreDelProyecto.Data.Models.Requerimientos
                         @FechaReq = request.FechaReq.ToString("yyyyMMdd") ?? null,
                         @Tipo = request.Tipo,
                         @AsesorID = request.IDAsesor,
-                        @UserId= 1 ,
+                        @UserId = request.UserId,
                         @Error = 0
                     };
                     Console.WriteLine("Insertando: " + query_values_insert.ToString()) ;
@@ -138,7 +138,7 @@ namespace GF.NombreDelProyecto.Data.Models.Requerimientos
                         @FechaReq = request.FechaReq.ToString("yyyyMMdd") ?? null,
                         @Tipo = request.Tipo,
                         @AsesorID = request.IDAsesor,
-                        @UserId = 1,
+                        @UserId = request.UserId,
                         @Error = 0
                     };
                    /* Console.WriteLine(query_values_update.ToString());*/

@@ -68,7 +68,7 @@ namespace GF.NombreDelProyecto.Data.Models.ActividadesRefaccionesServ
                         @quantity = request.quantity,
                         @unitPrice = request.unitPrice,
                         @notes = request.notes,
-                        @UserId = 1,
+                        @UserId = request.UserId,
                         @Error = 0
                     };
                     resultado = _connection.QueryFirstOrDefault<RefaccionesServActividades>(query_insert, query_values_insert, commandType: CommandType.StoredProcedure);
@@ -85,7 +85,7 @@ namespace GF.NombreDelProyecto.Data.Models.ActividadesRefaccionesServ
                         @quantity = request.quantity,
                         @unitPrice = request.unitPrice,
                         @notes = request.notes,
-                        @UserId = 1,
+                        @UserId = request.UserId,
                         @Error = 0
                     };
                     resultado = _connection.QueryFirstOrDefault<RefaccionesServActividades>(query_update, query_values_update, commandType: CommandType.StoredProcedure);
@@ -115,7 +115,7 @@ namespace GF.NombreDelProyecto.Data.Models.ActividadesRefaccionesServ
                     @Un_Id = request.Un_Id,
                     @Folio_Cot = request.Folio_Cot,
                     @Line_Num_Ref = request.Line_Num_Ref,
-                    @UserId = 1,
+                    @UserId = request.UserId,
                     @Error = 0
                 };
                 resultado = _connection.QueryFirstOrDefault<ActividadesRefaccionesServSave>(query_delete, query_values_delete, commandType: CommandType.StoredProcedure);
@@ -146,7 +146,7 @@ namespace GF.NombreDelProyecto.Data.Models.ActividadesRefaccionesServ
                     @Folio_Cot = request.Folio_Cot,
                     @Line_Num_Ref = request.Line_Num_Ref,
                     @aceptado = request.aceptado,
-                    @UserId = 1,
+                    @UserId = request.UserId,
                     @Error = 0
                 };
                 resultado = _connection.QueryFirstOrDefault<ActividadesRefaccionesServSave>(query_accept, query_values_accept, commandType: CommandType.StoredProcedure);

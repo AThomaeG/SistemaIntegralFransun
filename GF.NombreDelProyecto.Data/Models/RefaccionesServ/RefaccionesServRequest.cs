@@ -20,5 +20,6 @@ namespace GF.NombreDelProyecto.Data.Models.RefaccionesServ
         public int? Requiere_factura{ get; set; }
         public string? fecha { get; set; }
         public string? IDAsesor { get; set; }
+        public int? UserId { get; set; }
     }
 }

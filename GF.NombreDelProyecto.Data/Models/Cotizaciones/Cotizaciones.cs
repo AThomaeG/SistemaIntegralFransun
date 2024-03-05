@@ -87,7 +87,7 @@ namespace GF.NombreDelProyecto.Data.Models.Cotizaciones
                         @ReqTOT = 0,
                         @ReqFactura = request.Requiere_factura,
                         @Note = "",
-                        @UserId = 1,
+                        @UserId = request.UserId,
                         @AgentId = request.IDAsesor,
                         @Error = 0
                     };
@@ -111,7 +111,7 @@ namespace GF.NombreDelProyecto.Data.Models.Cotizaciones
                         @Depto = "",
                         @ReqFactura = request.Requiere_factura,
                         @Note = "",
-                        @UserId = 1,
+                        @UserId = request.UserId,
                         @AgentId = request.IDAsesor,
                         @Error = 0
                     };
@@ -467,7 +467,7 @@ namespace GF.NombreDelProyecto.Data.Models.Cotizaciones
                     @Un_Id = request.Un_id,
                     @folio_cot = request.folio_cot,
                     @statusnew = request.statusnew,
-                    @UserId = 1,
+                    @UserId = request.UserId,
                     @Error = 0
                 };
                 resultado = _connection.QueryFirstOrDefault<CotizacionesResponse>(query, query_values, commandType: CommandType.StoredProcedure);

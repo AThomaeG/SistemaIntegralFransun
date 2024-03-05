@@ -45,6 +45,8 @@ namespace GF.SistemaIntegralFransun.Web.Controllers
         [HttpPost]
         public PedidosRefacciones Save(RefaccionesPedSave request)
         {
+            var claims = User.Identity as System.Security.Claims.ClaimsIdentity;
+            request.UserId = int.Parse(claims.FindFirst("Id").Value);
             return _context.RefaccionesPed.Save(request);
         }
 
@@ -53,6 +55,8 @@ namespace GF.SistemaIntegralFransun.Web.Controllers
         [HttpPost]
         public PedidosRefacciones Delete(RefaccionesPedSave request)
         {
+            var claims = User.Identity as System.Security.Claims.ClaimsIdentity;
+            request.UserId = int.Parse(claims.FindFirst("Id").Value);
             return _context.RefaccionesPed.Delete(request);
         }
 

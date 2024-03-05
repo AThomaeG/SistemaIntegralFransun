@@ -83,8 +83,8 @@ namespace GF.NombreDelProyecto.Data.Models.RefaccionesReq
                         @Unidad = request.Unidad,
                         @PrecioU = request.precioU,
                         @Cubierto = 0,
-                       // @FechaCubierto = "",
-                        @UserId = 1,
+                        // @FechaCubierto = "",
+                        @UserId = request.UserId,
                         @Error = 0
                     };
                     resultado = _connection.QueryFirstOrDefault<RequerimientosRefacciones>(query_insert, query_values_insert, commandType: CommandType.StoredProcedure);
@@ -103,7 +103,7 @@ namespace GF.NombreDelProyecto.Data.Models.RefaccionesReq
                         @Cantidad = request.cantidad,
                         @Unidad = request.Unidad,
                         @PrecioU = request.precioU,
-                        @UserId = 1,
+                        @UserId = request.UserId,
                         @Error = 0
                     };
                     resultado = _connection.QueryFirstOrDefault<RequerimientosRefacciones>(query_update, query_values_update, commandType: CommandType.StoredProcedure);
@@ -135,7 +135,7 @@ namespace GF.NombreDelProyecto.Data.Models.RefaccionesReq
                     @Un_Id = request.un_id,
                     @ReqID = request.ReqID,
                     @lineNum = request.lineNum,
-                    @UserId = 1,
+                    @UserId = request.UserId,
                     @Error = 0
                 };
                // Console.WriteLine(query_values_delete.ToString());
@@ -157,35 +157,35 @@ namespace GF.NombreDelProyecto.Data.Models.RefaccionesReq
             return resultado;
         }
 
-       /* public RefaccionesReqSave Accept(RefaccionesReqSave request)
-        {
-            RefaccionesReqSave resultado = null;
-            try
-            {
-                string query_accept = "sp_servicios_actividad_refa_aceptado";
-                var query_values_accept = new
-                {
-                    @Un_Id = request.un_id,
-                    @Folio_Cot = request.Folio_COt,
-                    @line_num = request.line_num,
-                    @line_num_ref = request.line_num_ref,
-                    @aceptado = request.aceptado,
-                    @UserId = 1,
-                    @Error = 0
-                };
-                resultado = _connection.QueryFirstOrDefault<RefaccionesSave>(query_accept, query_values_accept, commandType: CommandType.StoredProcedure);
-            }
-            catch (Exception exception)
-            {
-                repository.Exception(_connection, exception);
-                throw exception;
-            }
-            finally
-            {
-                //_connection?.Dispose();
-            }
+        /* public RefaccionesReqSave Accept(RefaccionesReqSave request)
+         {
+             RefaccionesReqSave resultado = null;
+             try
+             {
+                 string query_accept = "sp_servicios_actividad_refa_aceptado";
+                 var query_values_accept = new
+                 {
+                     @Un_Id = request.un_id,
+                     @Folio_Cot = request.Folio_COt,
+                     @line_num = request.line_num,
+                     @line_num_ref = request.line_num_ref,
+                     @aceptado = request.aceptado,
+                     @UserId = request.UserId,
+                     @Error = 0
+                 };
+                 resultado = _connection.QueryFirstOrDefault<RefaccionesSave>(query_accept, query_values_accept, commandType: CommandType.StoredProcedure);
+             }
+             catch (Exception exception)
+             {
+                 repository.Exception(_connection, exception);
+                 throw exception;
+             }
+             finally
+             {
+                 //_connection?.Dispose();
+             }
 
-            return resultado;
-        }*/
+             return resultado;
+         }*/
     }
 }

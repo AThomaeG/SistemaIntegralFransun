@@ -66,7 +66,7 @@ namespace GF.NombreDelProyecto.Data.Models.Actividades
                         @unitPrice = request.unitPrice,
                         @discount = request.discount,
                         @notes = request.notes,
-                        @UserId = 1,
+                        @UserId = request.UserId,
                         @Error = 0
                     };
                     resultado = _connection.QueryFirstOrDefault<CotizacionesActividades>(query_insert, query_values_insert, commandType: CommandType.StoredProcedure);
@@ -84,7 +84,7 @@ namespace GF.NombreDelProyecto.Data.Models.Actividades
                         @unitPrice = request.unitPrice,
                         @discount = request.discount,
                         @notes = request.notes,
-                        @UserId = 1,
+                        @UserId = request.UserId,
                         @Error = 0
                     };
                     resultado = _connection.QueryFirstOrDefault<CotizacionesActividades>(query_update, query_values_update, commandType: CommandType.StoredProcedure);
@@ -114,7 +114,7 @@ namespace GF.NombreDelProyecto.Data.Models.Actividades
                     @Un_Id = request.Un_Id,
                     @Folio_Cot = request.Folio_Cot,
                     @Line_Num = request.Line_Num,
-                    @UserId = 1,
+                    @UserId = request.UserId,
                     @Error = 0
                 };
                 resultado = _connection.QueryFirstOrDefault<ActividadesSave>(query_delete, query_values_delete, commandType: CommandType.StoredProcedure);
@@ -145,7 +145,7 @@ namespace GF.NombreDelProyecto.Data.Models.Actividades
                     @Folio_Cot = request.Folio_Cot,
                     @Line_Num = request.Line_Num,
                     @aceptado = request.aceptado,
-                    @UserId = 1,
+                    @UserId = request.UserId,
                     @Error = 0
                 };
                 resultado = _connection.QueryFirstOrDefault<ActividadesSave>(query_accept, query_values_accept, commandType: CommandType.StoredProcedure);

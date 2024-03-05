@@ -66,7 +66,7 @@ namespace GF.NombreDelProyecto.Data.Models.Refacciones
                         @quantity = request.cantidad,
                         @unitPrice = request.precioxuni,
                         @notes = request.notas,
-                        @UserId = 1,
+                        @UserId = request.UserId,
                         @Error = 0
                     };
                     resultado = _connection.QueryFirstOrDefault<CotizacionesRefacciones>(query_insert, query_values_insert, commandType: CommandType.StoredProcedure);
@@ -84,7 +84,7 @@ namespace GF.NombreDelProyecto.Data.Models.Refacciones
                         @quantity = request.cantidad,
                         @unitPrice = request.precioxuni,
                         @notes = request.notas,
-                        @UserId = 1,
+                        @UserId = request.UserId,
                         @Error = 0
                     };
                     resultado = _connection.QueryFirstOrDefault<CotizacionesRefacciones>(query_update, query_values_update, commandType: CommandType.StoredProcedure);
@@ -115,7 +115,7 @@ namespace GF.NombreDelProyecto.Data.Models.Refacciones
                     @Folio_Cot = request.Folio_COt,
                     @line_num = request.line_num,
                     @line_num_ref = request.line_num_ref,
-                    @UserId = 1,
+                    @UserId = request.UserId,
                     @Error = 0
                 };
                 resultado = _connection.QueryFirstOrDefault<RefaccionesSave>(query_delete, query_values_delete, commandType: CommandType.StoredProcedure);
@@ -148,7 +148,7 @@ namespace GF.NombreDelProyecto.Data.Models.Refacciones
                     @line_num = request.line_num,
                     @line_num_ref = request.line_num_ref,
                     @aceptado = request.aceptado,
-                    @UserId = 1,
+                    @UserId = request.UserId,
                     @Error = 0
                 };
                 resultado = _connection.QueryFirstOrDefault<RefaccionesSave>(query_accept, query_values_accept, commandType: CommandType.StoredProcedure);

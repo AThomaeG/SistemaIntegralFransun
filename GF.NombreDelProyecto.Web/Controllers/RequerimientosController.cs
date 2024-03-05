@@ -50,7 +50,8 @@ namespace GF.SistemaIntegralFransun.Web.Controllers
         [HttpPost]
         public ResultadoResponse Save(RequerimientosRequest request)
         {
-            
+            var claims = User.Identity as System.Security.Claims.ClaimsIdentity;
+            request.UserId = int.Parse(claims.FindFirst("Id").Value);
             return _context.Requerimientos.Save(request);
         }
         

@@ -84,7 +84,7 @@ namespace GF.NombreDelProyecto.Data.Models.RefaccionesPed
                         @Cantidad = request.cantidad,
                         @Unidad = request.Unidad,
                         @PrecioU = request.precioU,
-                        @UserId = 1,
+                        @UserId = request.UserId,
                         @Error = 0
                     };
                     resultado = _connection.QueryFirstOrDefault<PedidosRefacciones>(query_insert, query_values_insert, commandType: CommandType.StoredProcedure);
@@ -106,7 +106,7 @@ namespace GF.NombreDelProyecto.Data.Models.RefaccionesPed
                         @Cantidad = request.cantidad,
                         @Unidad = request.Unidad,
                         @PrecioU = request.precioU,
-                        @UserId = 1,
+                        @UserId = request.UserId,
                         @Error = 0
                     };
                     resultado = _connection.QueryFirstOrDefault<PedidosRefacciones>(query_update, query_values_update, commandType: CommandType.StoredProcedure);
@@ -137,7 +137,7 @@ namespace GF.NombreDelProyecto.Data.Models.RefaccionesPed
                     @Un_Id = request.un_id,
                     @PedidoID = request.PedidoID,
                     @LineNum = request.lineNum,
-                    //@UserId = 1,
+                    //@UserId = request.UserId,
                     @Error = 0
                 };
                 resultado = _connection.QueryFirstOrDefault<PedidosRefacciones>(query_delete, query_values_delete, commandType: CommandType.StoredProcedure);

@@ -49,6 +49,8 @@ namespace GF.SistemaIntegralFransun.Web.Controllers
         [HttpPost]
         public ResultadoResponse Save(CotizacionesRequest request)
         {
+            var claims = User.Identity as System.Security.Claims.ClaimsIdentity;
+            request.UserId = int.Parse(claims.FindFirst("Id").Value);
             return _context.Cotizaciones.Save(request);
         }
         
@@ -65,6 +67,8 @@ namespace GF.SistemaIntegralFransun.Web.Controllers
         [HttpPost]
         public CotizacionesResponse SetEstatus(CotizacionesRequest request)
         {
+            var claims = User.Identity as System.Security.Claims.ClaimsIdentity;
+            request.UserId = int.Parse(claims.FindFirst("Id").Value);
             return _context.Cotizaciones.SetEstatus(request);
         }
 
@@ -75,6 +79,8 @@ namespace GF.SistemaIntegralFransun.Web.Controllers
             request.Un_id     = 2;
             request.folio_cot = id;
             request.statusnew = 6;
+            var claims = User.Identity as System.Security.Claims.ClaimsIdentity;
+            request.UserId = int.Parse(claims.FindFirst("Id").Value);
             _context.Cotizaciones.SetEstatus(request);
 
             return $"La Cotización con Folio {id} fué Aprobada exitosamente.";
@@ -87,6 +93,8 @@ namespace GF.SistemaIntegralFransun.Web.Controllers
             request.Un_id = 2;
             request.folio_cot = id;
             request.statusnew = 7;
+            var claims = User.Identity as System.Security.Claims.ClaimsIdentity;
+            request.UserId = int.Parse(claims.FindFirst("Id").Value);
             _context.Cotizaciones.SetEstatus(request);
 
             return $"La Cotización con Folio {id} fué puesta en Pausa exitosamente.";

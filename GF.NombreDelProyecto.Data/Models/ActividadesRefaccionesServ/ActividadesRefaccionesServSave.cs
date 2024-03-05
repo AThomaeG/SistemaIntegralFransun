@@ -27,5 +27,6 @@ namespace GF.NombreDelProyecto.Data.Models.ActividadesRefaccionesServ
         public decimal? monto_servx { get; set; }
         public decimal? monto_total { get; set; }
         public string? fcestatus_update { get; set; }
+        public int? UserId { get; set; }
     }
 }
