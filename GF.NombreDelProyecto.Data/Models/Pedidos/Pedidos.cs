@@ -105,6 +105,11 @@ namespace GF.NombreDelProyecto.Data.Models.Pedidos
             ResultadoResponse resultado = null;
             try
             {
+                string FechaPed = "";
+                if (request.FechaPed.ToString("yyyyMMdd") != "00010101") {
+                    FechaPed = request.FechaPed.ToString("yyyyMMdd");
+                }
+
                 if (request.PedidoID == null || (request.PedidoID==""))
                 {
                     string query_insert = "sp_Req_Ped_MST_inserta";
@@ -112,7 +117,7 @@ namespace GF.NombreDelProyecto.Data.Models.Pedidos
                     {
                         @Un_Id = 2,
                        // @SucursalID = request.SucursalID,
-                        @FechaPed = request.FechaPed.ToString("yyyyMMdd"),
+                        @FechaPed = FechaPed,
                         @Tipo = request.Tipo,
                         @ProveedorID = request.ProveedorId,
                         @UserId = request.UserId,
@@ -122,6 +127,12 @@ namespace GF.NombreDelProyecto.Data.Models.Pedidos
                 }
                 else
                 {
+                    string FechaColocacion = "";
+                    if (request.FechaColocacion.ToString("yyyyMMdd") != "00010101")
+                    {
+                        FechaColocacion = request.FechaColocacion.ToString("yyyyMMdd");
+                    }
+
                     string query_update = "sp_Req_Ped_MST_update";
                     var query_values_update = new
                     {
@@ -129,11 +140,11 @@ namespace GF.NombreDelProyecto.Data.Models.Pedidos
                         @PedidoID = request.PedidoID,
                        // @ReqID = request.ReqID,
                         //@SucursalID = request.SucursalID,
-                        @FechaPed = request.FechaPed.ToString("yyyyMMdd"),
+                        @FechaPed = FechaPed,
                         @Estado = request.Estado,
                         @Tipo = request.Tipo,
                         @Colocado = request.Colocado,
-                        @FechaColocacion = request.FechaColocacion.ToString("yyyyMMdd"),
+                        @FechaColocacion = FechaColocacion,
                         @MontoTotal = request.MontoTotal,
                         @ProveedorID = request.ProveedorId,
                         @UserId = request.UserId,

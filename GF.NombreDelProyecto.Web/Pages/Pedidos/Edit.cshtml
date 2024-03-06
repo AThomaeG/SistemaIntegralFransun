@@ -86,7 +86,7 @@
         aHTML.push('  <th scope="row" >' + i + '</th>');
         aHTML.push('  <td><a href="#" onclick="editRefaccionPed(' + i + ', ' + refaccion_ped.lineNum + ');">' + refaccion_ped.itemId + '</a></td>');
         aHTML.push('  <td>' + refaccion_ped.refaccion + '</td>');
-        aHTML.push('  <td>' + refaccion_ped.reqID + '</td>');
+        aHTML.push('  <td>' + refaccion_ped.reqId + '</td>');
         aHTML.push('  <td class="text-end" >' + formatNumber(refaccion_ped.cantidad, "#,##0") + '</td>');
         aHTML.push('  <td class="text-center" >' + refaccion_ped.unidad + '</td>');
         aHTML.push('  <td class="text-end" >' + formatNumber(refaccion_ped.precioU, "#,##0.00") + '</td>');
@@ -150,7 +150,7 @@
                 $('#modalRefaccionId').val(linenum)
                 $('#modalCodigoRefaccion').val(refaccion_ped.itemId);
                 $('#modalRefaccion').val(refaccion_ped.refaccion);
-                $('#modalReqID').val(refaccion_ped.reqID);
+                $('#modalReqID').val(refaccion_ped.reqId);
                 $('#modalCantidad').val(refaccion_ped.cantidad);
                 $('#modalUnidad').val(refaccion_ped.unidad);
                 $('#modalPrecioUnit').val(refaccion_ped.precioU);
