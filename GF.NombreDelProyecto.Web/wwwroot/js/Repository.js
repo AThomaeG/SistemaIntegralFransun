@@ -71,6 +71,7 @@ class Repository {
 		this._items = null;
 		this._pedidos = null;
 		this._reposicionab = null;
+		this._campanias = null;
 	}
 
 	get Login() {
@@ -181,6 +182,14 @@ class Repository {
 		}
 
 		return this._reposicionab;
+	}
+
+	get Campanias() {
+		if (!this._campanias) {
+			this._campanias = new CampaniasController(this.Url);
+		}
+
+		return this._campanias;
 	}
 }
 
@@ -395,6 +404,20 @@ class ReposicionABController {
 
 	UpdatePorPedir(request) {
 		return Requests('POST', this.Url + "/UpdatePorPedir", request);
+	}
+}
+
+class CampaniasController {
+	constructor(url = '') {
+		this.Url = url + 'Campanias';
+	}
+
+	GetCampanias(request) {
+		return Requests('POST', this.Url + "/GetCampanias", request);
+	}
+
+	SetEstatus(request) {
+		return Requests('POST', this.Url + "/SetEstatus", request);
 	}
 }
 
