@@ -1,12 +1,10 @@
 ﻿@page
 @using GF.NombreDelProyecto.Data.Models.Sucursales;
-@using GF.NombreDelProyecto.Data.Models.Estatus;
 @model GF.SistemaIntegralFransun.Web.Pages.Campanias.IndexModel
 @{
     ViewData["Title"] = "Campañas";
     var ControllerName = "Campanias";
     var sucursal = new Sucursales();
-    var estatus  = new Estatus();
 }
 
 @section Actions {
@@ -118,10 +116,10 @@
                                 </thead>
                                 <tbody class="border-0" v-for="item in filteredItems">
                                     <tr class="border-0" v-on:click="onRowClicked(item)" style="cursor:pointer">
-                                        <td class="align-middle" scope="row">{{item.foliocampania}}</td>
+                                        <td class="align-middle" scope="row">{{item.folio}}</td>
                                         <td class="align-middle">{{item.campania}}</td>
-                                        <td class="align-middle" style="text-align: right;">{{item.scantidad}}</td>
-                                        <td class="text-center align-middle" scope="row">{{item.creationUserId}}</td>
+                                        <td class="align-middle" style="text-align: right;">{{item.stotalRef}}</td>
+                                        <td class="text-center align-middle" scope="row">{{item.creadaPor}}</td>
                                         <td class="text-center align-middle">{{item.estatus}}</td>
                                         <td class="text-center align-middle" scope="row">
                                             &nbsp;
@@ -143,17 +141,17 @@
     {
     <script>
         var json_sucursales = @Json.Serialize(sucursal.GetListado());
-        var json_estatus = @Json.Serialize(estatus.GetListado());
 
         const repository = new Repository();
 
         function getNombreEstatus(id_status) {
-            for (let i in json_estatus) {
-                if (id_status == json_estatus[i].status) {
-                    return json_estatus[i].descripcion;
-                }
+            if (id_status == 0) {
+                return 'Inactiva';
+            } else if (id_status == 1) {
+                return 'Activa';
+            } else {
+                return 'Estatus no encontrado';
             }
-            return 'Estatus no encontrado';
         }
 
         function getNombreSucursal(id_sucursal) {
@@ -180,13 +178,10 @@
 
                 let statusOptions = [];
                 statusOptions.push(
-                    { id: 0, name: 'Todos' },
+                    { id: -1, name: 'Todas' },
+                    { id:  0, name: 'Inactiva' },
+                    { id:  1, name: 'Activa' },
                 );
-                for (let i in json_estatus) {
-                    statusOptions.push(
-                        { id: json_estatus[i].status, name: json_estatus[i].descripcion },
-                    );
-                }
                 return {
                     cards: [
                     ],
@@ -194,7 +189,7 @@
                         searchText: null,
                         from: '@(DateTime.Now.Year)-01-01',
                         to: '@(DateTime.Now.Year)-12-31',
-                        selectedStatusOptionId: 0,
+                        selectedStatusOptionId: -1,
                         statusOptions: statusOptions,
                         selectedSucursalOptionId: 0,
                         sucursalOptions: sucursalOptions
@@ -232,7 +227,7 @@
                     }
 
                     const option = this.filter.selectedStatusOptionId;
-                    if (option !== 0) {
+                    if (option !== -1) {
                         result = result.filter(e => [option].includes(e.id_estatus));
                     }
 
@@ -254,7 +249,7 @@
             },
             methods: {
                 onRowClicked(row) {
-                    window.location.href = '@Url.Action("Edit", "Campanias")/' + row.foliocampania;
+                    window.location.href = '@Url.Action("Edit", "Campanias")/' + row.folio;
                 },
                 /*
                 authorizeCotizacion(row) {
@@ -279,11 +274,10 @@
                 */
                 HandleSetEstatusResponse(response) {
                     enableWindow();
-                    if (response.foliocampania) {
+                    if (response.folio) {
                         for (let index in this.items) {
-                            if (this.items[index].foliocampania == response.foliocampania) {
-                                this.items[index].activo  = response.activo;
-                                this.items[index].estatus = getNombreEstatus(response.activo);
+                            if (this.items[index].folio == response.folio) {
+                                this.items[index].estatus = getNombreEstatus(response.id_status);
                                 break;
                             }
                         }
@@ -324,8 +318,7 @@
                             if (reg.date) {
                                 reg.date = new Date(reg.date);
                             }
-                            reg.scantidad = formatNumber(reg.cantidad, "#,##0");
-                            reg.estatus = getNombreEstatus(reg.activo);
+                            reg.stotalRef = formatNumber(reg.totalRef, "#,##0");
                         }
 
                         this.items  = regs;
