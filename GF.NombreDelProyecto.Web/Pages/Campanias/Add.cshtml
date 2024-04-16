@@ -1,0 +1,336 @@
+﻿@page
+@using GF.NombreDelProyecto.Data.Models.Sucursales;
+@model GF.SistemaIntegralFransun.Web.Pages.Campanias.AddModel
+@{
+    ViewData["Title"] = "Campañas";
+    var claims = User.Identity as System.Security.Claims.ClaimsIdentity;
+    var ControllerName = "Campanias";
+
+    var sucursal = new Sucursales();
+    var sucursales = new SelectList(sucursal.GetListado(), "id_sucursal", "sucursal");
+}
+<script>
+    var ControllerName = '@ControllerName';
+    var fieldForms = ['IDSucursal', 'Estatus', 'Nombre'];
+    var labelForms = ['Sucursal', 'Estatus', 'Nombre de la Campaña'];
+
+    function OnStart() {
+    }
+</script>
+@section Actions {
+    <div id="actions_bar" class="container">
+        <div class="row">
+            <div class="col-4">
+                <div class="h-100 ps-1 d-flex align-items-center">
+                    <nav>
+                        <ol class="breadcrumb m-0">
+                            <li class="breadcrumb-item">Configuración</li>
+                            <li class="breadcrumb-item" aria-current="page" title="Ir al Listado" onclick='document.location.href="@Url.Action("Index", "Campanias")"'>Campañas</li>
+                            <li class="breadcrumb-item active">Alta</li>
+                        </ol>
+                    </nav>
+                </div>
+            </div>
+            <div class="col-8">
+                <div class="d-flex justify-content-end align-items-center gap-3 p-2">
+                    <button title="Guardar campaña" onclick="gotoSave();" name="AgregarCampaña" class="btn btn-nav-option" type="button">
+                        <svg class="bi" xmlns="http://www.w3.org/2000/svg" fill="currentColor" aria-hidden="true" focusable="false" role="image" viewBox="0 0 16 16" style="width: 16px;">
+                            <path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0zM8.5 4.5a.5.5 0 0 0-1 0v3h-3a.5.5 0 0 0 0 1h3v3a.5.5 0 0 0 1 0v-3h3a.5.5 0 0 0 0-1h-3v-3z"></path>
+                        </svg>
+                        <span class="d-none d-lg-inline-block ms-2">Guardar Campaña</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+<script src="~/lib/vue/vue.global.prod.js"></script>
+<style>
+    #detalle, #actividades, #seguimiento, #resumen {
+        border-left: 1px solid #dee2e6;
+        border-right: 1px solid #dee2e6;
+        border-bottom: 1px solid #dee2e6;
+        padding: 1.5rem;
+        margin-right: 0;
+        margin-left: 0;
+        border-width: 1px;
+        border-bottom-left-radius: .25rem;
+        border-bottom-right-radius: .25rem;
+        font-size: 14px;
+    }
+
+    .btnBuscar {
+        padding: 3px 12px 3px 12px;
+        border-bottom-left-radius: 0px;
+        border-top-left-radius: 0px;
+    }
+
+    .labelH5 {
+        color: gray;
+    }
+
+    .hrH5 {
+        margin: 5px 0px 10px;
+    }
+
+    .input_readonly {
+        background-color: transparent !important;
+        border: none;
+        border-bottom: 1px solid silver;
+        border-radius: 0px;
+    }
+
+    .lbl_readonly {
+        margin-top: 4px;
+    }
+
+    .row_margin {
+        margin-bottom: 10px;
+    }
+
+    .lbl_costos_monto {
+        font-size: 13px;
+    }
+
+    .lbl_costos_desc {
+        padding-left: 10px;
+        font-size: 13px;
+    }
+
+    .text-right {
+        text-align: right;
+    }
+
+    .row_costo_total {
+        font-weight: bold;
+    }
+
+    .lbl_actividades {
+        font-weight: bold;
+    }
+
+    .table_actividades {
+        font-size: 13px;
+    }
+
+    .onoffswitch {
+        position: relative;
+        width: 45px;
+        -webkit-user-select: none;
+        -moz-user-select: none;
+        -ms-user-select: none;
+        display: inline-block;
+    }
+
+    .onoffswitch-checkbox {
+        display: none;
+    }
+
+    .onoffswitch-label {
+        display: block;
+        overflow: hidden;
+        cursor: pointer;
+        height: 26px;
+        padding: 0;
+        line-height: 26px;
+        border: 2px solid #E3E3E3;
+        border-radius: 26px !important;
+        background-color: #E0E0E0;
+        transition: background-color 0.3s ease-in;
+    }
+
+    .onoffswitch-label:before {
+        content: "";
+        display: block;
+        width: 26px;
+        margin: 0px;
+        background: #FFFFFF;
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        right: 22px;
+        border: 2px solid #E3E3E3;
+        border-radius: 26px !important;
+        transition: all 0.3s ease-in 0s;
+    }
+
+    .onoffswitch-checkbox:checked + .onoffswitch-label {
+        background-color: #2196F3;
+    }
+
+    .onoffswitch-checkbox:checked + .onoffswitch-label, .onoffswitch-checkbox:checked + .onoffswitch-label:before {
+        border-color: #2196F3;
+    }
+
+    .onoffswitch-checkbox:checked + .onoffswitch-label:before {
+        right: 0px;
+    }
+
+    table.table_actividades tbody > tr > th, table.table_actividades tbody > tr > td {
+        line-height: 26px;
+    }
+</style>
+<main v-cloak id="app" class="my-4">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-8">
+                <ul class="nav nav-tabs" id="tabGeneral" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="detalle-tab" data-bs-toggle="tab" data-bs-target="#detalle" type="button" role="tab" aria-controls="detalle" aria-selected="true">Detalles</button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link disabled" id="actividades-tab" data-bs-toggle="tab" data-bs-target="#actividades" type="button" role="tab" aria-controls="actividades" aria-selected="false" disabled>Refacciones</button>
+                    </li>
+                </ul>
+                <div class="tab-content" id="tabGeneralContent">
+                    <div class="tab-pane fade show active" id="detalle" role="tabpanel" aria-labelledby="detalle-tab" style="min-height: 300px;">
+                        <div class="bd-example">
+                            <div class="row">
+                                <div class="form-group col-md-4">
+                                    <label for="Folio">Folio</label>
+                                    <input type="text" class="form-control form-control-sm" id="Folio" placeholder="Folio" readonly>
+                                </div>
+
+                                <div class="form-group col-md-4">
+                                    <label for="Departamento">Sucursal *</label>
+                                    @Html.DropDownListFor(model => model.IDSucursal, (SelectList)sucursales, "Seleccione una sucursal", new { @class = "form-select form-select-sm", required = "required" })
+                                </div>
+
+                                <div class="form-group col-md-4">
+                                    <label for="Estatus">Estatus *</label>
+                                    <select class="form-select form-select-sm" id="Estatus" name="Estatus" required="required">
+                                        <option value="1">Activo</option>
+                                        <option value="0">Inactivo</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <br>
+
+                        <div class="row">
+                            <div class="form-group col-md-12">
+                                <label for="Nombre">Nombre de la Campaña:</label>
+                                <input type="text" class="form-control form-control-sm" id="Nombre" placeholder="Nombre de la Campaña" required="required">
+                            </div>
+                        </div>
+
+                        <br>
+
+                    </div>
+
+                    <div class="tab-pane fade" id="actividades" role="tabpanel" aria-labelledby="actividades-tab">
+
+                        <div class="bd-example">
+
+                            <div class="row">
+                                <div class="form-group col-md-4" style="padding-left: 0px;">
+                                    <label class="lbl_readonly lbl_actividades">Actividades a realizar</label>
+                                </div>
+                                <div class="form-group col-md-8 text-end">
+                                    <button type="button" class="btn btn-outline-dark btn-sm" style="font-size: 13px;">
+                                        Agregar
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-plus-circle" viewBox="0 0 16 16">
+                                            <path d="M8 15A7 7 0 1 1 8 1a7 7 0 0 1 0 14m0 1A8 8 0 1 0 8 0a8 8 0 0 0 0 16" />
+                                            <path d="M8 4a.5.5 0 0 1 .5.5v3h3a.5.5 0 0 1 0 1h-3v3a.5.5 0 0 1-1 0v-3h-3a.5.5 0 0 1 0-1h3v-3A.5.5 0 0 1 8 4" />
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="row">
+                                <table class="table table-sm table-hover table_actividades">
+                                    <thead>
+                                        <tr>
+                                            <th scope="col">Línea</th>
+                                            <th scope="col">Código</th>
+                                            <th scope="col">Refacción</th>
+                                            <th scope="col" class="text-end">Cantidad</th>
+                                            <th scope="col" class="text-center">Unidad</th>
+                                            <th scope="col" class="text-end">Precio Unit</th>
+                                            <th scope="col" class="text-end">Descuento</th>
+                                            <th scope="col" class="text-end">Total Línea</th>
+                                            <th scope="col" class="text-center">Aceptado</th>
+                                            <th scope="col" class="text-center">Acciones</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <br>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <ul class="nav nav-tabs" id="tabResumen" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active" id="resumen-tab" data-bs-toggle="tab" data-bs-target="#resumen" type="button" role="tab" aria-controls="resumen" aria-selected="true">Resumen y referencias</button>
+                    </li>
+                </ul>
+
+                <div class="tab-content" id="tabResumenContent">
+                    <div class="tab-pane fade show active" id="resumen" role="tabpanel" aria-labelledby="resumen-tab">
+                        <div class="bd-example">
+
+                            <div class="row row_margin">
+                                <div class="form-group col-md-5">
+                                    <label for="Folio_resumen" class="lbl_readonly">Folio</label>
+                                </div>
+                                <div class="form-group col-md-7">
+                                    <input type="text" class="form-control form-control-sm input_readonly" id="Folio_resumen" placeholder="Folio" readonly>
+                                </div>
+                            </div>
+
+                            <br>
+
+                            <div class="row row_margin">
+                                <div class="form-group col-md-5">
+                                    <label for="Creada_Por_resumen" class="lbl_readonly">Creada Por</label>
+                                </div>
+                                <div class="form-group col-md-7">
+                                    <input type="text" class="form-control form-control-sm input_readonly" id="Creada_Por_resumen" placeholder="Creada Por" readonly>
+                                </div>
+                            </div>
+
+                            <div class="row row_margin">
+                                <div class="form-group col-md-5">
+                                    <label for="Fecha_Creacion_resumen" class="lbl_readonly">Fecha Creación</label>
+                                </div>
+                                <div class="form-group col-md-7">
+                                    <input type="text" class="form-control form-control-sm input_readonly" id="Fecha_Creacion_resumen" placeholder="Fecha Creación" readonly>
+                                </div>
+                            </div>
+
+                            <br>
+
+                            <div class="row row_margin">
+                                <div class="form-group col-md-5">
+                                    <label for="Modificada_Por_resumen" class="lbl_readonly">Modificada Por</label>
+                                </div>
+                                <div class="form-group col-md-7">
+                                    <input type="text" class="form-control form-control-sm input_readonly" id="Modificada_Por_resumen" placeholder="Modificada Por" readonly>
+                                </div>
+                            </div>
+
+                            <div class="row row_margin">
+                                <div class="form-group col-md-5">
+                                    <label for="Fecha_Modificacion_resumen" class="lbl_readonly">Fecha Modificación</label>
+                                </div>
+                                <div class="form-group col-md-7">
+                                    <input type="text" class="form-control form-control-sm input_readonly" id="Fecha_Modificacion_resumen" placeholder="Fecha Modificación" readonly>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>

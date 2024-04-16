@@ -57,37 +57,24 @@ namespace GF.NombreDelProyecto.Data.Models.Campanias
         public ResultadoResponse Save(CampaniasRequest request)
         {
             ResultadoResponse resultado = null;
-            /*
             try
             {
-                if (request.folio_cot == null || request.folio_cot <= 0)
+                if (request.Folio == null || request.Folio <= 0)
                 {
-                    string query_insert = "sp_servicios_inserta";
+                    string query_insert = "sp_campanias_inserta";
                     var query_values_insert = new
                     {
                         @Un_Id = 2,
                         @IDSucursal = request.IDSucursal,
-                        @Tipo_Item = "S",
-                        @Tipo_Serv_COt = request.Tipo_Serv_COt,
-                        @IDCliente = request.Codigo,
-                        @id_unidad = request.CodigoUnidad,
-                        @Unidad_nombre = request.Unidad_nombre,
-                        @Unidad_noeconomico = request.Unidad_noeconomico,
-                        @Unidad_vin = request.Unidad_vin,
-                        @Status_COt = 1,
-                        @Depto = "",
-                        @OT_Ref = "",
-                        @ReqTOT = 0,
-                        @ReqFactura = request.Requiere_factura,
-                        @Note = "",
+                        @campania = request.Nombre,
                         @UserId = request.UserId,
-                        @AgentId = request.IDAsesor,
                         @Error = 0
                     };
                     resultado = _connection.QueryFirstOrDefault<ResultadoResponse>(query_insert, query_values_insert, commandType: CommandType.StoredProcedure);
                 }
                 else
                 {
+                    /*
                     string query_update = "sp_servicios_update";
                     var query_values_update = new
                     {
@@ -109,6 +96,7 @@ namespace GF.NombreDelProyecto.Data.Models.Campanias
                         @Error = 0
                     };
                     resultado = _connection.QueryFirstOrDefault<ResultadoResponse>(query_update, query_values_update, commandType: CommandType.StoredProcedure);
+                    */
                 }
             }
             catch (Exception exception)
@@ -120,7 +108,6 @@ namespace GF.NombreDelProyecto.Data.Models.Campanias
             {
                 //_connection?.Dispose();
             }
-            */
 
             return resultado;
         }
