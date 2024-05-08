@@ -198,7 +198,8 @@
             let delete_request = {
                 controller: 'CampaniasRefacciones',
                 Un_Id: Un_id,
-                Folio_Cot: Nofolio,
+                IDSucursal: $('#IDSucursal').val(),
+                Folio: Nofolio,
                 line_num: line_num,
             };
             gotoDelete(delete_request, HandleDeleteRefaccionResponse);

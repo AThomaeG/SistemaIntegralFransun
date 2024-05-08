@@ -111,7 +111,8 @@ namespace GF.NombreDelProyecto.Data.Models.CampaniasRefacciones
                 var query_values_delete = new
                 {
                     @Un_Id = request.Un_Id,
-                    @Folio = request.Folio,
+                    @IDSucursal = request.IDSucursal,
+                    @idFolio = request.Folio,
                     @line_num = request.line_num,
                     @UserId = request.UserId,
                     @Error = 0
