@@ -18,6 +18,7 @@ namespace GF.NombreDelProyecto.Data.Repositories
     using GF.NombreDelProyecto.Data.Models.TipoServs;
     using GF.NombreDelProyecto.Data.Models.Unidades;
     using GF.NombreDelProyecto.Data.Models.Campanias;
+    using GF.NombreDelProyecto.Data.Models.CampaniasRefacciones;
   
 
     public class DapperContext : IDisposable
@@ -91,6 +92,13 @@ namespace GF.NombreDelProyecto.Data.Repositories
         public ActividadesRefaccionesServ ActividadesRefaccionesServ
         {
             get { return _ActividadesrefaccionesServ ??= new ActividadesRefaccionesServ(Connection); }
+        }
+
+        // CampaniasRefacciones
+        private CampaniasRefacciones _CampaniasRefacciones;
+        public CampaniasRefacciones CampaniasRefacciones
+        {
+            get { return _CampaniasRefacciones ??= new CampaniasRefacciones(Connection); }
         }
 
         // Requerimientos

@@ -108,6 +108,7 @@
                                     <tr>
                                         <th class="text-muted text-center" scope="col">Folio</th>
                                         <th class="text-muted text-center" scope="col">Campaña</th>
+                                        <th class="text-muted text-center" scope="col">Sucursal</th>
                                         <th class="text-muted" scope="col" style="text-align: right;">Cantidad</th>
                                         <th class="text-muted text-center" scope="col">Creada Por</th>
                                         <th class="text-muted text-center" scope="col">Estatus</th>
@@ -118,6 +119,7 @@
                                     <tr class="border-0" v-on:click="onRowClicked(item)" style="cursor:pointer">
                                         <td class="align-middle" scope="row">{{item.folio}}</td>
                                         <td class="align-middle">{{item.campania}}</td>
+                                        <td class="align-middle">{{item.sucursal}}</td>
                                         <td class="align-middle" style="text-align: right;">{{item.stotalRef}}</td>
                                         <td class="text-center align-middle" scope="row">{{item.creadaPor}}</td>
                                         <td class="text-center align-middle">{{item.estatus}}</td>
@@ -223,7 +225,7 @@
                     const optionSucursal = this.filter.selectedSucursalOptionId;
                     let result = this.items;
                     if (optionSucursal !== 0) {
-                        result = this.items.filter(e => [optionSucursal].includes(e.id_sucursal));
+                        result = this.items.filter(e => [optionSucursal].includes(e.idSucursal));
                     }
 
                     const option = this.filter.selectedStatusOptionId;
@@ -318,6 +320,7 @@
                             if (reg.date) {
                                 reg.date = new Date(reg.date);
                             }
+                            reg.sucursal = getNombreSucursal(reg.idSucursal);
                             reg.stotalRef = formatNumber(reg.totalRef, "#,##0");
                         }
 

@@ -59,7 +59,7 @@ namespace GF.NombreDelProyecto.Data.Models.Campanias
             ResultadoResponse resultado = null;
             try
             {
-                if (request.Folio == null || request.Folio <= 0)
+                if (request.folio_campania == null || request.folio_campania <= 0)
                 {
                     string query_insert = "sp_campanias_inserta";
                     var query_values_insert = new
@@ -74,29 +74,17 @@ namespace GF.NombreDelProyecto.Data.Models.Campanias
                 }
                 else
                 {
-                    /*
-                    string query_update = "sp_servicios_update";
+                    string query_update = "sp_campanias_update";
                     var query_values_update = new
                     {
-                        @Un_Id = request.Un_id,
-                        @folio_cot = request.folio_cot,
+                        @Un_Id = 2,
                         @IDSucursal = request.IDSucursal,
-                        @Tipo_Item = "S",
-                        @Tipo_Serv_COt = request.Tipo_Serv_COt,
-                        @IDCliente = request.Codigo,
-                        @id_unidad = request.CodigoUnidad,
-                        @Unidad_nombre = request.Unidad_nombre,
-                        @Unidad_noeconomico = request.Unidad_noeconomico,
-                        @Unidad_vin = request.Unidad_vin,
-                        @Depto = "",
-                        @ReqFactura = request.Requiere_factura,
-                        @Note = "",
+                        @idcampania = request.folio_campania,
+                        @campania = request.Nombre,
                         @UserId = request.UserId,
-                        @AgentId = request.IDAsesor,
                         @Error = 0
                     };
                     resultado = _connection.QueryFirstOrDefault<ResultadoResponse>(query_update, query_values_update, commandType: CommandType.StoredProcedure);
-                    */
                 }
             }
             catch (Exception exception)
@@ -119,7 +107,7 @@ namespace GF.NombreDelProyecto.Data.Models.Campanias
 
             try
             {
-                string query = "EXEC sp_servicios_obtiene " + Un_id + ", " + Nofolio;
+                string query = "EXEC sp_campanias_obtiene " + Un_id + ", " + Nofolio;
                 cotizacion = _connection.Query<CampaniasGet>(query).First();
             }
             catch (Exception exception)
@@ -132,6 +120,28 @@ namespace GF.NombreDelProyecto.Data.Models.Campanias
             }
 
             return cotizacion;
+        }
+
+        public CampaniasActividades[] GetActividades(int? Un_id, int? Nofolio)
+        {
+            SqlConnection _connection = this.GetConnection();
+            CampaniasActividades[] actividades = null;
+
+            try
+            {
+                string query = "EXEC sp_campanias_refaccion_listado " + Un_id + ", " + Nofolio;
+                actividades = _connection.Query<CampaniasActividades>(query).ToArray();
+            }
+            catch (Exception exception)
+            {
+                throw exception;
+            }
+            finally
+            {
+                //_connection?.Dispose();
+            }
+
+            return actividades;
         }
 
         public CampaniasResponse SetEstatus(CampaniasRequest request)

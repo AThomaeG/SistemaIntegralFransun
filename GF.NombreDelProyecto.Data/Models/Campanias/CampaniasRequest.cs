@@ -12,6 +12,7 @@ namespace GF.NombreDelProyecto.Data.Models.Campanias
         public string? id_sucursal { get; set; }
         public string? IDSucursal { get; set; }
         public string? sucursal { get; set; }
+        public int? folio_campania { get; set; }
         public string? foliocampania { get; set; }
         public int? Folio { get; set; }
         public string? campania { get; set; }
