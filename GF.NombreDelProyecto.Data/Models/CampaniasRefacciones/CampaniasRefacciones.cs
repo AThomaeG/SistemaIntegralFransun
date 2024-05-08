@@ -10,6 +10,7 @@ namespace GF.NombreDelProyecto.Data.Models.CampaniasRefacciones
     using Microsoft.Data.SqlClient;
     using System.Data;
     using System.Net;
+    using GF.NombreDelProyecto.Data.Models.Campanias;
 
     public class CampaniasRefacciones
     {
@@ -51,9 +52,9 @@ namespace GF.NombreDelProyecto.Data.Models.CampaniasRefacciones
             return acciones;
         }
 
-        public CampaniasRefacciones Save(CampaniasRefaccionesSave request)
+        public CampaniasActividades Save(CampaniasRefaccionesSave request)
         {
-            CampaniasRefacciones resultado = null;
+            CampaniasActividades resultado = null;
             try
             {
                 if (request.line_num == 0)
@@ -69,7 +70,7 @@ namespace GF.NombreDelProyecto.Data.Models.CampaniasRefacciones
                         @UserId = request.UserId,
                         @Error = 0
                     };
-                    resultado = _connection.QueryFirstOrDefault<CampaniasRefacciones>(query_insert, query_values_insert, commandType: CommandType.StoredProcedure);
+                    resultado = _connection.QueryFirstOrDefault<CampaniasActividades>(query_insert, query_values_insert, commandType: CommandType.StoredProcedure);
                 }
                 else
                 {
@@ -77,16 +78,15 @@ namespace GF.NombreDelProyecto.Data.Models.CampaniasRefacciones
                     var query_values_update = new
                     {
                         @Un_Id = request.Un_Id,
-                        @Folio = request.Folio,
-                        line_num = request.line_num,
+                        @IDSucursal = request.IDSucursal,
+                        @idFolio = request.Folio,
+                        @line_num = request.line_num,
                         @Item_id = request.Item_id,
-                        @quantity = request.quantity,
-                        @unitPrice = request.unitPrice,
-                        @notes = request.notes,
+                        @Disponible = request.quantity,
                         @UserId = request.UserId,
                         @Error = 0
                     };
-                    resultado = _connection.QueryFirstOrDefault<CampaniasRefacciones>(query_update, query_values_update, commandType: CommandType.StoredProcedure);
+                    resultado = _connection.QueryFirstOrDefault<CampaniasActividades>(query_update, query_values_update, commandType: CommandType.StoredProcedure);
                 }
             }
             catch (Exception exception)

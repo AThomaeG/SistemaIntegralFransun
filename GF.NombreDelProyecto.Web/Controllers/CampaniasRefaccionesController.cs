@@ -8,6 +8,7 @@ namespace GF.SistemaIntegralFransun.Web.Controllers
     using GF.NombreDelProyecto.Data.Models.CampaniasRefacciones;
     using Microsoft.AspNetCore.Mvc.Rendering;
     using GF.NombreDelProyecto.Data.Models.TipoServs;
+    using GF.NombreDelProyecto.Data.Models.Campanias;
 
     public class CampaniasRefaccionesController : ControllerBase
     {
@@ -42,7 +43,7 @@ namespace GF.SistemaIntegralFransun.Web.Controllers
         [Route("api/CampaniasRefacciones/Save")]
         [HttpGet]
         [HttpPost]
-        public CampaniasRefacciones Save(CampaniasRefaccionesSave request)
+        public CampaniasActividades Save(CampaniasRefaccionesSave request)
         {
             var claims = User.Identity as System.Security.Claims.ClaimsIdentity;
             request.UserId = int.Parse(claims.FindFirst("Id").Value);
