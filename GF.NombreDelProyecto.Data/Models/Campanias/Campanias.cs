@@ -147,51 +147,20 @@ namespace GF.NombreDelProyecto.Data.Models.Campanias
         public CampaniasResponse SetEstatus(CampaniasRequest request)
         {
             CampaniasResponse resultado = null;
-            /*
             try
             {
-                string query = "sp_servicios_estatus";
+                string query = "sp_campanias_estatus";
                 var query_values = new
                 {
                     @Un_Id = request.Un_id,
-                    @folio_cot = request.folio_cot,
-                    @statusnew = request.statusnew,
+                    @IDSucursal = request.IDSucursal,
+                    @folio = request.Folio,
+                    @causa = request.causa,
                     @UserId = request.UserId,
                     @Error = 0
                 };
                 resultado = _connection.QueryFirstOrDefault<CampaniasResponse>(query, query_values, commandType: CommandType.StoredProcedure);
-                resultado.nofolio = request.folio_cot;
-                resultado.statusnew = request.statusnew;
-                if (resultado.statusnew == 5)
-                {
-                    // mandar correo de autorizacion
-                    try
-                    {
-                        string email = "ivangiancarlo@hotmail.com;alberto.thomae@hotmail.com";
-                        int? folio_cot = request.folio_cot;
-                        string operation = "Prueba";
-                        EmailUtilities.SendEmail(_connection, new EmailInfo()
-                        {
-                            EmailAddress = email,
-                            Cotizacion = folio_cot,
-                            Subject = $"Sistema Integral Fransun - {operation}",
-                            Notas = "",
-                            Titulo = operation,
-                            Asesor = request.IDAsesor ?? "-",
-                            Cliente = request.Cliente ?? "-",
-                            Estado = request.status ?? "-",
-                            Sucursal = request.Sucursal ?? "-",
-                            Unidad = request.Unidad ?? "-",
-                            Descripcion = operation,
-                            LinkPortalApprove = $"{request.href}/Approve/{folio_cot}",
-                            LinkPortalPause = $"{request.href}/Pause/{folio_cot}",
-                        });
-                    }
-                    catch (Exception)
-                    {
-                        throw;
-                    }
-                }
+                resultado.no_folio = request.Folio;
             }
             catch (Exception exception)
             {
@@ -202,7 +171,6 @@ namespace GF.NombreDelProyecto.Data.Models.Campanias
             {
                 //_connection?.Dispose();
             }
-            */
 
             return resultado;
         }

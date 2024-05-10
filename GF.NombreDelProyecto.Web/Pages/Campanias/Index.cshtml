@@ -34,6 +34,60 @@
     </div>
 }
 <script src="~/lib/vue/vue.global.prod.js"></script>
+<style>
+    .onoffswitch {
+        position: relative;
+        width: 45px;
+        -webkit-user-select: none;
+        -moz-user-select: none;
+        -ms-user-select: none;
+        display: inline-block;
+    }
+
+    .onoffswitch-checkbox {
+        display: none;
+    }
+
+    .onoffswitch-label {
+        display: block;
+        overflow: hidden;
+        cursor: pointer;
+        height: 26px;
+        padding: 0;
+        line-height: 26px;
+        border: 2px solid #E3E3E3;
+        border-radius: 26px !important;
+        background-color: #E0E0E0;
+        transition: background-color 0.3s ease-in;
+    }
+
+    .onoffswitch-label:before {
+        content: "";
+        display: block;
+        width: 26px;
+        margin: 0px;
+        background: #FFFFFF;
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        right: 22px;
+        border: 2px solid #E3E3E3;
+        border-radius: 26px !important;
+        transition: all 0.3s ease-in 0s;
+    }
+
+    .onoffswitch-checkbox:checked + .onoffswitch-label {
+        background-color: #2196F3;
+    }
+
+    .onoffswitch-checkbox:checked + .onoffswitch-label, .onoffswitch-checkbox:checked + .onoffswitch-label:before {
+        border-color: #2196F3;
+    }
+
+    .onoffswitch-checkbox:checked + .onoffswitch-label:before {
+        right: 0px;
+    }
+</style>
 <main v-cloak id="app" class="my-4">
     <section class="container-fluid">
         <div class="row g-3 mb-4" v-if="cardsVisible" style="display: none;">
@@ -124,7 +178,14 @@
                                         <td class="text-center align-middle" scope="row">{{item.creadaPor}}</td>
                                         <td class="text-center align-middle">{{item.estatus}}</td>
                                         <td class="text-center align-middle" scope="row">
-                                            &nbsp;
+                                            <div class="onoffswitch" >
+                                                <input type="hidden" :name="'campania_'+item.folio" value="0">
+                                                <input type="checkbox" class="onoffswitch-checkbox" :id="'campania_'+item.folio"
+                                                       :name="'campania_'+item.folio" value="1"
+                                                       v-on:change="changeStatus(item)" v-bind:disabled="item.id_estatus === 0" v-on:click.stop
+                                                       v-bind:checked="item.id_estatus === 1">
+                                                <label :id="'label_campania_'+item.folio" class="onoffswitch-label" :for="'campania_'+item.folio" v-on:click.stop> </label>
+                                            </div>
                                         </td>
                                     </tr>
                                 </tbody>
@@ -138,6 +199,35 @@
             </div>
         </div>
     </section>
+    <!-- Button trigger modal -->
+    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#causaModal" id="btnCausaModal" style="display: none;">
+        Causa
+    </button>
+    <!-- Modal -->
+    <div class="modal fade" id="causaModal" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false" aria-labelledby="causaModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="causaModalLabel">Inactivar Campaña <b id="modalNombreCampania"></b></h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    <input type="hidden" name="modalFolioCampania" id="modalFolioCampania" value="">
+                    <input type="hidden" name="modalIdSucursalCampania" id="modalIdSucursalCampania" value="">
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="form-group col-md-12">
+                            <label for="modalCausaCampania">Causa</label>
+                            <textarea class="form-control form-control-sm" id="modalCausaCampania" placeholder="Causa" rows="3" maxlength="140"></textarea>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" id="btnCausaCerrar">Cerrar</button>
+                    <button type="button" class="btn btn-primary" onclick="saveCausaCampania();">Inactivar</button>
+                </div>
+            </div>
+        </div>
+    </div>
 </main>
 @section scripts
     {
@@ -145,7 +235,58 @@
         var json_sucursales = @Json.Serialize(sucursal.GetListado());
 
         const repository = new Repository();
+        
+        function setCausa(item) {
+            if (item.id_estatus == 1) {
+                modalActive = 'causaModal';
+                $('#modalNombreCampania').html(item.campania);
+                $('#modalFolioCampania').val(item.folio);
+                $('#modalIdSucursalCampania').val(item.idSucursal);
+                $('#modalCausaCampania').val('');
+                $('#btnCausaModal').trigger('click');
 
+                $('#campania_' + item.folio).prop("checked", true);
+            }
+        }
+
+        function saveCausaCampania() {
+            // obtener info
+            let Un_id = 2;
+            let Folio = $('#modalFolioCampania').val();
+            let IDSucursal = $('#modalIdSucursalCampania').val();
+            let causa = $('#modalCausaCampania').val().trim();
+            
+            // validar campos requisito
+            if (causa == '') {
+                alert('Debe capturar la Causa');
+                return false;
+            }
+
+            // mandar guardar
+            $('#btnCausaCerrar').trigger('click');
+
+            let request = {
+                controller: 'Campanias',
+                Un_id: Un_id,
+                Folio: Folio,
+                IDSucursal: IDSucursal,
+                causa: causa
+            };
+            disableWindow();
+            inntek_repository.Campanias.SetEstatus(request)
+                .then(HandleSetEstatusResponse);
+        }
+
+        function HandleSetEstatusResponse(response) {
+            enableWindow();
+            if (response.no_folio) {
+                controller.updateStatusItem(response.no_folio);
+            }
+            else {
+                alert(response.error.title + '\n' + response.error.message);
+            }
+        }
+        
         function getNombreEstatus(id_status) {
             if (id_status == 0) {
                 return 'Inactiva';
@@ -253,39 +394,24 @@
                 onRowClicked(row) {
                     window.location.href = '@Url.Action("Edit", "Campanias")/' + row.folio;
                 },
-                /*
-                authorizeCotizacion(row) {
-                    if (window.confirm('¿Desea enviar la Cotización con Folio ' + row.nofolio + ' para Aprobacion por Crédito?')) {
-                        let request = {
-                            controller: 'Cotizaciones',
-                            Un_id: 2,
-                            folio_cot: row.nofolio,
-                            statusnew: 5,
-                            status: getNombreEstatus(5),
-                            IDAsesor: row.id_agente,
-                            Cliente: row.cliente,
-                            Sucursal: getNombreSucursal(row.id_sucursal),
-                            Unidad: row.unidad_nombrecorto,
-                            href: window.location.href.substring(0, window.location.href.lastIndexOf('/Index')),
-                        };
-                        disableWindow();
-                        inntek_repository.Cotizaciones.SetEstatus(request)
-                            .then(this.HandleSetEstatusResponse);
-                    }
+                changeStatus(row) {
+                    setCausa({
+                        id_estatus: row.id_estatus,
+                        campania: row.campania,
+                        folio: row.folio,
+                        idSucursal: row.idSucursal,
+                    });
                 },
-                */
-                HandleSetEstatusResponse(response) {
-                    enableWindow();
-                    if (response.folio) {
-                        for (let index in this.items) {
-                            if (this.items[index].folio == response.folio) {
-                                this.items[index].estatus = getNombreEstatus(response.id_status);
-                                break;
-                            }
+                updateStatusItem(folio) {
+                    for (let index in this.items) {
+                        if (this.items[index].folio == folio) {
+                            this.items[index].id_estatus = 0;
+                            this.items[index].estatus = getNombreEstatus(this.items[index].id_estatus);
+                            $('#campania_' + folio).prop("checked", false);
+                            $('#campania_' + folio).prop("disabled", true);
+
+                            break;
                         }
-                    }
-                    else {
-                        alert(response.error.title + '\n' + response.error.message);
                     }
                 },
                 onHideCards() {
@@ -320,6 +446,7 @@
                             if (reg.date) {
                                 reg.date = new Date(reg.date);
                             }
+                            reg.estatus = getNombreEstatus(reg.id_estatus);
                             reg.sucursal = getNombreSucursal(reg.idSucursal);
                             reg.stotalRef = formatNumber(reg.totalRef, "#,##0");
                         }

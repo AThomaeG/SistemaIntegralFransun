@@ -11,6 +11,7 @@ namespace GF.NombreDelProyecto.Data.Models.Campanias
     {
         public int? Un_Id { get; set; }
         public string? IDSucursal { get; set; }
+        public int? no_folio { get; set; }
         public string? Folio { get; set; }
         public string? Campania { get; set; }
         public int? TotalRef { get; set; }
