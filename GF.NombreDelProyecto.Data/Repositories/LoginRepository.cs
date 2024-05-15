@@ -115,11 +115,11 @@ namespace GF.NombreDelProyecto.Data.Repositories
 
                 // MOdificacion EDUARDO MENDEZ. 16/11/2023 12:39
                 // Esta vista no existe en la base de datos ([DB_LUS].[dbo].[V_UsuariosSesiones])
-                const string query_lalo = "SELECT [UserId] FROM [DB_LUS].[dbo].[vw_GF_Sesiones] WHERE Code = @token";
-                int userId = _connection.ExecuteScalar<int>(query_lalo, new { token = Token });
+                //const string query_lalo = "SELECT [UserId] FROM [DB_LUS].[dbo].[vw_GF_Sesiones] WHERE Code = @token";
+                //int userId = _connection.ExecuteScalar<int>(query_lalo, new { token = Token });
 
-                const string query_user_lalo = "SELECT [Cuenta_Correo] FROM [DB_LUS].[dbo].[T_Usuarios] WHERE [Id_Usuario] = @id";
-                string cuentaCorreo = _connection.ExecuteScalar<string>(query_user_lalo, new { id = userId });
+                //const string query_user_lalo = "SELECT [Cuenta_Correo] FROM [DB_LUS].[dbo].[T_Usuarios] WHERE [Id_Usuario] = @id";
+                string cuentaCorreo = response.Data.Cuenta_Correo;
                 // FIN
 
                 string query_estatususuario = "SELECT * FROM [dbo].[T_Usrs] WHERE Correo_Usuario = @email";

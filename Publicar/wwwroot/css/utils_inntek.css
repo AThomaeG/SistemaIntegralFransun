@@ -1,0 +1,104 @@
+@keyframes spinner {
+  to {transform: rotate(360deg);}
+}
+
+.spinner:before {
+  content: '';
+  box-sizing: border-box;
+  position: absolute;
+  top: 50%;
+  /*left: 50%;*/
+  right: 5%;
+  width: 20px;
+  height: 20px;
+  margin-top: -10px;
+  margin-left: -10px;
+  border-radius: 50%;
+  border-top: 2px solid #07d;
+  border-right: 2px solid transparent;
+  animation: spinner .6s linear infinite;
+}
+
+.list-group-item-loading {
+  color: #07d;
+}
+
+.fullscreen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    overflow: auto;
+    background-color: silver;
+    opacity: 0.3;
+    z-index: 35;
+    text-align: center;
+}
+.breadcrumb-item.active {
+    cursor: pointer;
+}
+.breadcrumb-item.active:hover {
+    color: #212529;
+}
+.btnStatus {
+    padding: 0px;
+    width: 25px;
+}
+/* pagination */
+.pagination {
+    display: flex;
+    list-style: none;
+    padding: 0;
+    margin-bottom: 5px;
+    margin-top: 5px;
+}
+
+.pagination li {
+    margin-right: 5px;
+}
+
+.pagination li a {
+    text-decoration: none;
+    padding: 5px 10px;
+    border: 1px solid #ccc;
+    background-color: #f9f9f9;
+    color: #333;
+    cursor: pointer;
+}
+
+.pagination li.active a {
+    background-color: #333;
+    color: #fff;
+}
+
+.btn-pagination {
+    padding: 3px 5px;
+}
+
+.card-footer-pagination {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+/* end pagination */
+.monto-grid {
+    width: 85px;
+}
+
+.captura-grid {
+    width: 105px;
+}
+
+tbody td.captura-grid {
+    width: 105px;
+    padding: 0px 8px;
+}
+
+.captura-input {
+    width: inherit;
+    text-align: right;
+    padding: 0px 2px;
+    border: none;
+    height: 40px;
+}

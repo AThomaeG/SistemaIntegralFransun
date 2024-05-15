@@ -56,7 +56,8 @@
 class Repository {
 
 	constructor() {
-		this.Url = `http://${window.location.host}/api/`;
+		this.Url = `${window.location.protocol}//${window.location.host}/api/`;
+			
 		this._login = null;
 		this._acciones = null;
 		this._inicio = null;
