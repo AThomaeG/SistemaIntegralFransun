@@ -73,6 +73,7 @@ class Repository {
 		this._pedidos = null;
 		this._reposicionab = null;
 		this._campanias = null;
+		this._almxsucursal = null;
 	}
 
 	get Login() {
@@ -191,6 +192,14 @@ class Repository {
 		}
 
 		return this._campanias;
+	}
+
+	get AlmxSucursal() {
+		if (!this._almxsucursal) {
+			this._almxsucursal = new AlmxSucursalController(this.Url);
+		}
+
+		return this._almxsucursal;
 	}
 }
 
@@ -422,6 +431,19 @@ class CampaniasController {
 	}
 }
 
+class AlmxSucursalController {
+	constructor(url = '') {
+		this.Url = url + 'AlmxSucursal';
+	}
+
+	GetAlmxSucursal(request) {
+		return Requests('POST', this.Url + "/GetAlmxSucursal", request);
+	}
+
+	SetEstatus(request) {
+		return Requests('POST', this.Url + "/SetEstatus", request);
+	}
+}
 
 class UtilsController {
 	constructor(url = '') {

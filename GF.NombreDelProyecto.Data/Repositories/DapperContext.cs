@@ -19,7 +19,8 @@ namespace GF.NombreDelProyecto.Data.Repositories
     using GF.NombreDelProyecto.Data.Models.Unidades;
     using GF.NombreDelProyecto.Data.Models.Campanias;
     using GF.NombreDelProyecto.Data.Models.CampaniasRefacciones;
-  
+    using GF.NombreDelProyecto.Data.Models.AlmxSucursal;
+
 
     public class DapperContext : IDisposable
     {
@@ -213,6 +214,13 @@ namespace GF.NombreDelProyecto.Data.Repositories
         public Campanias Campanias
         {
             get { return _campanias ??= new Campanias(Connection); }
+        }
+
+        // AlmxSucursal
+        private AlmxSucursal _almxsucursal;
+        public AlmxSucursal AlmxSucursal
+        {
+            get { return _almxsucursal ??= new AlmxSucursal(Connection); }
         }
 
         // Constructor
