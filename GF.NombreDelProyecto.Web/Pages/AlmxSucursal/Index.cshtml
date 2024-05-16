@@ -78,6 +78,37 @@
                     </select>
                 </div>
             </div>
+            @*
+            <div class="col-12 col-sm-6 col-md-6 col-lg-6 col-xl-3">
+                <div class="input-group shadow-sm">
+                    <span class="input-group-text bg-white text-muted border-0">
+                        Desde:
+                    </span>
+                    <input name="dateFrom" title="Date from" v-model="filter.from" type="date" class="form-control border-0 shadow-none text-center" />
+                </div>
+            </div>
+            
+            <div class="col-12 col-sm-6 col-md-6 col-lg-6 col-xl-3">
+                <div class="input-group shadow-sm">
+                    <span class="input-group-text bg-white text-muted border-0">
+                        Hasta:
+                    </span>
+                    <input name="dateTo" title="Date to" v-model="filter.to" type="date" class="form-control border-0 shadow-none text-center" />
+                </div>
+            </div>
+        
+            <div class="col-12 col-sm-6 col-md-6 col-lg-6 col-xl-3">
+                <div class="input-group shadow-sm">
+                    <span class="input-group-text bg-white text-muted border-0">
+                        Estatus:
+                    </span>
+                    <select name="statusOptions" title="Status options" v-model="filter.selectedStatusOptionId" class="form-select border-0 bg-white shadow-none">
+                        <option v-for="status in filter.statusOptions" v-bind:value="status.id" v-text="status.name"></option>
+                    </select>
+                </div>
+            </div>
+            *@
+
         </div>
         <div class="row">
             <div class="col-12">
@@ -92,7 +123,6 @@
                             <table class="table table-hover m-0">
                                 <thead>
                                     <tr>
-                                        <th class="text-muted text-center" scope="col">Sucursal</th>
                                         <th class="text-muted text-center" scope="col">Almacen</th>
                                         <th class="text-muted text-center" scope="col">Considerar Consumo</th>
                                         <th class="text-muted text-center" scope="col">Considerar Disponible</th>
@@ -100,30 +130,9 @@
                                 </thead>
                                 <tbody class="border-0" v-for="item in filteredItems">
                                     <tr class="border-0" v-on:click="onRowClicked(item)" style="cursor:pointer">
-                                        <td class="align-middle" scope="row">{{item.sucursal}}</td> 
                                         <td class="align-middle" scope="row">{{item.name}}</td>
-                                        <td class="text-center align-middle" scope="row">
-                                            <div class="onoffswitch">
-                                                <input type="hidden" :name="'almxsucursal_'+item.whse" value="0">
-                                                <input type="checkbox" class="onoffswitch-checkbox" :id="'almxsucursal_'+item.whse"
-                                                       :name="'almxsucursal_'+item.whse" value="1"
-                                                       v-on:change="setUpdateConsumot(' + item.sucursal + ', ' + item.name + ', 1);" ' " 
-                                                       v-bind:disabled="item.consumo === 0" 
-                                                       v-on:click.stop
-                                                       v-bind:checked="item.consumo === 1">
-                                                <label :id="'almxsucursal_'+item.whse" class="onoffswitch-label" :for="'almxsucursal_'+item.whse" v-on:click.stop> </label>
-                                            </div>
-                                        </td>
-                                        <td class="text-center align-middle" scope="row">
-                                            <div class="onoffswitch">
-                                                <input type="hidden" :name="'almxsucursal_'+item.whse" value="0">
-                                                <input type="checkbox" class="onoffswitch-checkbox" :id="'almxsucursal_'+item.whse"
-                                                       :name="'almxsucursal_'+item.whse" value="1"
-                                                       v-on:change="changeStatus(item)" v-bind:disabled="item.disponible === 0" v-on:click.stop
-                                                       v-bind:checked="item.disponible === 1">
-                                                <label :id="'almxsucursal_'+item.whse" class="onoffswitch-label" :for="'almxsucursal_'+item.whse" v-on:click.stop> </label>
-                                            </div>
-                                        </td>
+                                        <td class="align-middle">{{item.consumo}}</td>
+                                        <td class="align-middle">{{item.disponible}}</td>
                                          &nbsp;
                                         </td>
                                     </tr>
@@ -248,14 +257,27 @@
                 onRowClicked(row) {
                     window.location.href = '@Url.Action("Edit", "AlmxSucursal")/' + row.folio;
                 },
-                changeStatus(row) {
-                    setCausa({
-                        id_estatus: row.id_estatus,
-                        almxsucursal: row.almxsucursal,
-                        folio: row.folio,
-                        id_sucursal: row.id_sucursal,
-                    });
+                /*
+                authorizeCotizacion(row) {
+                    if (window.confirm('¿Desea enviar la Cotización con Folio ' + row.nofolio + ' para Aprobacion por Crédito?')) {
+                        let request = {
+                            controller: 'Cotizaciones',
+                            Un_id: 2,
+                            folio_cot: row.nofolio,
+                            statusnew: 5,
+                            status: getNombreEstatus(5),
+                            IDAsesor: row.id_agente,
+                            Cliente: row.cliente,
+                            Sucursal: getNombreSucursal(row.id_sucursal),
+                            Unidad: row.unidad_nombrecorto,
+                            href: window.location.href.substring(0, window.location.href.lastIndexOf('/Index')),
+                        };
+                        disableWindow();
+                        inntek_repository.Cotizaciones.SetEstatus(request)
+                            .then(this.HandleSetEstatusResponse);
+                    }
                 },
+                */
                 HandleSetEstatusResponse(response) {
                     enableWindow();
                     if (response.folio) {
@@ -281,6 +303,8 @@
 
                     const filter = {
                         controller: '@ControllerName',
+                        //StartDate: this.filter.from.replace(regexp, ''),
+                        //EndDate: this.filter.to.replace(regexp, '')
                     }
 
                     try {
@@ -300,7 +324,7 @@
                             if (reg.date) {
                                 reg.date = new Date(reg.date);
                             }
-                            reg.sucursal = getNombreSucursal(reg.id_sucursal);
+                            reg.sucursal = getNombreSucursal(reg.idSucursal);
                             reg.stotalRef = formatNumber(reg.totalRef, "#,##0");
                         }
 
