@@ -194,9 +194,12 @@
                 for (var i = 0; i < usuarios_finales.length; i++) {
                     usuario_final = usuarios_finales[i].usuario;
                     for (var j = 0; j < usuarios_actuales.length; j++){
-                        if (usuarios_actuales[j].correo == usuario_final){
-                            delete usuarios_finales[i];
+                        if (usuarios_actuales[j] != null) {
+                            if (usuarios_actuales[j].correo == usuario_final){
+                                delete usuarios_finales[i];
+                            }
                         }
+                        
                     }
                 }
 
