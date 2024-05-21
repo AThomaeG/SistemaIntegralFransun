@@ -101,7 +101,7 @@ namespace GF.NombreDelProyecto.Data.Repositories
             try
             {
                 // Llamada al API
-                RestClient restClient = new RestClient("http://inntekweb.com:8916/api/Usuarios/GetUsuariosSistema/");
+                RestClient restClient = new RestClient("https://inntekweb.com:8916/api/Usuarios/GetUsuariosSistema/");
                 restClient.Timeout = -1;
                 RestRequest request = new RestRequest(Method.POST);
                 IRestResponse result_api = restClient.Execute(request.AddJsonBody(Id_Sistema));
