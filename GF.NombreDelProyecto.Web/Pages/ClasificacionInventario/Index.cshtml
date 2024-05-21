@@ -88,7 +88,7 @@
                                     </tr>
                                 </thead>
                                 <tbody class="border-0" v-for="item in filteredItems">
-                                    <tr class="border-0" v-on:click="onRowClicked(item)" style="cursor:pointer">
+                                    <tr class="border-0" v-on:click="changeStatus(item)" style="cursor:pointer">
                                         <td class="align-middle" scope="row">{{item.sucursal}}</td>
                                         <td class="align-middle" scope="row">{{item.clasificacion}}</td>
                                         <td class="align-middle" scope="row">{{item.mesesconsulta}}</td>
@@ -106,6 +106,59 @@
             </div>
         </div>
     </section>
+    <!-- Button trigger modal -->
+    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#causaModal" id="btnCausaModal" style="display: none;">
+        Causa
+    </button>
+    <!-- Modal -->
+    <div class="modal fade" id="causaModal" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false" aria-labelledby="causaModalLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="causaModalLabel">Clasificación de Inventario<b id="modalNombreCampania"></b></h5>
+                    <button type="button" class="btn-save"  data-bs-dismiss="modal" aria-label="Save"></button>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    <input type="hidden" name="modalIdSucursalCampania" id="modalIdSucursalCampania" value="">
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="form-group col-md-12">
+                            <label for="modalSucursalCampania">Sucursal</label>
+                            <input type="text" class="form-control" id="modalSucursalCampania" placeholder="Sucursal" maxlength="1" autocomplete="off" readonly>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="form-group col-md-12">
+                            <label for="modalClasificacionCampania">Clasificacion</label>
+                            <input type="text" class="form-control" id="modalClasificacionCampania" placeholder="Clasificacion" maxlength="1" autocomplete="off">
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="form-group col-md-12">
+                            <label for="modalConsultaCampania">Meses Consulta</label>
+                            <input type="text" class="form-control" id="modalConsultaCampania" placeholder="Meses Consulta" maxlength="2" autocomplete="off">
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="form-group col-md-12">
+                            <label for="modalConsumoCampania">Meses Consumo</label>
+                            <input type="text" class="form-control" id="modalConsumoCampania" placeholder="Meses Consumo" maxlength="2" autocomplete="off">
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="form-group col-md-12">
+                            <label for="modalResurtidoCampania">Resurtido</label>
+                            <input type="text" class="form-control" id="modalResurtidoCampania" placeholder="Resurtido" maxlength="5" autocomplete="off">
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" id="btnCausaCerrar">Cerrar</button>
+                    <button type="button" class="btn btn-primary" onclick="saveClasificacionInventario();">Grabar</button>
+                </div>
+            </div>
+        </div>
+    </div>
 </main>
 @section scripts
     {
@@ -114,7 +167,49 @@
 
         const repository = new Repository();
 
- 
+        function setCausa(item) {
+            modalActive = 'causaModal';
+            $('#modalIdSucursalCampania').val(item.idSucursal);
+            $('#modalSucursalCampania').val(item.sucursal);
+            $('#modalClasificacionCampania').val(item.clasificacion);
+            $('#modalConsumoCampania').val(item.mesesconsumo);
+            $('#modalConsultaCampania').val(item.mesesconsulta);
+            $('#modalResurtidoCampania').val(item.resurtido);
+            $('#btnCausaModal').trigger('click');
+        }
+
+        function saveClasificacionInventario() {
+            // obtener info
+            let Un_id = 2;
+            let IDSucursal           = $('#modalIdSucursalCampania').val();
+            let clasificacion        = $('#modalClasificacionCampania').val();
+            let mesesconsumo         = $('#modalConsumoCampania').val();
+            let mesesconsulta        = $('#modalConsultaCampania').val();
+            let resurtido            = $('#modalResurtidoCampania').val(); 
+
+            // validar campos requisito
+            if (IDSucursal == ''  ) { // || clasificacion == '' || mesesconsumo = '' || mesesconsulta == '' || resurtido = '' ) 
+                alert('Debe capturar los Datos Obligatorios');
+                return false;
+            }
+
+            // mandar guardar
+            $('#btnCausaCerrar').trigger('click');
+
+            let request = {
+                controller: 'ClasificacionInventario',
+                Un_id           : Un_id,
+                IDSucursal      : IDSucursal,
+                clasificacion   : clasificacion,
+                mesesconsumo    : mesesconsumo,
+                mesesconsulta   : mesesconsulta,
+                resurtido       : resurtido
+            };
+            disableWindow();
+            inntek_repository.ClasificacionInventario.SetEstatus(request)
+                .then(HandleSetEstatusResponse);
+        }
+
         function getNombreSucursal(id_sucursal) {
             for (let i in json_sucursales) {
                 if (id_sucursal == json_sucursales[i].id_sucursal) {
@@ -177,41 +272,20 @@
             },
             methods: {
                 onRowClicked(row) {
-                    //window.location.href = '@Url.Action("Edit", "ClasificacionInventario")/' + row.folio;
                 },
-                changeStatus(row, tipo) {
 
-                    debugger;
-                    let id_sucursal = row.id_sucursal;
-                    let whse = row.whse;
-                    let consumo = row.consumo;
-                    let disponible = row.disponible;
-                    if (tipo == 'consumido') {
-                        consumo = !consumo;
-                    }
-                    else {
-                        disponible = !disponible;
-                    }
-
-                    // validar campos requisito
-                    if (id_sucursal == '') {
-                        alert('Debe seleccionar una Sucursal');
-                        return false;
-                    }
-
-                    // manda a Actualizar el Estatus
-                    let save_request = {
-                        controller: 'AlmxSucursal',
-                        id_sucursal: id_sucursal,
-                        whse: whse,
-                        consumo: (consumo) ? 1 : 0,
-                        disponible: (disponible) ? 1 : 0
-                    };
-
-                    updateEstatus(save_request, HandleSaveModalClasificacionInventarioResponse);
-
-                    return 0;
+                changeStatus(row) {
+                    setCausa({
+                        Un_Id           : row.Un_Id,
+                        IDSucursal      : row.IDSucursal,
+                        sucursal        : row.sucursal,
+                        clasificacion   : row.clasificacion,
+                        mesesconsulta   : row.mesesconsulta,
+                        mesesconsumo    : row.mesesconsumo,
+                        resurtido       : row.resurtido
+                        });
                 },
+      
                 onHideCards() {
                     this.cardsVisible = !(this.cardsVisible);
                 },
