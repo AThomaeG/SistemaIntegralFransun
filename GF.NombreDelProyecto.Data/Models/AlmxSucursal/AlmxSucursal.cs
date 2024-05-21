@@ -54,22 +54,26 @@ namespace GF.NombreDelProyecto.Data.Models.AlmxSucursal
             return almxsucursal;
         }
 
-        public ResultadoResponse Save(AlmxSucursalRequest request)
+        public AlmxSucursalRequest Save(AlmxSucursalRequest request)
         {
-            ResultadoResponse resultado = null;
+            AlmxSucursalRequest resultado = null;
             try
             {
-                if (request.id_sucursal == null )
+                if (request.id_sucursal != null )
                 {
-                    string query_insert = "sp_campanias_inserta";
-                    var query_values_insert = new
+                    string query_insert = "sp_AlmacenxSucursal_update";
+                    var query_values_update = new
                     {
                         @Un_Id = 2,
-                        @IDSucursal = request.IDSucursal,
+                        @id_sucursal = request.id_sucursal,
+                        @id_almacen = request.whse,
+                        @consumido  = request.consumo, 
+                        @disponible = request.disponible,
                         @UserId = request.UserId,
                         @Error = 0
                     };
-                    resultado = _connection.QueryFirstOrDefault<ResultadoResponse>(query_insert, query_values_insert, commandType: CommandType.StoredProcedure);
+                    resultado = _connection.QueryFirstOrDefault<AlmxSucursalRequest>(query_insert, query_values_update, commandType: CommandType.StoredProcedure);
+                    resultado = request;
                 }
             }
             catch (Exception exception)

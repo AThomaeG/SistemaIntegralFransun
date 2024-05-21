@@ -48,7 +48,7 @@ namespace GF.SistemaIntegralFransun.Web.Controllers
         [Route("api/AlmxSucursal/Save")]
         [HttpGet]
         [HttpPost]
-        public ResultadoResponse Save(AlmxSucursalRequest request)
+        public AlmxSucursalRequest Save(AlmxSucursalRequest request)
         {
             var claims = User.Identity as System.Security.Claims.ClaimsIdentity;
             request.UserId = int.Parse(claims.FindFirst("Id").Value);
