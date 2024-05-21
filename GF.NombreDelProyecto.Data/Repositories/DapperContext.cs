@@ -20,6 +20,7 @@ namespace GF.NombreDelProyecto.Data.Repositories
     using GF.NombreDelProyecto.Data.Models.Campanias;
     using GF.NombreDelProyecto.Data.Models.CampaniasRefacciones;
     using GF.NombreDelProyecto.Data.Models.AlmxSucursal;
+    using GF.NombreDelProyecto.Data.Models.ClasificacionInventario;
 
 
     public class DapperContext : IDisposable
@@ -221,6 +222,13 @@ namespace GF.NombreDelProyecto.Data.Repositories
         public AlmxSucursal AlmxSucursal
         {
             get { return _almxsucursal ??= new AlmxSucursal(Connection); }
+        }
+
+        // ClasificacionInventario
+        private ClasificacionInventario _clasificacioninventario;
+        public ClasificacionInventario ClasificacionInventario
+        {
+            get { return _clasificacioninventario ??= new ClasificacionInventario(Connection); }
         }
 
         // Constructor
