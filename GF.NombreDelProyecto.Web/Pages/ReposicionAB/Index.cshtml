@@ -1,7 +1,7 @@
 ﻿@page
 @model GF.SistemaIntegralFransun.Web.Pages.ReposicionAB.IndexModel
 @{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "Reposición de Inventario A y B";
     var ControllerName = "ReposicionAB";
 }
 
@@ -29,13 +29,13 @@
                         </svg>
                         <span class="d-none d-lg-inline-block ms-2">Generar Requisición</span>
                     </button>
-                    <button title="Generar Pedidos Automáticos" onclick="actCalculoAB();" name="GenerarPedidos" class="btn btn-nav-option" type="button">
+                    <button title="Actualizar Cálculo" onclick="actCalculoAB();" name="ActualizaCalculo" class="btn btn-nav-option" type="button">
                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-box-seam-fill" viewBox="0 0 16 16">
                             <path fill-rule="evenodd" d="M15.528 2.973a.75.75 0 0 1 .472.696v8.662a.75.75 0 0 1-.472.696l-7.25 2.9a.75.75 0 0 1-.557 0l-7.25-2.9A.75.75 0 0 1 0 12.331V3.669a.75.75 0 0 1 .471-.696L7.443.184l.01-.003.268-.108a.75.75 0 0 1 .558 0l.269.108.01.003zM10.404 2 4.25 4.461 1.846 3.5 1 3.839v.4l6.5 2.6v7.922l.5.2.5-.2V6.84l6.5-2.6v-.4l-.846-.339L8 5.961 5.596 5l6.154-2.461z" />
                         </svg>
                         <span class="d-none d-lg-inline-block ms-2">Actualizar Cálculo</span>
                     </button>
-                    <button title="Generar Pedidos Automáticos" onclick="generarPedidosAuto();" name="GenerarPedidos" class="btn btn-nav-option" type="button">
+                    <button title="Generar Reporte" onclick="generarPedidosAuto();" name="GenerarReporte" class="btn btn-nav-option" type="button">
                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-box-seam-fill" viewBox="0 0 16 16">
                             <path fill-rule="evenodd" d="M15.528 2.973a.75.75 0 0 1 .472.696v8.662a.75.75 0 0 1-.472.696l-7.25 2.9a.75.75 0 0 1-.557 0l-7.25-2.9A.75.75 0 0 1 0 12.331V3.669a.75.75 0 0 1 .471-.696L7.443.184l.01-.003.268-.108a.75.75 0 0 1 .558 0l.269.108.01.003zM10.404 2 4.25 4.461 1.846 3.5 1 3.839v.4l6.5 2.6v7.922l.5.2.5-.2V6.84l6.5-2.6v-.4l-.846-.339L8 5.961 5.596 5l6.154-2.461z" />
                         </svg>
@@ -103,6 +103,15 @@
         <div class="row">
             <div class="col-12">
                 <div class="card border-0 shadow-sm mt-1">
+                    <div class="card-header border-0 card-footer-pagination">
+                        <p class="m-0 text-muted"></p><div style="display: flex;">
+                            <button title="Exportar a CSV" v-on:click="exportCSV()" class="btn btn-nav-option" type="button">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-filetype-csv" viewBox="0 0 16 16">
+                                    <path fill-rule="evenodd" d="M14 4.5V14a2 2 0 0 1-2 2h-1v-1h1a1 1 0 0 0 1-1V4.5h-2A1.5 1.5 0 0 1 9.5 3V1H4a1 1 0 0 0-1 1v9H2V2a2 2 0 0 1 2-2h5.5zM3.517 14.841a1.13 1.13 0 0 0 .401.823q.195.162.478.252.284.091.665.091.507 0 .859-.158.354-.158.539-.44.187-.284.187-.656 0-.336-.134-.56a1 1 0 0 0-.375-.357 2 2 0 0 0-.566-.21l-.621-.144a1 1 0 0 1-.404-.176.37.37 0 0 1-.144-.299q0-.234.185-.384.188-.152.512-.152.214 0 .37.068a.6.6 0 0 1 .246.181.56.56 0 0 1 .12.258h.75a1.1 1.1 0 0 0-.2-.566 1.2 1.2 0 0 0-.5-.41 1.8 1.8 0 0 0-.78-.152q-.439 0-.776.15-.337.149-.527.421-.19.273-.19.639 0 .302.122.524.124.223.352.367.228.143.539.213l.618.144q.31.073.463.193a.39.39 0 0 1 .152.326.5.5 0 0 1-.085.29.56.56 0 0 1-.255.193q-.167.07-.413.07-.175 0-.32-.04a.8.8 0 0 1-.248-.115.58.58 0 0 1-.255-.384zM.806 13.693q0-.373.102-.633a.87.87 0 0 1 .302-.399.8.8 0 0 1 .475-.137q.225 0 .398.097a.7.7 0 0 1 .272.26.85.85 0 0 1 .12.381h.765v-.072a1.33 1.33 0 0 0-.466-.964 1.4 1.4 0 0 0-.489-.272 1.8 1.8 0 0 0-.606-.097q-.534 0-.911.223-.375.222-.572.632-.195.41-.196.979v.498q0 .568.193.976.197.407.572.626.375.217.914.217.439 0 .785-.164t.55-.454a1.27 1.27 0 0 0 .226-.674v-.076h-.764a.8.8 0 0 1-.118.363.7.7 0 0 1-.272.25.9.9 0 0 1-.401.087.85.85 0 0 1-.478-.132.83.83 0 0 1-.299-.392 1.7 1.7 0 0 1-.102-.627zm8.239 2.238h-.953l-1.338-3.999h.917l.896 3.138h.038l.888-3.138h.879z"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
                     <div class="card-body shadow-sm">
                         <div v-if="isLoading" class="text-center p-3">
                             <div class="spinner-border text-secondary" role="status">
@@ -214,9 +223,9 @@
                     filter: {
                         //searchText: null,
                         //from: '@(DateTime.Now.Year)-01-01',
-                       // to: '@(DateTime.Now.Year)-12-31',
-                       // selectedStatusOptionId: 0,
-                       // statusOptions: statusOptions,
+                        // to: '@(DateTime.Now.Year)-12-31',
+                        // selectedStatusOptionId: 0,
+                        // statusOptions: statusOptions,
                         //selectedSucursalOptionId: 0,
                         //sucursalOptions: sucursalOptions
                     },
@@ -225,11 +234,11 @@
                     isLoading: false,
                     vitems: 0,
                 }
-             
+
             },
             watch: {
 
-           
+
             },
             computed: {
 
@@ -248,11 +257,128 @@
             },
             methods: {
                 onRowClicked(row) {
-                  
+
                 },
                 pagination() {
                     tbPaginate("tb_reposicion_ab");
                     if (typeof generatePagination !== 'undefined') { generatePagination('pagination_reposicion_ab'); }
+                },
+                exportCSV() {
+                    disableWindow(undefined, 'Exportando a CSV...');
+
+                    try {
+
+                        // Get data
+                        let result = this.items;
+
+                        // definir encabezado
+                        let aColsD = [
+                            'itemCode',
+                            'itemName',
+                            'abcCode',
+                            'idSucursal',
+                            'mes12',
+                            'mes11',
+                            'mes10',
+                            'mes9',
+                            'mes8',
+                            'mes7',
+                            'mes6',
+                            'mes5',
+                            'mes4',
+                            'mes3',
+                            'mes2',
+                            'mes1',
+                            'prom',
+                            'disponible',
+                            'porPedir',
+                            'especial',
+                        ];
+                        let aColsH = [
+                            'Código',
+                            'Descripción',
+                            'Clasificacion',
+                            'Sucursal',
+                            'M12',
+                            'M11',
+                            'M10',
+                            'M9',
+                            'M8',
+                            'M7',
+                            'M6',
+                            'M5',
+                            'M4',
+                            'M3',
+                            'M2',
+                            'M1',
+                            'Prom',
+                            'Disp',
+                            'Por pedir',
+                            'Especial',
+                        ];
+
+                        // export csv
+                        var csvFile = '';
+
+                        // header
+                        let data = [];
+                        let ntop = aColsH.length;
+                        for (let i = 0; i < ntop; i++) {
+                            let val = aColsH[i];
+                            data.push(val);
+                        }
+                        csvFile += data.join(',') + '\n';
+
+                        // data
+                        if (result) {
+                            for (let reg of result) {
+                                data = [];
+                                ntop = aColsD.length;
+                                for (i = 0; i < ntop; i++) {
+                                    let val = reg[aColsD[i]] + '';
+                                    val = val.replace(/"/g, '""');
+                                    if (aColsD[i] == 'itemCode' || aColsD[i] == 'whse' || aColsD[i] == 'idSucursal') {
+                                        if (val.indexOf(',') == -1) {
+                                            val = '="' + val + '"';
+                                        }
+                                        else {
+                                            val = '"' + val + '"';
+                                        }
+                                    }
+                                    else if (val.search(/("|,|\n)/g) >= 0) {
+                                        val = '"' + val + '"';
+                                    }
+
+                                    data.push(val);
+                                }
+                                csvFile += data.join(',') + '\n';
+                            }
+                        }
+
+                        var blob = new Blob(["\ufeff", csvFile], { type: 'text/csv;charset=utf-8;' });
+                        // IE 10+
+                        if (navigator.msSaveBlob) {
+                            navigator.msSaveBlob(blob, "reposicion_inventario_ab.csv");
+                        } else {
+                            var link = document.createElement("a");
+                            // feature detection
+                            if (link.download !== undefined) {
+                                // Browsers that support HTML5 download attribute
+                                var url = URL.createObjectURL(blob);
+                                link.setAttribute("href", url);
+                                link.setAttribute("download", "reposicion_inventario_ab.csv");
+                                link.style.visibility = 'hidden';
+                                document.body.appendChild(link);
+                                link.click();
+                                document.body.removeChild(link);
+                            }
+                        }
+                    }
+                    catch (error) {
+                        console.log(error);
+                    }
+
+                    enableWindow();
                 },
                 async onLoadTable() {
 
