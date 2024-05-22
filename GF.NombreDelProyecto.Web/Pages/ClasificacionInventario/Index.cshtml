@@ -80,6 +80,7 @@
                             <table class="table table-hover m-0">
                                 <thead>
                                     <tr>
+                                        <th class="text-muted text-center" scope="col">id_sucursal</th>
                                         <th class="text-muted text-center" scope="col">Sucursal</th>
                                         <th class="text-muted text-center" scope="col">Clasificación</th>
                                         <th class="text-muted text-center" scope="col">Meses Consulta</th>
@@ -89,6 +90,7 @@
                                 </thead>
                                 <tbody class="border-0" v-for="item in filteredItems">
                                     <tr class="border-0" v-on:click="changeStatus(item)" style="cursor:pointer">
+                                        <td class="align-middle" scope="row">{{item.id_sucursal}}</td>
                                         <td class="align-middle" scope="row">{{item.sucursal}}</td>
                                         <td class="align-middle" scope="row">{{item.clasificacion}}</td>
                                         <td class="align-middle" scope="row">{{item.mesesconsulta}}</td>
@@ -154,7 +156,7 @@
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" id="btnCausaCerrar">Cerrar</button>
-                    <button type="button" class="btn btn-primary" onclick="saveClasificacionInventario();">Grabar</button>
+                    <button type="button" class="btn btn-primary" onclick="saveClasificacionInventario();">Guardar</button>
                 </div>
             </div>
         </div>
@@ -169,7 +171,7 @@
 
         function setCausa(item) {
             modalActive = 'causaModal';
-            $('#modalIdSucursalCampania').val(item.idSucursal);
+            $('#modalIdSucursalCampania').val(item.id_sucursal);
             $('#modalSucursalCampania').val(item.sucursal);
             $('#modalClasificacionCampania').val(item.clasificacion);
             $('#modalConsumoCampania').val(item.mesesconsumo);
@@ -181,14 +183,14 @@
         function saveClasificacionInventario() {
             // obtener info
             let Un_id = 2;
-            let IDSucursal           = $('#modalIdSucursalCampania').val();
+            let id_sucursal          = $('#modalIdSucursalCampania').val();
             let clasificacion        = $('#modalClasificacionCampania').val();
             let mesesconsumo         = $('#modalConsumoCampania').val();
             let mesesconsulta        = $('#modalConsultaCampania').val();
             let resurtido            = $('#modalResurtidoCampania').val(); 
 
             // validar campos requisito
-            if (IDSucursal == ''  ) { // || clasificacion == '' || mesesconsumo = '' || mesesconsulta == '' || resurtido = '' ) 
+            if (id_sucursal == '') { // || clasificacion == '' || mesesconsumo = '' || mesesconsulta == '' || resurtido = '' )
                 alert('Debe capturar los Datos Obligatorios');
                 return false;
             }
@@ -199,16 +201,31 @@
             let request = {
                 controller: 'ClasificacionInventario',
                 Un_id           : Un_id,
-                IDSucursal      : IDSucursal,
+                id_sucursal     : id_sucursal,
                 clasificacion   : clasificacion,
                 mesesconsumo    : mesesconsumo,
                 mesesconsulta   : mesesconsulta,
                 resurtido       : resurtido
             };
             disableWindow();
-            inntek_repository.ClasificacionInventario.SetEstatus(request)
-                .then(HandleSetEstatusResponse);
+
+            inntek_repository.ClasificacionInventario.Save(request)
+                .then(HandleSaveModalResponse);
         }
+
+        function HandleSaveModalResponse(response) {
+            enableWindow();
+            for (let index in controller.items) {
+                if (controller.items[index].id_sucursal == response.id_sucursal && controller.items[index].clasificacion == response.clasificacion) {
+                    controller.items[index].mesesconsulta = response.mesesconsulta;
+                    controller.items[index].mesesconsumo = response.mesesconsumo;
+                    controller.items[index].resurtido = response.resurtido;
+                    break;
+                }
+            }
+        }
+
+        
 
         function getNombreSucursal(id_sucursal) {
             for (let i in json_sucursales) {
@@ -277,7 +294,7 @@
                 changeStatus(row) {
                     setCausa({
                         Un_Id           : row.Un_Id,
-                        IDSucursal      : row.IDSucursal,
+                        id_sucursal     : row.id_sucursal,
                         sucursal        : row.sucursal,
                         clasificacion   : row.clasificacion,
                         mesesconsulta   : row.mesesconsulta,
@@ -285,7 +302,7 @@
                         resurtido       : row.resurtido
                         });
                 },
-      
+
                 onHideCards() {
                     this.cardsVisible = !(this.cardsVisible);
                 },
@@ -333,22 +350,13 @@
             }
         };
 
-        function updateEstatus(save_request, HandleSaveModalResponse) {
+        function updateStatusItem(save_request, HandleSaveModalResponse) {
             disableWindow();
             inntek_repository.Items.Save(save_request)
                 .then(HandleSaveModalResponse);
         }
 
-        function HandleSaveModalClasificacionInventarioResponse(response) {
-            enableWindow();
-            for (let index in controller.items) {
-                if (controller.items[index].id_sucursal == response.id_sucursal ) {
-                    controller.items[index].consumo = response.consumo;
-                    controller.items[index].disponible = response.disponible;
-                    break;
-                }
-            }
-        }
+      
 
         /* Inicializar controladores */
         const controller = Vue

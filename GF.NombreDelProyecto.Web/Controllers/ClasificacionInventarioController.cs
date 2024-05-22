@@ -13,7 +13,6 @@ namespace GF.SistemaIntegralFransun.Web.Controllers
     using Microsoft.AspNetCore.Mvc.ViewFeatures;
     using GF.NombreDelProyecto.Web.Pages.Roles;
     using Microsoft.AspNetCore.Mvc.RazorPages;
-    //using GF.NombreDelProyecto.Data.Models.ReposicionAB;
 
     public class ClasificacionInventarioController : ControllerBase
     {
@@ -48,7 +47,7 @@ namespace GF.SistemaIntegralFransun.Web.Controllers
         [Route("api/ClasificacionInventario/Save")]
         [HttpGet]
         [HttpPost]
-        public ClasificacionInventarioRequest Save(ClasificacionInventarioRequest request)
+        public ClasificacionInventarioResponse Save(ClasificacionInventarioRequest request)
         {
             var claims = User.Identity as System.Security.Claims.ClaimsIdentity;
             request.UserId = int.Parse(claims.FindFirst("Id").Value);

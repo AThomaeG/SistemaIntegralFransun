@@ -54,23 +54,27 @@ namespace GF.NombreDelProyecto.Data.Models.ClasificacionInventario
             return clasificacioninventario;
         }
 
-        public ClasificacionInventarioRequest Save(ClasificacionInventarioRequest request)
+        public ClasificacionInventarioResponse Save(ClasificacionInventarioRequest request)
         {
-            ClasificacionInventarioRequest resultado = null;
+            ClasificacionInventarioResponse resultado = null;
             try
             {
                 if (request.id_sucursal != null )
                 {
-                    string query_insert = "sp_Clasif_Inventario_update";
+                    string query = "sp_Clasif_Inventario_update";
+
                     var query_values_update = new
                     {
                         @Un_Id = 2,
                         @id_sucursal = request.id_sucursal,
+                        @clasificacion = request.clasificacion,
+                        @mesesconsulta = request.mesesconsulta,
+                        @mesesconsumo   = request.mesesconsumo,
+                        @resurtido = request.resurtido,
                         @UserId = request.UserId,
                         @Error = 0
                     };
-                    resultado = _connection.QueryFirstOrDefault<ClasificacionInventarioRequest>(query_insert, query_values_update, commandType: CommandType.StoredProcedure);
-                    resultado = request;
+                    resultado = _connection.QueryFirstOrDefault<ClasificacionInventarioResponse>(query, query_values_update, commandType: CommandType.StoredProcedure);                    
                 }
             }
             catch (Exception exception)
