@@ -182,7 +182,7 @@
                                                 <input type="hidden" :name="'campania_'+item.folio" value="0">
                                                 <input type="checkbox" class="onoffswitch-checkbox" :id="'campania_'+item.folio"
                                                        :name="'campania_'+item.folio" value="1"
-                                                       v-on:change="changeStatus(item)" v-bind:disabled="item.id_estatus === 0" v-on:click.stop
+                                                       v-on:change="changeStatus(item)" v-bind:disabled="item.id_estatusx === 0" v-on:click.stop
                                                        v-bind:checked="item.id_estatus === 1">
                                                 <label :id="'label_campania_'+item.folio" class="onoffswitch-label" :for="'campania_'+item.folio" v-on:click.stop> </label>
                                             </div>
@@ -247,6 +247,19 @@
 
                 $('#campania_' + item.folio).prop("checked", true);
             }
+            else {
+                let request = {
+                    controller: 'Campanias',
+                    Un_id: 2,
+                    Folio: item.folio,
+                    IDSucursal: item.idSucursal,
+                    estatus: 1,
+                    causa: ''
+                };
+                disableWindow();
+                inntek_repository.Campanias.SetEstatus(request)
+                    .then(HandleSetEstatusResponse);
+            }
         }
 
         function saveCausaCampania() {
@@ -269,6 +282,7 @@
                 controller: 'Campanias',
                 Un_id: Un_id,
                 Folio: Folio,
+                estatus: 0,
                 IDSucursal: IDSucursal,
                 causa: causa
             };
@@ -405,10 +419,10 @@
                 updateStatusItem(folio) {
                     for (let index in this.items) {
                         if (this.items[index].folio == folio) {
-                            this.items[index].id_estatus = 0;
+                            this.items[index].id_estatus = (this.items[index].id_estatus == 0) ? 1 : 0;
                             this.items[index].estatus = getNombreEstatus(this.items[index].id_estatus);
-                            $('#campania_' + folio).prop("checked", false);
-                            $('#campania_' + folio).prop("disabled", true);
+                            $('#campania_' + folio).prop("checked", (this.items[index].id_estatus == 1));
+                            //$('#campania_' + folio).prop("disabled", true);
 
                             break;
                         }

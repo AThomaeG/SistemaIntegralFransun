@@ -155,6 +155,7 @@ namespace GF.NombreDelProyecto.Data.Models.Campanias
                     @Un_Id = request.Un_id,
                     @IDSucursal = request.IDSucursal,
                     @folio = request.Folio,
+                    @estatus = request.estatus,
                     @causa = request.causa,
                     @UserId = request.UserId,
                     @Error = 0

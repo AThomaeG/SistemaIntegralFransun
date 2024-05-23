@@ -24,5 +24,6 @@ namespace GF.NombreDelProyecto.Data.Models.Campanias
         public int? UserId { get; set; }
         public int? activo { get; set; }
         public int? Estatus { get; set; }
+        public int? estatus { get; set; }
     }
 }
