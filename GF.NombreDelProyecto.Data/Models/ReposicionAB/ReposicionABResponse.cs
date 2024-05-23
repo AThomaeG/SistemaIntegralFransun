@@ -15,6 +15,7 @@ namespace GF.NombreDelProyecto.Data.Models.ReposicionAB
         public string? AbcCode { get; set; }
         public string? IdSucursal { get; set; }
         public string? NombreSuc {  get; set; }
+        public string? nombresuc { get; set; }
         public decimal Mes12 { get; set; }
         public decimal Mes11 { get; set; }
         public decimal Mes10 { get; set; }
@@ -31,6 +32,9 @@ namespace GF.NombreDelProyecto.Data.Models.ReposicionAB
         public decimal Disponible { get; set; }
         public decimal PorPedir { get; set; }
         public decimal Especial { get; set; }
+        public DateTime fechaultcompra { get; set; }
+        public decimal ultimoprecio { get; set; }
+        public string? ultprov { get; set; }
 
     }
 }

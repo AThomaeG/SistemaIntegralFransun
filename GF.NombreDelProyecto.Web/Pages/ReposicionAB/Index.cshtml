@@ -1,8 +1,10 @@
 ﻿@page
+@using GF.NombreDelProyecto.Data.Models.Sucursales;
 @model GF.SistemaIntegralFransun.Web.Pages.ReposicionAB.IndexModel
 @{
     ViewData["Title"] = "Reposición de Inventario A y B";
     var ControllerName = "ReposicionAB";
+    var sucursal = new Sucursales();
 }
 
 <h1 style="margin: 5px 12px;">Reposición de Inventario A y B</h1>
@@ -68,38 +70,38 @@
                 </div>
             </template>
         </div>
-     <!--   <div class="row g-3 mb-3">
-            <div class="col-12 col-sm-6 col-md-6 col-lg-6 col-xl-3">
-                
-            </div>
+        <div class="row g-3 mb-3">
             <div class="col-12 col-sm-6 col-md-6 col-lg-6 col-xl-3">
                 <div class="input-group shadow-sm">
-                    <span class="input-group-text bg-white text-muted border-0">
-                        Desde:
-                    </span>
-                    <input name="dateFrom" title="Date from" v-model="filter.from" type="date" class="form-control border-0 shadow-none text-center" />
+                    <input name="itemCodeSearch" title="Búsqueda por Código" v-model.trim="filter.itemCodeSearch" type="text" class="form-control border-0 shadow-none text-center inpsearch" maxlength="100" placeholder="Buscar código" />
                 </div>
             </div>
             <div class="col-12 col-sm-6 col-md-6 col-lg-6 col-xl-3">
                 <div class="input-group shadow-sm">
-                    <span class="input-group-text bg-white text-muted border-0">
-                        Hasta:
-                    </span>
-                    <input name="dateTo" title="Date to" v-model="filter.to" type="date" class="form-control border-0 shadow-none text-center" />
+                    <input name="itemNameSearch" title="Búsqueda por Descripción" v-model.trim="filter.itemNameSearch" type="text" class="form-control border-0 shadow-none text-center inpsearch" maxlength="100" placeholder="Buscar descripción" />
                 </div>
             </div>
             <div class="col-12 col-sm-6 col-md-6 col-lg-6 col-xl-3">
                 <div class="input-group shadow-sm">
-                    <span class="input-group-text bg-white text-muted border-0">
-                        Estatus:
+                    <span class="input-group-text bg-white text-muted border-0 paddingSpan">
+                        Sucursal:
                     </span>
-                    <select name="statusOptions" title="Status options" v-model="filter.selectedStatusOptionId" class="form-select border-0 bg-white shadow-none">
-                        <option v-for="status in filter.statusOptions" v-bind:value="status.id" v-text="status.name"></option>
+                    <select name="sucursalOptions" title="Sucursales" v-model="filter.selectedSucursalOptionId" class="form-select border-0 bg-white shadow-none paddingSel">
+                        <option v-for="sucursal in filter.sucursalOptions" v-bind:value="sucursal.id" v-text="sucursal.name"></option>
                     </select>
                 </div>
             </div>
-
-           </div>-->
+            <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-3">
+                <div class="input-group shadow-sm" style="flex-wrap: nowrap;">
+                    <span class="input-group-text bg-white text-muted border-0 paddingSpan">
+                        Clasificación:
+                    </span>
+                    <select id="abcCodeOptions" name="abcCodeOptions" title="Clasificación" v-model="filter.selectedabcCodeOptionId" class="form-select border-0 bg-white shadow-none paddingSel" multiple>
+                        <option v-for="abcCode in filter.abcCodeOptions" v-bind:value="abcCode.id" v-text="abcCode.name"></option>
+                    </select>
+                </div>
+            </div>
+        </div>
         <div class="row">
             <div class="col-12">
                 <div class="card border-0 shadow-sm mt-1">
@@ -126,6 +128,7 @@
                                         <th class="text-muted text-center" scope="col">Descripción</th>
                                         <th class="text-muted text-center" scope="col">Clasificacion</th>
                                         <th class="text-muted text-center" scope="col">Sucursal</th>
+                                        <th class="text-muted text-center" scope="col">NomSuc</th>
                                         <th class="text-muted monto-grid" scope="col" style="text-align: right;">M12</th>
                                         <th class="text-muted monto-grid" scope="col" style="text-align: right;">M11</th>
                                         <th class="text-muted monto-grid" scope="col" style="text-align: right;">M10</th>
@@ -142,6 +145,9 @@
                                         <th class="text-muted monto-grid" scope="col" style="text-align: right;">Disp</th>
                                         <th class="text-muted captura-grid" scope="col" style="text-align: right;">Por pedir</th>
                                         <th class="text-muted monto-grid" scope="col" style="text-align: right;">Especial</th>
+                                        <th class="text-muted text-center" scope="col">FecUltCompra</th>
+                                        <th class="text-muted monto-grid" scope="col" style="text-align: right;">UltPrecio</th>
+                                        <th class="text-muted text-center" scope="col">UltProv</th>
 
 
                                     </tr>
@@ -152,6 +158,7 @@
                                         <td class="text-left align-left" scope="row">{{item.itemName}}</td>
                                         <td class="text-center align-middle">{{item.abcCode}}</td>
                                         <td class="text-center align-middle">{{item.idSucursal}}</td>
+                                        <td class="text-center align-middle">{{item.nombresuc}}</td>
                                         <td class="align-middle monto-grid" style="text-align: right;">{{item.mes12}}</td>
                                         <td class="align-middle monto-grid" style="text-align: right;">{{item.mes11}}</td>
                                         <td class="align-middle monto-grid" style="text-align: right;">{{item.mes10}}</td>
@@ -170,6 +177,9 @@
                                             <input type="text" class="captura-input" autocomplete="off" spellcheck="false" v-bind:itemCode="item.itemCode" v-bind:abcCode="item.abcCode" v-bind:idSucursal="item.idSucursal" v-bind:value="item.porPedir" v-bind:oldvalue="item.porPedir" onblur="updatePorPedir(this);" onkeypress="OnlyNumbers(event, this);" onfocus="selectAllInputText(this);" />
                                         </td>
                                         <td class="align-middle monto-grid" style="text-align: right;">{{item.especial}}</td>
+                                        <td class="text-center align-middle">{{item.fechaultcompra}}</td>
+                                        <td class="align-middle monto-grid" style="text-align: right;">{{item.ultimoprecio}}</td>
+                                        <td class="text-center align-middle">{{item.ultprov}}</td>
 
                                        </tr>
                                 </tbody>
@@ -210,24 +220,59 @@
 @section scripts
 {
     <script>
-    
+        var json_sucursales = @Json.Serialize(sucursal.GetListado());
         const repository = new Repository();
         const ControllerName = '@ControllerName';
+        let gbItems = [];
+
+        function getNombreSucursal(id_sucursal) {
+            for (let i in json_sucursales) {
+                if (id_sucursal == json_sucursales[i].id_sucursal) {
+                    return json_sucursales[i].sucursal;
+                }
+            }
+            return '';
+        }
 
         /*  Generación de controladores */
         const WindowController = {
             data() {
+
+                let selectedSucursalOptionId = 0; // null;
+                let sucursalOptions = [];
+                /**/
+                sucursalOptions.push(
+                    { id: 0, name: 'Todas' },
+                );
+                /**/
+                for (let i in json_sucursales) {
+                    if (selectedSucursalOptionId == null) {
+                        selectedSucursalOptionId = json_sucursales[i].id_sucursal;
+                    }
+                    sucursalOptions.push(
+                        { id: json_sucursales[i].id_sucursal, name: json_sucursales[i].sucursal },
+                    );
+                }
+
+                let abcCodeOptions = [];
+                abcCodeOptions.push(
+                    //{ id: 0, name: 'Todas' },
+                    { id: 'A', name: 'A' },
+                    { id: 'B', name: 'B' },
+                    { id: 'C', name: 'C' },
+                    { id: 'D', name: 'D' },
+                );
+
                 return {
                     cards: [
                     ],
                     filter: {
-                        //searchText: null,
-                        //from: '@(DateTime.Now.Year)-01-01',
-                        // to: '@(DateTime.Now.Year)-12-31',
-                        // selectedStatusOptionId: 0,
-                        // statusOptions: statusOptions,
-                        //selectedSucursalOptionId: 0,
-                        //sucursalOptions: sucursalOptions
+                        itemCodeSearch: null,
+                        itemNameSearch: null,
+						selectedSucursalOptionId: selectedSucursalOptionId,
+                        sucursalOptions: sucursalOptions,
+						selectedabcCodeOptionId: 0,
+                        abcCodeOptions: abcCodeOptions
                     },
                     items: [],
                     cardsVisible: false,
@@ -237,8 +282,8 @@
 
             },
             watch: {
-
-
+                'filter.selectedabcCodeOptionId': function (newVal, oldVal) {
+                }
             },
             computed: {
 
@@ -250,7 +295,42 @@
                     }
                     let result = this.items;
 
+                    const optionSucursal = this.filter.selectedSucursalOptionId;
+                    if (optionSucursal !== 0) {
+                        result = result.filter(e => [optionSucursal].includes(e.idSucursal));
+                    }
+
+                    let abcCodeOptions = this.filter.selectedabcCodeOptionId;
+                    if (typeof abcCodeOptions != 'object') {
+                        if (abcCodeOptions !== 0) {
+                            abcCodeOptions = [abcCodeOptions];
+                        }
+                        else {
+                            abcCodeOptions = [];
+                        }
+                    }
+                    if (abcCodeOptions.length !== 0) {
+                        result = result.filter(e => abcCodeOptions.includes(e.abcCode));
+                    }
+
+                    const itemCodeText = this.filter.itemCodeSearch;
+                    if (itemCodeText && result.length !== 0) {
+                        result = result.filter(e => e.itemCode?.includes(itemCodeText));
+                    }
+                    const itemNameText = this.filter.itemNameSearch;
+                    if (itemNameText && result.length !== 0) {
+                        result = result.filter(e => e.itemName?.includes(itemNameText));
+                    }
+
                     this.vitems = result.length;
+
+                    // solo regresar los primero 1,000, que busquen el resto
+                    result = result.slice(0,1000);
+
+                    let first_page = $('#pagination_reposicion_ab a:first')[0];
+                    if (first_page) {
+                        first_page.click();
+                    }
 
                     return result;
                 },
@@ -260,8 +340,17 @@
 
                 },
                 pagination() {
+                    //console.time('tbPaginate');
                     tbPaginate("tb_reposicion_ab");
+                    //console.timeEnd('tbPaginate');
+                    //console.time('generatePagination');
                     if (typeof generatePagination !== 'undefined') { generatePagination('pagination_reposicion_ab'); }
+
+                    let first_page = $('#pagination_reposicion_ab a:first')[0];
+                    if (first_page) {
+                        first_page.click();
+                    }
+                    //console.timeEnd('generatePagination');
                 },
                 exportCSV() {
                     disableWindow(undefined, 'Exportando a CSV...');
@@ -271,12 +360,40 @@
                         // Get data
                         let result = this.items;
 
+                        const optionSucursal = this.filter.selectedSucursalOptionId;
+                        if (optionSucursal !== 0) {
+                            result = result.filter(e => [optionSucursal].includes(e.idSucursal));
+                        }
+
+                        let abcCodeOptions = this.filter.selectedabcCodeOptionId;
+                        if (typeof abcCodeOptions != 'object') {
+                            if (abcCodeOptions !== 0) {
+                                abcCodeOptions = [abcCodeOptions];
+                            }
+                            else {
+                                abcCodeOptions = [];
+                            }
+                        }
+                        if (abcCodeOptions.length !== 0) {
+                            result = result.filter(e => abcCodeOptions.includes(e.abcCode));
+                        }
+
+                        const itemCodeText = this.filter.itemCodeSearch;
+                        if (itemCodeText && result.length !== 0) {
+                            result = result.filter(e => e.itemCode?.includes(itemCodeText));
+                        }
+                        const itemNameText = this.filter.itemNameSearch;
+                        if (itemNameText && result.length !== 0) {
+                            result = result.filter(e => e.itemName?.includes(itemNameText));
+                        }
+                        
                         // definir encabezado
                         let aColsD = [
                             'itemCode',
                             'itemName',
                             'abcCode',
                             'idSucursal',
+                            'nombresuc',
                             'mes12',
                             'mes11',
                             'mes10',
@@ -293,12 +410,16 @@
                             'disponible',
                             'porPedir',
                             'especial',
+                            'fechaultcompra',
+                            'ultimoprecio',
+                            'ultprov',
                         ];
                         let aColsH = [
                             'Código',
                             'Descripción',
                             'Clasificacion',
                             'Sucursal',
+                            'NomSuc',
                             'M12',
                             'M11',
                             'M10',
@@ -315,6 +436,9 @@
                             'Disp',
                             'Por pedir',
                             'Especial',
+                            'FecUltCompra',
+                            'UltPrecio',
+                            'UltProv',
                         ];
 
                         // export csv
@@ -408,14 +532,13 @@
                     let regs = (response.success) ? response.data : [];
                     if (regs) {
 
-                        /*for (let reg of regs) {
-                            if (reg.fechaPed) {
-                                reg.fechaPed = formatDateTime(reg.fechaPed, "yyyy-MM-dd");
+                        for (let reg of regs) {
+                            if (reg.fechaultcompra) {
+                                reg.fechaultcompra = pformatDateTime(reg.fechaultcompra, "yyyy-MM-dd");
                             }
-                            reg.montoTotal = formatNumber(reg.montoTotal, "#,##0.00");
+                            //reg.montoTotal = formatNumber(reg.montoTotal, "#,##0.00");
                         
                         }
-                        */
                         
                         this.items = regs;
                         this.vitems = this.items.length;
@@ -424,7 +547,9 @@
                 }
             },
             async mounted() {
-                
+                $('#abcCodeOptions').select2().on('change', function () {
+                    controller.filter.selectedabcCodeOptionId = $(this).val();
+                });
                 await this.onLoadTable();
             }
         };
