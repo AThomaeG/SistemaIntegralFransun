@@ -15,7 +15,7 @@ namespace GF.NombreDelProyecto.Data.Models.ClasificacionInventario
         public string? clasificacion { get; set; }
         public string? mesesconsulta { get; set; }
         public int? mesesconsumo { get; set; }
-        public int? resurtido { get; set; }
+        public float? resurtido { get; set; }
         public int? creationUserId { get; set; }
         public int? LastUpdateUserId { get; set; }
         public int? UserId { get; set; }
