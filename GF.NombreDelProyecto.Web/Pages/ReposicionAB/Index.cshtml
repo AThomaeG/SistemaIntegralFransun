@@ -9,6 +9,40 @@
 
 <h1 style="margin: 5px 12px;">Reposición de Inventario A y B</h1>
 
+<style>
+    .cProm {
+        border-left: 1px solid #f0f0f0;
+    }
+
+    .cGlob, .m1_12 {
+        border-right: 1px solid #f0f0f0;
+    }
+
+    .inpsearch {
+        background-image: url(/images/search.svg);
+        background-size: 17px;
+        background-position: 97%;
+        background-repeat: no-repeat;
+    }
+
+    .paddingSpan {
+        padding: 6px 8px;
+    }
+
+    .paddingSel {
+        padding-left: 6px;
+        padding-right: 31px;
+    }
+    .porPedirSuc {
+        width: 120px;
+    }
+</style>
+<style id="css_layout">
+    .m1_1, .m1_2, .m1_3, .m1_4, .m1_5, .m1_6, .m1_7, .m1_8, .m1_9, .m1_10, .m1_11, .m1_12,
+    .m2_1, .m2_2, .m2_3, .m2_4, .m2_5, .m2_6, .m2_7, .m2_8, .m2_9, .m2_10, .m2_11, .m2_12 {
+        display: none;
+    }
+</style>
 @section Actions {
     <div id="actions_bar" class="container">
         <div class="row">
@@ -129,19 +163,31 @@
                                         <th class="text-muted text-center" scope="col">Clasificacion</th>
                                         <th class="text-muted text-center" scope="col">Sucursal</th>
                                         <th class="text-muted text-center" scope="col">NomSuc</th>
-                                        <th class="text-muted monto-grid" scope="col" style="text-align: right;">M12</th>
-                                        <th class="text-muted monto-grid" scope="col" style="text-align: right;">M11</th>
-                                        <th class="text-muted monto-grid" scope="col" style="text-align: right;">M10</th>
-                                        <th class="text-muted monto-grid" scope="col" style="text-align: right;">M9</th>
-                                        <th class="text-muted monto-grid" scope="col" style="text-align: right;">M8</th>
-                                        <th class="text-muted monto-grid" scope="col" style="text-align: right;">M7</th>
-                                        <th class="text-muted monto-grid" scope="col" style="text-align: right;">M6</th>
-                                        <th class="text-muted monto-grid" scope="col" style="text-align: right;">M5</th>
-                                        <th class="text-muted monto-grid" scope="col" style="text-align: right;">M4</th>
-                                        <th class="text-muted monto-grid" scope="col" style="text-align: right;">M3</th>
-                                        <th class="text-muted monto-grid" scope="col" style="text-align: right;">M2</th>
-                                        <th class="text-muted monto-grid" scope="col" style="text-align: right;">M1</th>
-                                        <th class="text-muted monto-grid" scope="col" style="text-align: right;">Prom</th>
+                                        <th class="text-muted monto-grid mgrid m1_1" scope="col" style="text-align: right;">enero</th>
+                                        <th class="text-muted monto-grid mgrid m1_2" scope="col" style="text-align: right;">febrero</th>
+                                        <th class="text-muted monto-grid mgrid m1_3" scope="col" style="text-align: right;">marzo</th>
+                                        <th class="text-muted monto-grid mgrid m1_4" scope="col" style="text-align: right;">abril</th>
+                                        <th class="text-muted monto-grid mgrid m1_5" scope="col" style="text-align: right;">mayo</th>
+                                        <th class="text-muted monto-grid mgrid m1_6" scope="col" style="text-align: right;">junio</th>
+                                        <th class="text-muted monto-grid mgrid m1_7" scope="col" style="text-align: right;">julio</th>
+                                        <th class="text-muted monto-grid mgrid m1_8" scope="col" style="text-align: right;">agosto</th>
+                                        <th class="text-muted monto-grid mgrid m1_9" scope="col" style="text-align: right;">septiembre</th>
+                                        <th class="text-muted monto-grid mgrid m1_10" scope="col" style="text-align: right;">octubre</th>
+                                        <th class="text-muted monto-grid mgrid m1_11" scope="col" style="text-align: right;">noviembre</th>
+                                        <th class="text-muted monto-grid mgrid m1_12" scope="col" style="text-align: right;">diciembre</th>
+                                        <th class="text-muted monto-grid mgrid m2_1" scope="col" style="text-align: right;">enero</th>
+                                        <th class="text-muted monto-grid mgrid m2_2" scope="col" style="text-align: right;">febrero</th>
+                                        <th class="text-muted monto-grid mgrid m2_3" scope="col" style="text-align: right;">marzo</th>
+                                        <th class="text-muted monto-grid mgrid m2_4" scope="col" style="text-align: right;">abril</th>
+                                        <th class="text-muted monto-grid mgrid m2_5" scope="col" style="text-align: right;">mayo</th>
+                                        <th class="text-muted monto-grid mgrid m2_6" scope="col" style="text-align: right;">junio</th>
+                                        <th class="text-muted monto-grid mgrid m2_7" scope="col" style="text-align: right;">julio</th>
+                                        <th class="text-muted monto-grid mgrid m2_8" scope="col" style="text-align: right;">agosto</th>
+                                        <th class="text-muted monto-grid mgrid m2_9" scope="col" style="text-align: right;">septiembre</th>
+                                        <th class="text-muted monto-grid mgrid m2_10" scope="col" style="text-align: right;">octubre</th>
+                                        <th class="text-muted monto-grid mgrid m2_11" scope="col" style="text-align: right;">noviembre</th>
+                                        <th class="text-muted monto-grid mgrid m2_12" scope="col" style="text-align: right;">diciembre</th>
+                                        <th class="text-muted monto-grid cProm" scope="col" style="text-align: right;">Prom</th>
                                         <th class="text-muted monto-grid" scope="col" style="text-align: right;">Disp</th>
                                         <th class="text-muted captura-grid" scope="col" style="text-align: right;">Por pedir</th>
                                         <th class="text-muted monto-grid" scope="col" style="text-align: right;">Especial</th>
@@ -160,19 +206,31 @@
                                         <td class="text-center align-middle">{{item.abcCode}}</td>
                                         <td class="text-center align-middle">{{item.idSucursal}}</td>
                                         <td class="text-center align-middle">{{item.nombresuc}}</td>
-                                        <td class="align-middle monto-grid" style="text-align: right;">{{item.mes12}}</td>
-                                        <td class="align-middle monto-grid" style="text-align: right;">{{item.mes11}}</td>
-                                        <td class="align-middle monto-grid" style="text-align: right;">{{item.mes10}}</td>
-                                        <td class="align-middle monto-grid" style="text-align: right;">{{item.mes9}}</td>
-                                        <td class="align-middle monto-grid" style="text-align: right;">{{item.mes8}}</td>
-                                        <td class="align-middle monto-grid" style="text-align: right;">{{item.mes7}}</td>
-                                        <td class="align-middle monto-grid" style="text-align: right;">{{item.mes6}}</td>
-                                        <td class="align-middle monto-grid" style="text-align: right;">{{item.mes5}}</td>
-                                        <td class="align-middle monto-grid" style="text-align: right;">{{item.mes4}}</td>
-                                        <td class="align-middle monto-grid" style="text-align: right;">{{item.mes3}}</td>
-                                        <td class="align-middle monto-grid" style="text-align: right;">{{item.mes2}}</td>
-                                        <td class="align-middle monto-grid" style="text-align: right;">{{item.mes1}}</td>
-                                        <td class="align-middle monto-grid" style="text-align: right;">{{item.prom}}</td>
+                                        <td class="align-middle monto-grid mgrid m1_1" style="text-align: right;">{{item.enero}}</td>
+                                        <td class="align-middle monto-grid mgrid m1_2" style="text-align: right;">{{item.febrero}}</td>
+                                        <td class="align-middle monto-grid mgrid m1_3" style="text-align: right;">{{item.marzo}}</td>
+                                        <td class="align-middle monto-grid mgrid m1_4" style="text-align: right;">{{item.abril}}</td>
+                                        <td class="align-middle monto-grid mgrid m1_5" style="text-align: right;">{{item.mayo}}</td>
+                                        <td class="align-middle monto-grid mgrid m1_6" style="text-align: right;">{{item.junio}}</td>
+                                        <td class="align-middle monto-grid mgrid m1_7" style="text-align: right;">{{item.julio}}</td>
+                                        <td class="align-middle monto-grid mgrid m1_8" style="text-align: right;">{{item.agosto}}</td>
+                                        <td class="align-middle monto-grid mgrid m1_9" style="text-align: right;">{{item.septiembre}}</td>
+                                        <td class="align-middle monto-grid mgrid m1_10" style="text-align: right;">{{item.octubre}}</td>
+                                        <td class="align-middle monto-grid mgrid m1_11" style="text-align: right;">{{item.noviembre}}</td>
+                                        <td class="align-middle monto-grid mgrid m1_12" style="text-align: right;">{{item.diciembre}}</td>
+                                        <td class="align-middle monto-grid mgrid m2_1" style="text-align: right;">{{item.enero}}</td>
+                                        <td class="align-middle monto-grid mgrid m2_2" style="text-align: right;">{{item.febrero}}</td>
+                                        <td class="align-middle monto-grid mgrid m2_3" style="text-align: right;">{{item.marzo}}</td>
+                                        <td class="align-middle monto-grid mgrid m2_4" style="text-align: right;">{{item.abril}}</td>
+                                        <td class="align-middle monto-grid mgrid m2_5" style="text-align: right;">{{item.mayo}}</td>
+                                        <td class="align-middle monto-grid mgrid m2_6" style="text-align: right;">{{item.junio}}</td>
+                                        <td class="align-middle monto-grid mgrid m2_7" style="text-align: right;">{{item.julio}}</td>
+                                        <td class="align-middle monto-grid mgrid m2_8" style="text-align: right;">{{item.agosto}}</td>
+                                        <td class="align-middle monto-grid mgrid m2_9" style="text-align: right;">{{item.septiembre}}</td>
+                                        <td class="align-middle monto-grid mgrid m2_10" style="text-align: right;">{{item.octubre}}</td>
+                                        <td class="align-middle monto-grid mgrid m2_11" style="text-align: right;">{{item.noviembre}}</td>
+                                        <td class="align-middle monto-grid mgrid m2_12" style="text-align: right;">{{item.diciembre}}</td>
+                                        <td class="align-middle monto-grid cProm" style="text-align: right;">{{item.prom}}</td>
                                         <td class="align-middle monto-grid" style="text-align: right;">{{item.disponible}}</td>
                                         <td class="align-middle captura-grid" style="text-align: right;">
                                             <input type="text" class="captura-input" autocomplete="off" spellcheck="false" v-bind:itemCode="item.itemCode" v-bind:abcCode="item.abcCode" v-bind:idSucursal="item.idSucursal" v-bind:value="item.porPedir" v-bind:oldvalue="item.porPedir" onblur="updatePorPedir(this);" onkeypress="OnlyNumbers(event, this);" onfocus="selectAllInputText(this);" />
@@ -396,18 +454,70 @@
                             'abcCode',
                             'idSucursal',
                             'nombresuc',
-                            'mes12',
-                            'mes11',
-                            'mes10',
-                            'mes9',
-                            'mes8',
-                            'mes7',
-                            'mes6',
-                            'mes5',
-                            'mes4',
-                            'mes3',
-                            'mes2',
-                            'mes1',
+                        ];
+                        let aColsH = [
+                            'Código',
+                            'Descripción',
+                            'Clasificacion',
+                            'Sucursal',
+                            'NomSuc',
+                        ];
+                        let aMonths = [
+                            '',
+                            'enero',
+                            'febrero',
+                            'marzo',
+                            'abril',
+                            'mayo',
+                            'junio',
+                            'julio',
+                            'agosto',
+                            'septiembre',
+                            'octubre',
+                            'noviembre',
+                            'diciembre',
+                            'enero',
+                            'febrero',
+                            'marzo',
+                            'abril',
+                            'mayo',
+                            'junio',
+                            'julio',
+                            'agosto',
+                            'septiembre',
+                            'octubre',
+                            'noviembre',
+                            'diciembre',
+                        ];
+                        let fechaCol = null;
+                        if (this.items) {
+                            for (let reg of this.items) {
+                                if (fechaCol == null) {
+                                    fechaCol = pformatDateTime(reg.fecha, "yyyy-MM-dd");
+                                    break;
+                                }
+                            }
+                        }
+
+                        // Establecer visibilidad de columnas de meses
+                        let iMCol = -1, fMCol = -1;
+                        if (fechaCol != null && fechaCol != '') {
+                            let aMCol = fechaCol.split('-');
+                            iMCol = parseInt(aMCol[1]);
+                            fMCol = iMCol + 11;
+                        }
+                        let iYear = 1;
+                        for (let iCol = 1; iCol <= 24; iCol++) {
+                            let bVisible = (iCol >= iMCol && iCol <= fMCol);
+                            if (bVisible) {
+                                aColsD.push(aMonths[iCol]);
+                                aColsH.push(aMonths[iCol]);
+                            }
+                            if (iCol == 12) {
+                                iYear = 2;
+                            }
+                        }    
+						aColsD.push(
                             'prom',
                             'disponible',
                             'porPedir',
@@ -416,25 +526,8 @@
                             'ultimoprecio',
                             'ultprov',
                             'nombreprov',
-                        ];
-                        let aColsH = [
-                            'Código',
-                            'Descripción',
-                            'Clasificacion',
-                            'Sucursal',
-                            'NomSuc',
-                            'M12',
-                            'M11',
-                            'M10',
-                            'M9',
-                            'M8',
-                            'M7',
-                            'M6',
-                            'M5',
-                            'M4',
-                            'M3',
-                            'M2',
-                            'M1',
+                        );
+                        aColsH.push(
                             'Prom',
                             'Disp',
                             'Por pedir',
@@ -443,7 +536,7 @@
                             'UltPrecio',
                             'UltProv',
                             'Proveedor',
-                        ];
+                        );
 
                         // export csv
                         var csvFile = '';
@@ -532,8 +625,26 @@
                         return;
                     }
 
-                    this.vitems = 0;
+                    let MIni = -1;
+                    let aMonths = [
+                        '',
+                        'enero',
+                        'febrero',
+                        'marzo',
+                        'abril',
+                        'mayo',
+                        'junio',
+                        'julio',
+                        'agosto',
+                        'septiembre',
+                        'octubre',
+                        'noviembre',
+                        'diciembre',
+                    ];
                     let regs = (response.success) ? response.data : [];
+                    this.vitems = 0;
+    debugger;
+                    let fechaCol = null;
                     if (regs) {
 
                         for (let reg of regs) {
@@ -541,12 +652,74 @@
                                 reg.fechaultcompra = pformatDateTime(reg.fechaultcompra, "yyyy-MM-dd");
                             }
                             //reg.montoTotal = formatNumber(reg.montoTotal, "#,##0.00");
-                        
+                        	if (fechaCol == null) {
+                                fechaCol = pformatDateTime(reg.fecha, "yyyy-MM-dd");
+                            }
+
+                            if (MIni == -1 && fechaCol != null && fechaCol != '') {
+                                let aMCol = fechaCol.split('-');
+                                MIni = parseInt(aMCol[1]);
+                            }
+
+                            if (MIni != -1) {
+                                let auxMIni = MIni;
+                                for (let MIndex=12; MIndex>0; MIndex--) {
+                                    let sMonth = aMonths[auxMIni];
+                                    let vMonth = reg['mes'+MIndex];
+                                    reg[sMonth] = vMonth;
+                                    auxMIni++;
+                                    if (auxMIni > 12) {
+                                        auxMIni = 1;
+                                    }
+                                }
+                            }
                         }
                         
                         this.items = regs;
                         this.vitems = this.items.length;
                     }
+
+                    // Establecer visibilidad de columnas de meses
+                    let iMCol = -1, fMCol = -1;
+                    if (fechaCol != null && fechaCol != '') {
+                        let aMCol = fechaCol.split('-');
+                        iMCol = parseInt(aMCol[1]);
+                        fMCol = iMCol + 11;
+                    }
+                    let aMVCols = [], aMHCols = [], iYear = 1, iCssCol = 1;
+                    for (let iCol = 1; iCol <= 24; iCol++) {
+                        let bVisible = (iCol >= iMCol && iCol <= fMCol);
+                        if (bVisible) {
+                            aMVCols.push('.m' + iYear + '_' + iCssCol);
+                        }
+                        else {
+                            aMHCols.push('.m' + iYear + '_' + iCssCol);
+                        }
+                        iCssCol++;
+                        if (iCol == 12) {
+                            iYear = 2;
+                            iCssCol = 1;
+                        }
+                    }
+                    let oCSS = document.getElementById('css_layout');
+                    if (oCSS) {
+                        let sCSSV = aMVCols.join(', ') + ' { display: ""; } ';
+                        let sCSSH = aMHCols.join(', ') + ' { display: none; } ';
+                        if (navigator.userAgent.indexOf('Trident/') != -1 && navigator.userAgent.indexOf('MSIE ') == -1) {
+                            oCSS.outerHTML = sCSSV + sCSSH;
+                        }
+                        else if (oCSS.styleSheet) {
+                            oCSS.styleSheet.cssText = sCSSV + sCSSH;
+                        }
+                        else if (oCSS.sheet && oCSS.sheet.cssText) {
+                            oCSS.sheet.cssText = sCSSV + sCSSH;
+                        }
+                        else {
+                            oCSS.innerHTML = sCSSV + sCSSH;
+                        }
+                    }
+                    //
+
                     this.isLoading = false;
                 }
             },
