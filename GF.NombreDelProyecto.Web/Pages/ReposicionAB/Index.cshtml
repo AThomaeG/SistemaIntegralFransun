@@ -148,6 +148,7 @@
                                         <th class="text-muted text-center" scope="col">FecUltCompra</th>
                                         <th class="text-muted monto-grid" scope="col" style="text-align: right;">UltPrecio</th>
                                         <th class="text-muted text-center" scope="col">UltProv</th>
+                                        <th class="text-muted text-center" scope="col">Proveedor</th>
 
 
                                     </tr>
@@ -180,6 +181,7 @@
                                         <td class="text-center align-middle">{{item.fechaultcompra}}</td>
                                         <td class="align-middle monto-grid" style="text-align: right;">{{item.ultimoprecio}}</td>
                                         <td class="text-center align-middle">{{item.ultprov}}</td>
+                                        <td class="text-left align-middle">{{item.nombreprov}}</td>
 
                                        </tr>
                                 </tbody>
@@ -413,6 +415,7 @@
                             'fechaultcompra',
                             'ultimoprecio',
                             'ultprov',
+                            'nombreprov',
                         ];
                         let aColsH = [
                             'Código',
@@ -439,6 +442,7 @@
                             'FecUltCompra',
                             'UltPrecio',
                             'UltProv',
+                            'Proveedor',
                         ];
 
                         // export csv

@@ -35,6 +35,7 @@ namespace GF.NombreDelProyecto.Data.Models.ReposicionAB
         public DateTime fechaultcompra { get; set; }
         public decimal ultimoprecio { get; set; }
         public string? ultprov { get; set; }
+        public string? nombreprov { get; set; }
 
     }
 }
