@@ -378,7 +378,7 @@
                 let row_inventario = response.data[i];
                 aHTML.push('<tr>');
                 aHTML.push('  <td>' + row_inventario.idAlmacen + '</td>');
-                aHTML.push('  <td>' + row_inventario.ultimov + '</td>');
+                aHTML.push('  <td class="text-center">' + row_inventario.ultimov + '</td>');
                 aHTML.push('  <td class="text-end" >' + formatNumber(row_inventario.existencia, "#,##0.00") + '</td>');
                 aHTML.push('</tr>');
             }
@@ -1065,7 +1065,7 @@
                             <thead>
                                 <tr>
                                     <th scope="col">Almacén</th>
-                                    <th scope="col" class="text-end">Ult Movimiento</th>
+                                    <th scope="col" class="text-center">Ult Movimiento</th>
                                     <th scope="col" class="text-end">Existencia</th>
                                 </tr>
                             </thead>
