@@ -34,10 +34,10 @@ namespace GF.NombreDelProyecto.Data.Models.Inventario
 
             try
             {
-                string query = "select IDAlmacen, Existencia from [USC-SDBM].[SEQUS_App].[dbo].[vw_ArticuloAlmacenVRS] " +
-                               "Where IDArticulo='" + request.ItemId + "'";
+                //string query = "select IDAlmacen, Existencia from [USC-SDBM].[SEQUS_App].[dbo].[vw_ArticuloAlmacenVRS] " +
+                //               "Where IDArticulo='" + request.ItemId + "'";
 
-                                
+                string query = "EXEC DispAlma '" + request.ItemId + "', 0 ";               
                 acciones = _connection.Query<InventariosResponse>(query).ToArray();
             }
             catch (Exception exception)
