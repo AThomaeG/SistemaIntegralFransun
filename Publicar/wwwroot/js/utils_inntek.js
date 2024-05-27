@@ -248,27 +248,32 @@ function gotoAccept(accept_request, HandleAcceptResponse) {
 	inntek_repository.Items.Accept(accept_request)
 		.then(HandleAcceptResponse);
 }
-function disableWindow(checkModal) {
+function disableWindow(checkModal, sTextLoading) {
 	if (checkModal == undefined) { checkModal = false; }
+	if (sTextLoading == undefined) { sTextLoading = ''; }
 	let fullscreen = $('#fullscreen')[0];
 	if (!fullscreen) {
 		fullscreen = document.createElement('DIV');
 		fullscreen.id = 'fullscreen';
 		fullscreen.className = 'fullscreen';
 		fullscreen.style.display = "none";
-		fullscreen.innerHTML = '<div class="spinner-border text-primary" role="status" style="margin-top: 105px;"><span class="visually-hidden">Loading...</span></div>';
+		fullscreen.innerHTML = '<div class="spinner-border text-primary" role="status" style="margin-top: 105px;"><span class="visually-hidden">Loading...</span></div>' +
+							'<div id="lblLoading" style="margin-top: 21px;font-size: 28px;font-weight: bold;"></div>' 
+		;
 		document.body.appendChild(fullscreen);
 	}
 	fullscreen.style.zIndex = 35;
 	if (checkModal) {
 		fullscreen.style.zIndex = parseInt($('#' + modalActive).css('z-index')) + 1
 	}
+	$('#lblLoading').html(sTextLoading);
 	fullscreen.style.display = '';
 }
 function enableWindow() {
 	let fullscreen = $('#fullscreen');
 	if (fullscreen.length > 0) {
 		fullscreen.css('display', 'none');
+		$('#lblLoading').html('');
 	}
 }
 function OnlyNumbers(e, objInput) {
@@ -281,7 +286,12 @@ function OnlyNumbers(e, objInput) {
 		if (typeof (e.stopPropagation) != 'undefined') {
 			e.stopPropagation();
 		}
-		$(objInput).parent().parent().parent().next().find('input').focus();
+		if (objInput.className == 'captura-input cPPS') {
+			$(objInput.parentElement.parentElement).find('.cPP').focus();
+		}
+		else {
+			$(objInput).parent().parent().parent().next().find('input.cPPS').focus();
+		}
 		return;
 	}
 	let c = Chr(key);
@@ -328,6 +338,18 @@ function selectAllInputText(objInput) {
 }
 function Chr(AsciiNum) {
 	return String.fromCharCode(AsciiNum)
+}
+function pformatDateTime(fecha, sFormat) {
+	if ((fecha + '').indexOf('0001-01-01') === 0 || (fecha + '').indexOf('1900-01-01') === 0) {
+		return '';
+	}
+	else {
+		if ((fecha + '').indexOf('T') != -1) {
+			let aTmp = (fecha + '').split('T');
+			fecha = aTmp[0];
+		}
+		return formatDateTime(fecha, sFormat);
+	}
 }
 
 /* PAGINATE */

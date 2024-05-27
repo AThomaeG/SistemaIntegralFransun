@@ -463,6 +463,12 @@ class ClasificacionInventarioController {
 		return Requests('POST', this.Url + "/GetClasificacionInventario", request);
 	}
 
+	Save(request) {
+		let controller = request.controller;
+
+		return Requests('POST', this.Url + "/Save", request);
+	}
+
 	SetEstatus(request) {
 		return Requests('POST', this.Url + "/SetEstatus", request);
 	}
