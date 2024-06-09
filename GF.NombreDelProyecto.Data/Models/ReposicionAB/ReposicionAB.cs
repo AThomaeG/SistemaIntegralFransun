@@ -101,5 +101,25 @@ namespace GF.NombreDelProyecto.Data.Models.ReposicionAB
             return resultado;
         }
 
+        public ReposicionABRepDisponible[] ReporteDisponible()
+        {
+            ReposicionABRepDisponible[] resultado = null;
+            try
+            {
+                string query = "EXEC SP_reporte_disponible ''";
+                resultado = _connection.Query<ReposicionABRepDisponible>(query).ToArray();
+            }
+            catch (Exception exception)
+            {
+                throw exception;
+            }
+            finally
+            {
+                //_connection?.Dispose();
+            }
+
+            return resultado;
+        }
+
     }
 }

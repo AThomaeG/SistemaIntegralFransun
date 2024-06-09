@@ -63,5 +63,13 @@ namespace GF.SistemaIntegralFransun.Web.Controllers
 
             return response;
         }
+
+        [Route("api/ReposicionAB/ReporteDisponible")]
+        [HttpGet]
+        [HttpPost]
+        public ReposicionABRepDisponible[] ReporteDisponible()
+        {
+            return _context.ReposicionAB.ReporteDisponible();
+        }
     }
 }

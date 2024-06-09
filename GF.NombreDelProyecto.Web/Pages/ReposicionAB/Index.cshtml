@@ -71,11 +71,11 @@
                         </svg>
                         <span class="d-none d-lg-inline-block ms-2">Actualizar Cálculo</span>
                     </button>
-                    <button title="Generar Reporte" onclick="generarPedidosAuto();" name="GenerarReporte" class="btn btn-nav-option" type="button">
+                    <button title="Reporte de Disponible" onclick="generarReporteDisponible();" name="ReporteDisponible" class="btn btn-nav-option" type="button">
                         <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-box-seam-fill" viewBox="0 0 16 16">
                             <path fill-rule="evenodd" d="M15.528 2.973a.75.75 0 0 1 .472.696v8.662a.75.75 0 0 1-.472.696l-7.25 2.9a.75.75 0 0 1-.557 0l-7.25-2.9A.75.75 0 0 1 0 12.331V3.669a.75.75 0 0 1 .471-.696L7.443.184l.01-.003.268-.108a.75.75 0 0 1 .558 0l.269.108.01.003zM10.404 2 4.25 4.461 1.846 3.5 1 3.839v.4l6.5 2.6v7.922l.5.2.5-.2V6.84l6.5-2.6v-.4l-.846-.339L8 5.961 5.596 5l6.154-2.461z" />
                         </svg>
-                        <span class="d-none d-lg-inline-block ms-2">Reporte</span>
+                        <span class="d-none d-lg-inline-block ms-2">Reporte de Disponible</span>
                     </button>
                 </div>
            </div>
@@ -643,7 +643,6 @@
                     ];
                     let regs = (response.success) ? response.data : [];
                     this.vitems = 0;
-    debugger;
                     let fechaCol = null;
                     if (regs) {
 
@@ -780,6 +779,107 @@
         }
         function HandleUpdatePorPedirResponse(response) {
             enableWindow();
+        }
+
+        async function generarReporteDisponible() {
+            if (window.confirm('¿Deseas generar el Reporte de Disponible?')) {
+                try {
+                    disableWindow();
+                    response = await repository.ReposicionAB.ReporteDisponible();
+
+                    let aColsD = [
+                        'fecha',
+                        'almacen',
+                        'nombreAlmacen',
+                        'itemcode',
+                        'itemname',
+                        'abccode',
+                        'disponible',
+                        'especial',
+                        'costoUnitario',
+                    ];
+                    let aColsH = [
+                        'Fecha',
+                        'Almacen',
+                        'Nombre Almacen',
+                        'itemcode',
+                        'itemname',
+                        'abccode',
+                        'Disponible',
+                        'Especial',
+                        'Costo Unitario',
+                    ];
+
+                    // export csv
+                    var csvFile = '';
+
+                    // header
+                    let data = [];
+                    let ntop = aColsH.length;
+                    for (let i = 0; i < ntop; i++) {
+                        let val = aColsH[i];
+                        data.push(val);
+                    }
+                    csvFile += data.join(',') + '\n';
+
+                    // data
+                    if (response) {
+                        for (let reg of response) {
+                            data = [];
+                            ntop = aColsD.length;
+                            for (i = 0; i < ntop; i++) {
+                                let val = reg[aColsD[i]] + '';
+                                val = val.replace(/"/g, '""');
+                                if (aColsD[i] == 'fecha') {
+                                    val = '"' + pformatDateTime(val, "yyyy-MM-dd") + '"';
+                                }
+                                else if (aColsD[i] == 'almacen' || aColsD[i] == 'nombreAlmacen' || aColsD[i] == 'itemcode' || aColsD[i] == 'itemname' || aColsD[i] == 'abccode') {
+                                    val = val.replace(new RegExp(String.fromCharCode(13), 'g'), ' ');
+                                    val = val.replace(new RegExp(String.fromCharCode(10), 'g'), ' ');
+                                    if (val.indexOf(',') == -1) {
+                                        val = '="' + val + '"';
+                                    }
+                                    else {
+                                        val = '"' + val + '"';
+                                    }
+                                }
+                                else if (val.search(/("|,|\n)/g) >= 0) {
+                                    val = '"' + val + '"';
+                                }
+
+                                data.push(val);
+                            }
+                            csvFile += data.join(',') + '\n';
+                        }
+                    }
+
+                    var blob = new Blob(["\ufeff", csvFile], { type: 'text/csv;charset=utf-8;' });
+                    // IE 10+
+                    if (navigator.msSaveBlob) {
+                        navigator.msSaveBlob(blob, "reporte_de_disponible.csv");
+                    } else {
+                        var link = document.createElement("a");
+                        // feature detection
+                        if (link.download !== undefined) {
+                            // Browsers that support HTML5 download attribute
+                            var url = URL.createObjectURL(blob);
+                            link.setAttribute("href", url);
+                            link.setAttribute("download", "reporte_de_disponible.csv");
+                            link.style.visibility = 'hidden';
+                            document.body.appendChild(link);
+                            link.click();
+                            document.body.removeChild(link);
+                        }
+                    }
+                }
+                catch (error) {
+                    enableWindow();
+                    console.log(error);
+                    alert(error.title + "\n" + error.Message);
+                    return;
+                }
+                enableWindow();
+            }
         }
     </script>
 }

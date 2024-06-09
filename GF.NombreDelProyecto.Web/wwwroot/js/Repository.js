@@ -424,6 +424,10 @@ class ReposicionABController {
 	UpdatePorPedir(request) {
 		return Requests('POST', this.Url + "/UpdatePorPedir", request);
 	}
+
+	ReporteDisponible(request) {
+		return Requests('POST', this.Url + "/ReporteDisponible", request);
+	}
 }
 
 class CampaniasController {
