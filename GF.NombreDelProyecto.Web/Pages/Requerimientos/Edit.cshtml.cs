@@ -29,9 +29,11 @@ namespace GF.SistemaIntegralFransun.Web.Pages.Requerimientos
         public string? IDAsesor { get; set; }
         public string? Fecha_Actualizacion { get; set; }
         public string? Fecha_Creacion { get; set; }
-      
-       //public CotizacionesActividades[]? actividades { get; set; }
-       public RequerimientosRefacciones[]? refaccionesReq { get; set; }
+        public string? IdCliente { get; set; }
+        public string? Cliente { get; set; }
+
+        //public CotizacionesActividades[]? actividades { get; set; }
+        public RequerimientosRefacciones[]? refaccionesReq { get; set; }
        // public CotizacionesSeguimiento? seguimiento { get; set; }
 
         public async Task<IActionResult> OnGetAsync(string? ReqID)

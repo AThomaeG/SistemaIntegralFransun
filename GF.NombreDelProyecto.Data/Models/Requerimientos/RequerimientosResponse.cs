@@ -19,6 +19,7 @@ namespace GF.NombreDelProyecto.Data.Models.Requerimientos
         public int? Cubierto { get; set; }
         public decimal MontoTotal { get; set; }
         public string? IDAsesor { get; set; }
+        public string? cliente { get; set; }
 
 
     }

@@ -121,6 +121,7 @@ namespace GF.NombreDelProyecto.Data.Models.Requerimientos
                         @SucursalID = request.SucursalID,
                         @FechaReq = request.FechaReq.ToString("yyyyMMdd") ?? null,
                         @Tipo = request.Tipo,
+                        @IDCliente = request.Codigo,
                         @AsesorID = request.IDAsesor,
                         @UserId = request.UserId,
                         @Error = 0
@@ -137,6 +138,7 @@ namespace GF.NombreDelProyecto.Data.Models.Requerimientos
                         @ReqID = request.ReqID,
                         @FechaReq = request.FechaReq.ToString("yyyyMMdd") ?? null,
                         @Tipo = request.Tipo,
+                        @IDCliente = request.Codigo,
                         @AsesorID = request.IDAsesor,
                         @UserId = request.UserId,
                         @Error = 0

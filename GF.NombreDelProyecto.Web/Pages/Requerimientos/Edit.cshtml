@@ -26,8 +26,8 @@
 <script>
     var ControllerName = '@ControllerName';
     var json_refacciones_req = @Json.Serialize(@Model.refaccionesReq);
-    var fieldForms = ['ReqID', 'Un_id', 'opcion1', 'FechaReq', 'PedidoID', 'Cubierto', 'FechaCubierto', 'Estado', 'MontoTotal', 'IDAsesor'];
-    var labelForms = ['Folio', 'Un_id',    'Tipo', 'Fecha Requerida', 'Pedido', 'Cubierto', 'Fecha Cubierto', 'Estado', 'Monto', 'Asesor'];
+    var fieldForms = ['ReqID', 'Un_id', 'opcion1', 'FechaReq', 'PedidoID', 'Cubierto', 'FechaCubierto', 'Estado', 'MontoTotal', 'IDAsesor', 'Codigo'];
+    var labelForms = ['Folio', 'Un_id', 'Tipo', 'Fecha Requerida', 'Pedido', 'Cubierto', 'Fecha Cubierto', 'Estado', 'Monto', 'Asesor' , 'Cliente'];
     var json_agentes = @Json.Serialize(json_agentes);
     var aAgentes = [];
    
@@ -704,6 +704,31 @@
 
                         <br>
 
+                        <h5>Datos del Cliente</h5>
+                        <label class="labelH5">Información del cliente.</label>
+                        <hr class="hrH5">
+
+                        <div class="row">
+                            <div class="form-group col-md-3">
+                                <label for="Codigo">Código *</label>
+                                <input type="text" class="form-control form-control-sm" id="Codigo" placeholder="Código" required readonly asp-for="IdCliente">
+                            </div>
+                            <div class="form-group col-md-9">
+                                <label for="Cliente">Cliente</label>
+                                <div class="input-group">
+                                    <input type="search" class="form-control form-control-sm" id="Cliente" placeholder="Cliente" asp-for="Cliente">
+                                    <div class="input-group-append">
+                                        <button class="btn btn-outline-secondary btnBuscar" type="button" controller="Clientes" showcols="nombre" setinputs="Codigo=idCliente,Cliente=nombre">Buscar</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <br>
+
+                        <h5>Datos del Asesor</h5>
+                        <label class="labelH5">Información del asesor.</label>
+                        <hr class="hrH5">
                         <div class="row">
                             <div class="form-group col-md-3">
                                 <label for="Departamento">Clave del Asesor</label>
@@ -797,179 +822,10 @@
                             </div>
                         </div>
                     </div>
-                    <!--
-                    <div class="tab-pane fade" id="seguimiento" role="tabpanel" aria-labelledby="seguimiento-tab">
-
-                        <div class="bd-example">
-                            <div class="row">
-                                <div class="form-group col-md-1">
-                                    &nbsp;
-                                </div>
-                                <div class="form-group col-md-4">
-                                    <label for="Fecha_creacion_seguimiento" class="lbl_readonly">Fecha de Creación</label>
-                                </div>
-                                <div class="form-group col-md-3">
-                                    <input type="text" class="form-control form-control-sm input_readonly" id="Fecha_creacion_seguimiento" placeholderx="Fecha de Creación" readonly asp-for="seguimiento.fc_creacion">
-                                </div>
-                            </div>
-
-                            <div class="row">
-                                <div class="form-group col-md-1">
-                                    &nbsp;
-                                </div>
-                                <div class="form-group col-md-4">
-                                    <label for="Fecha_envio_cliente_seguimiento" class="lbl_readonly">Fecha de Envío al Cliente</label>
-                                </div>
-                                <div class="form-group col-md-3">
-                                    <input type="text" class="form-control form-control-sm input_readonly" id="Fecha_envio_cliente_seguimiento" placeholderx="Fecha de Envío al Cliente" readonly asp-for="seguimiento.fc_autorizacion">
-                                </div>
-                            </div>
-
-                            <div class="row">
-                                <div class="form-group col-md-1">
-                                    &nbsp;
-                                </div>
-                                <div class="form-group col-md-4">
-                                    <label for="Fecha_aceptacion_cliente_seguimiento" class="lbl_readonly">Fecha de Aceptación del Cliente</label>
-                                </div>
-                                <div class="form-group col-md-3">
-                                    <input type="text" class="form-control form-control-sm input_readonly" id="Fecha_aceptacion_cliente_seguimiento" placeholderx="Fecha de Aceptación del Cliente" readonly asp-for="seguimiento.fc_aceptacion">
-                                </div>
-                            </div>
-
-                            <div class="row">
-                                <div class="form-group col-md-1">
-                                    &nbsp;
-                                </div>
-                                <div class="form-group col-md-4">
-                                    <label for="Fecha_aprobacion_area_credito_seguimiento" class="lbl_readonly">Fecha de Aprobación del Área de Crédito</label>
-                                </div>
-                                <div class="form-group col-md-3">
-                                    <input type="text" class="form-control form-control-sm input_readonly" id="Fecha_aprobacion_area_credito_seguimiento" placeholderx="Fecha de Aprobación del Área de Crédito" readonly asp-for="seguimiento.fc_aprobacion">
-                                </div>
-                            </div>
-
-                            <div class="row">
-                                <div class="form-group col-md-1">
-                                    &nbsp;
-                                </div>
-                                <div class="form-group col-md-4">
-                                    <label for="Fecha_facturacion_seguimiento" class="lbl_readonly">Fecha de Facturación</label>
-                                </div>
-                                <div class="form-group col-md-3">
-                                    <input type="text" class="form-control form-control-sm input_readonly" id="Fecha_facturacion_seguimiento" placeholderx="Fecha de Facturación" readonly asp-for="seguimiento.fc_facturacion">
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    -->
+ 
                 </div>
             </div>
 
-            <!--  
-            <div class="col-md-3">
-                <ul class="nav nav-tabs" id="tabResumen" role="tablist">
-                    <li class="nav-item" role="presentation">
-                        <button class="nav-link active" id="resumen-tab" data-bs-toggle="tab" data-bs-target="#resumen" type="button" role="tab" aria-controls="resumen" aria-selected="true">Resumen y referencias</button>
-                    </li>
-                </ul>
-
-                <div class="tab-content" id="tabResumenContent">
-                    <div class="tab-pane fade show active" id="resumen" role="tabpanel" aria-labelledby="resumen-tab">
-                        <div class="bd-example">
-
-                            <div class="row row_margin">
-                                <div class="form-group col-md-4">
-                                    <label for="Cotizacion_resumen" class="lbl_readonly">Cotización</label>
-                                </div>
-                                <div class="form-group col-md-8">
-                                    <input type="text" class="form-control form-control-sm input_readonly" id="Cotizacion_resumen" placeholder="Cotización" readonly asp-for="FolioCotizacion">
-                                </div>
-                            </div>
-
-                            <div class="row row_margin">
-                                <div class="form-group col-md-4">
-                                    <label for="Unidad_resumen" class="lbl_readonly">Unidad</label>
-                                </div>
-                                <div class="form-group col-md-8">
-                                    <input type="text" class="form-control form-control-sm input_readonly" id="Unidad_resumen" placeholder="Unidad" readonly asp-for="Id_Unidad">
-                                </div>
-                            </div>
-
-                            <div class="row row_margin">
-                                <div class="form-group col-md-4">
-                                    <label for="Tipo_resumen" class="lbl_readonly">Tipo</label>
-                                </div>
-                                <div class="form-group col-md-8">
-                                    <input type="text" class="form-control form-control-sm input_readonly" id="Tipo_resumen" placeholder="Tipo" readonly asp-for="Servicio">
-                                </div>
-                            </div>
-
-                            <div class="row row_margin">
-                                <div class="form-group col-md-4">
-                                    <label for="Cliente_resumen" class="lbl_readonly">Cliente</label>
-                                </div>
-                                <div class="form-group col-md-8">
-                                    <input type="text" class="form-control form-control-sm input_readonly" id="Cliente_resumen" placeholder="Cliente" readonly asp-for="Cliente">
-                                </div>
-                            </div>
-
-                            <br>
-
-                            <div class="row row_margin">
-                                <div class="form-group col-md-12">
-                                    <label class="lbl_readonly" style="font-weight: bold;">Total de costos</label>
-                                </div>
-                            </div>
-
-                            <div class="row">
-                                <div class="form-group col-md-7">
-                                    <label class="lbl_costos_desc">Mano de Obra</label>
-                                </div>
-                                <div class="form-group col-md-5 text-right">
-                                    <label id="lbl_monto_mo" class="lbl_costos_monto">Model.Monto_Mo MXN</label>
-                                </div>
-                            </div>
-
-                            <div class="row">
-                                <div class="form-group col-md-7">
-                                    <label class="lbl_costos_desc">Refacciones y Consumibles</label>
-                                </div>
-                                <div class="form-group col-md-5 text-right">
-                                    <label id="lbl_monto_ref" class="lbl_costos_monto">Model.Monto_Ref MXN</label>
-                                </div>
-                            </div>
-
-                            <div class="row row_margin">
-                                <div class="form-group col-md-7">
-                                    <label class="lbl_costos_desc">Servicios Externo</label>
-                                </div>
-                                <div class="form-group col-md-5 text-right">
-                                    <label id="lbl_monto_serv_ext" class="lbl_costos_monto">Model.Serv_Ext MXN</label>
-                                </div>
-                            </div>
-
-                            <div class="row row_margin row_costo_total">
-                                <div class="form-group col-md-7">
-                                    <label class="lbl_costos_desc">Costo Total</label>
-                                </div>
-                                <div class="form-group col-md-5 text-right">
-                                    <label id="lbl_MontoTotal" class="lbl_costos_monto">Model.Total MXN</label>
-                                </div>
-                            </div>
-
-                            <br>
-
-                            <div class="row">
-                                <div class="form-group col-md-12">
-                                    <label class="lbl_readonly" style="font-weight: bold; text-align: center;">Fecha de último cambio de estatus: <span id="Fecha_ultimo_estatus">@Model.Fecha_Actualizacion</span></label>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>         
-            -->
         </div>
     </div>
     <!-- Button trigger modal -->
@@ -1028,14 +884,6 @@
                             <input type="number" class="form-control form-control-sm" id="modalPrecioUnit" placeholder="Precio Unitario" required onkeypress="OnlyFloat();">
                         </div>
                     </div>
-                    <!--
-                    <div class="row" style="padding-top: 8px;">
-                        <div class="form-group col-md-1"></div>
-                        <div class="form-group col-md-10">
-                            <label for="modalRefaccionNotas">Notas</label>
-                            <textarea class="form-control form-control-sm" id="modalRefaccionNotas" placeholder="Notas"></textarea>
-                        </div>
-                    </div>-->
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" id="btnRefaccionesCerrar">Cerrar</button>
