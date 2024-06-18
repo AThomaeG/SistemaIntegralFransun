@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Mvc.RazorPages;
 
 namespace GF.SistemaIntegralFransun.Web.Pages.Requerimientos
 {
+    using GF.NombreDelProyecto.Data.Models.Cotizaciones;
     using GF.NombreDelProyecto.Data.Models.Requerimientos;
     using GF.NombreDelProyecto.Data.Models.TipoServs;
     using Microsoft.AspNetCore.Mvc.Rendering;
@@ -55,10 +56,11 @@ namespace GF.SistemaIntegralFransun.Web.Pages.Requerimientos
             this.IDAsesor = requerimiento.IDAsesor;
             /*this.Fecha_Actualizacion = requerimiento.Fecha_Actualizacion;
             this.Fecha_Creacion = requerimiento.Fecha_Creacion;*/
-    
+            this.IdCliente = requerimiento.IdCliente;
+            this.Cliente = requerimiento.Cliente;
 
-           // this.actividades = oCotizacion.GetActividades(this.Un_id, this.Nofolio);
-           this.refaccionesReq = oRequerimiento.GetRefaccionesReq(this.Un_id, this.ReqID);
+            // this.actividades = oCotizacion.GetActividades(this.Un_id, this.Nofolio);
+            this.refaccionesReq = oRequerimiento.GetRefaccionesReq(this.Un_id, this.ReqID);
            // this.seguimiento = oCotizacion.GetSeguimiento(this.Un_id, this.Nofolio);
 
             return Page();
