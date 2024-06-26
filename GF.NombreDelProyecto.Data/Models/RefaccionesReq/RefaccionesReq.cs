@@ -84,6 +84,7 @@ namespace GF.NombreDelProyecto.Data.Models.RefaccionesReq
                         @PrecioU = request.precioU,
                         @Cubierto = 0,
                         // @FechaCubierto = "",
+                        
                         @UserId = request.UserId,
                         @Error = 0
                     };
