@@ -156,6 +156,8 @@
         let cantidad = '';
         let unidad = '';
         let precioUnit = '';
+        let clasificacion = '';
+        let costo = '';
         let refaccionNotas = '';
         modalActive = 'refaccionesModal';
         $('#modalRefaccionId').val(refaccionId);
@@ -165,6 +167,8 @@
         $('#modalCantidad').val(cantidad);
         $('#modalUnidad').val(unidad);
         $('#modalPrecioUnit').val(precioUnit);
+        $('#modalClasificacion').val(clasificacion);
+        $('#modalCosto').val(costo);
         $('#modalRefaccionNotas').val(refaccionNotas);
         $('#btnRefaccionesModal').trigger('click');
     }
@@ -182,6 +186,8 @@
                 $('#modalCantidad').val(refaccion_req.cantidad);
                 $('#modalUnidad').val(refaccion_req.unidad);
                 $('#modalPrecioUnit').val(refaccion_req.precioU);
+                $('#modalClasificacion').val(refaccion_req.clasificacion);
+                $('#modalCosto').val(refaccion_req.costo);
                 $('#modalTotal').val(refaccion_req.Total);
                 //$('#modalRefaccionNotas').val(refaccion.notas);
                 $('#btnRefaccionesModal').trigger('click');
@@ -197,11 +203,14 @@
         let refaccionId = $('#modalRefaccionId').val();
         let CodigoRefaccion = $('#modalCodigoRefaccion').val().trim();
         let cantidad = parseFloat($('#modalCantidad').val().trim());
-        let unidad = $('#modalUnidad').val().trim();
+        let unidad = $('#modalUnidad').val().trim();        
         let precioUnit = parseFloat($('#modalPrecioUnit').val().trim());
+        let clasificacion = $('#modalClasificacion').val().trim();
+        let costo = parseFloat($('#modalCosto').val().trim());
        // let refaccionNotas = $('#modalRefaccionNotas').val().trim();
         if (isNaN(cantidad)) { cantidad = 0; }
         if (isNaN(precioUnit)) { precioUnit = 0; }
+        if (isNaN(costo)) { costo = 0; }
 
         // validar campos requisito
         if (CodigoRefaccion == '') {
@@ -227,7 +236,9 @@
             ItemId: CodigoRefaccion,
             cantidad: cantidad,
             Unidad: unidad,
-            precioU: precioUnit
+            precioU: precioUnit,
+            clasificacion: clasificacion,
+            costo: costo,
             //notas: refaccionNotas
         };
         gotoSaveModal(save_request, HandleSaveModalRefaccionReqResponse);
@@ -857,7 +868,7 @@
                                 <input type="search" class="form-control form-control-sm" id="modalRefaccion" placeholder="Refacción">
                                 <div class="input-group-append">
                                     <!-- <button class="btn btn-outline-secondary btnBuscar" type="button" controller="Refacciones" showcols="nombreArticulo" setinputs="modalCodigoRefaccion=idArticulo,modalRefaccion=nombreArticulo,modalUnidad=um">Buscar</button>-->
-                                   <button id="btnModalSearchRefaccion" class="btn btn-outline-secondary btnBuscar" type="button" controller="Refacciones" showcols="nombreArticulo" setinputs="modalCodigoRefaccion=idArticulo,modalRefaccion=nombreArticulo,modalUnidad=um,modalPrecioUnit=costounitario">Buscar</button>
+                                    <button id="btnModalSearchRefaccion" class="btn btn-outline-secondary btnBuscar" type="button" controller="Refacciones" showcols="nombreArticulo" setinputs="modalCodigoRefaccion=idArticulo,modalRefaccion=nombreArticulo,modalUnidad=um,modalPrecioUnit=costounitario,modalCosto=costounitario,modalClasificacion=clasificacion">Buscar</button>
 
                                 </div>
                             </div>
@@ -882,6 +893,20 @@
                         <div class="form-group col-md-10">
                             <label for="modalPrecioUnit">Precio Unitario</label>
                             <input type="number" class="form-control form-control-sm" id="modalPrecioUnit" placeholder="Precio Unitario" required onkeypress="OnlyFloat();">
+                        </div>
+                    </div>                    
+                    <div class="row" style="padding-top: 8px;">
+                        <div class="form-group col-md-1"></div>
+                        <div class="form-group col-md-10">
+                            <label for="modalCosto">Costo</label>
+                            <input type="number" class="form-control form-control-sm" id="modalCosto" placeholder="Costo" onkeypress="OnlyFloat();">
+                        </div>
+                    </div>
+                    <div class="row" style="padding-top: 8px;">
+                        <div class="form-group col-md-1"></div>
+                        <div class="form-group col-md-10">
+                            <label for="modalClasificacion">Clasificación</label>
+                            <input type="text" class="form-control form-control-sm" id="modalClasificacion" placeholder="Clasificación" required readonly>
                         </div>
                     </div>
                 </div>

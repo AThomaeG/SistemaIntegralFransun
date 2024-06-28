@@ -24,5 +24,8 @@ namespace GF.NombreDelProyecto.Data.Models.Requerimientos
         public int? Cubierto { get; set; }
         public DateTime FechaCubierto { get; set; }
         public decimal? grantotal { get; set; }
+
+        public string? Clasificacion { get; set; }
+        public decimal? Costo { get; set; }
     }
 }

@@ -21,6 +21,5 @@ namespace GF.NombreDelProyecto.Data.Models.Requerimientos
         public int? UserId { get; set; }
         public string? Cliente { get; set; }
         public string? Codigo { get; set; }
-
     }
 }

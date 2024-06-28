@@ -26,5 +26,8 @@ namespace GF.NombreDelProyecto.Data.Models.RefaccionesReq
         public decimal? grantotal { get; set; }
         public int? UserId { get; set; }
 
+        public string? Clasificacion { get; set; }
+        public decimal? Costo { get; set; }
+
     }
 }

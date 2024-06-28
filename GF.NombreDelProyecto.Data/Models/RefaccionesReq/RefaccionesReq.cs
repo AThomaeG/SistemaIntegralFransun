@@ -83,8 +83,8 @@ namespace GF.NombreDelProyecto.Data.Models.RefaccionesReq
                         @Unidad = request.Unidad,
                         @PrecioU = request.precioU,
                         @Cubierto = 0,
-                        // @FechaCubierto = "",
-                        
+                        @Clasificacion = request.Clasificacion,
+                        @Costo = request.Costo,
                         @UserId = request.UserId,
                         @Error = 0
                     };
@@ -104,6 +104,7 @@ namespace GF.NombreDelProyecto.Data.Models.RefaccionesReq
                         @Cantidad = request.cantidad,
                         @Unidad = request.Unidad,
                         @PrecioU = request.precioU,
+                        @Costo = request.Costo,
                         @UserId = request.UserId,
                         @Error = 0
                     };
