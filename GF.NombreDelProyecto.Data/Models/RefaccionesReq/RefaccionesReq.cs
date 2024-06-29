@@ -85,6 +85,7 @@ namespace GF.NombreDelProyecto.Data.Models.RefaccionesReq
                         @Cubierto = 0,
                         @Clasificacion = request.Clasificacion,
                         @Costo = request.Costo,
+                        @ProveedorId = request.ProveedorId,
                         @UserId = request.UserId,
                         @Error = 0
                     };
@@ -105,6 +106,7 @@ namespace GF.NombreDelProyecto.Data.Models.RefaccionesReq
                         @Unidad = request.Unidad,
                         @PrecioU = request.precioU,
                         @Costo = request.Costo,
+                        @ProveedorId = request.ProveedorId,
                         @UserId = request.UserId,
                         @Error = 0
                     };

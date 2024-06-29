@@ -15,5 +15,7 @@ namespace GF.NombreDelProyecto.Data.Models.Refacciones
         public float? CostoUnitario { get; set; }
         public float? precioxhora { get; set; }
         public string? Clasificacion { get; set; }
+        public string? ProveedorId { get; set; }
+        public string? ProveedorNombre { get; set; }
     }
 }

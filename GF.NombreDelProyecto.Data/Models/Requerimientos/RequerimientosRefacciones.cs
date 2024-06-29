@@ -27,5 +27,6 @@ namespace GF.NombreDelProyecto.Data.Models.Requerimientos
 
         public string? Clasificacion { get; set; }
         public decimal? Costo { get; set; }
+        public string? ProveedorId { get; set; }
     }
 }
