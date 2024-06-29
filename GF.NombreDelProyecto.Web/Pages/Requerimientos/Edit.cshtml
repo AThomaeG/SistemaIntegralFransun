@@ -159,7 +159,8 @@
         let clasificacion = '';
         let costo = '';
         let proveedorId = '';
-        let proveedor = '';
+        let proveedorNombre = '';
+        let proveedorAlmacen = '';
         let refaccionNotas = '';
         modalActive = 'refaccionesModal';
         $('#modalRefaccionId').val(refaccionId);
@@ -172,7 +173,8 @@
         $('#modalClasificacion').val(clasificacion);
         $('#modalCosto').val(costo);
         $('#modalProveedorId').val(proveedorId);
-        $('#modalProveedor').val(proveedor);
+        $('#modalProveedorNombre').val(proveedorNombre);
+        $('#modalProveedorAlmacen').val(proveedorAlmacen);
         $('#modalRefaccionNotas').val(refaccionNotas);
         $('#btnRefaccionesModal').trigger('click');
     }
@@ -193,7 +195,8 @@
                 $('#modalClasificacion').val(refaccion_req.clasificacion);
                 $('#modalCosto').val(refaccion_req.costo);
                 $('#modalProveedorId').val(refaccion_req.proveedorId);
-                $('#modalProveedor').val(refaccion_req.proveedor);
+                $('#modalProveedorNombre').val(refaccion_req.proveedorNombre);
+                $('#modalProveedorAlmacen').val(refaccion_req.proveedorAlmacen);
                 $('#modalTotal').val(refaccion_req.Total);
                 //$('#modalRefaccionNotas').val(refaccion.notas);
                 $('#btnRefaccionesModal').trigger('click');
@@ -214,6 +217,7 @@
         let clasificacion = $('#modalClasificacion').val().trim();
         let costo = parseFloat($('#modalCosto').val().trim());
         let proveedorId = $('#modalProveedorId').val().trim();
+        let proveedorAlmacen = $('#modalProveedorAlmacen').val().trim();
        // let refaccionNotas = $('#modalRefaccionNotas').val().trim();
         if (isNaN(cantidad)) { cantidad = 0; }
         if (isNaN(precioUnit)) { precioUnit = 0; }
@@ -247,6 +251,7 @@
             clasificacion: clasificacion,
             costo: costo,
             proveedorId: proveedorId,
+            proveedorAlmacen: proveedorAlmacen,
             //notas: refaccionNotas
         };
         gotoSaveModal(save_request, HandleSaveModalRefaccionReqResponse);
@@ -860,7 +865,7 @@
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                     <input type="hidden" name="modalRefaccionId" id="modalRefaccionId" >
                 </div>
-                <div class="modal-body">
+                <div class="modal-body" style="font-size: 15px;">
                     <div class="row">
                         <div class="form-group col-md-1"></div>
                         <div class="form-group col-md-10">
@@ -875,7 +880,7 @@
                             <div class="input-group">
                                 <input type="search" class="form-control form-control-sm" id="modalRefaccion" placeholder="Refacción">
                                 <div class="input-group-append">
-                                    <button id="btnModalSearchRefaccion" class="btn btn-outline-secondary btnBuscar" type="button" controller="Refacciones" showcols="nombreArticulo" setinputs="modalCodigoRefaccion=idArticulo,modalRefaccion=nombreArticulo,modalUnidad=um,modalPrecioUnit=costounitario,modalCosto=costounitario,modalClasificacion=clasificacion,modalProveedorId=ProveedorId,modalProveedor=ProveedorNombre">Buscar</button>
+                                    <button id="btnModalSearchRefaccion" class="btn btn-outline-secondary btnBuscar" type="button" controller="Refacciones" showcols="nombreArticulo" setinputs="modalCodigoRefaccion=idArticulo,modalRefaccion=nombreArticulo,modalUnidad=um,modalPrecioUnit=costounitario,modalCosto=costounitario,modalClasificacion=clasificacion,modalProveedorId=ProveedorId,modalProveedorNombre=ProveedorNombre">Buscar</button>
                                 </div>
                             </div>
                         </div>
@@ -915,20 +920,33 @@
                             <input type="text" class="form-control form-control-sm" id="modalClasificacion" placeholder="Clasificación" required readonly>
                         </div>
                     </div>
-                    <div class="row" style="padding-top: 8px;">
+                    <div class="row">
+                        <div class="form-group col-md-1"></div><div class="form-group col-md-10">
+                            <label class="labelH5" style="padding-top: 8px; font-size: 17px;">Proveedor</label>
+                            <hr class="hrH5" style="margin-bottom: 2px;">
+                        </div>
+                    </div>
+                    <div class="row" style="padding-top: 0px;">
                         <div class="form-group col-md-1"></div>
                         <div class="form-group col-md-3">
-                            <label for="modalProveedorId">Proveedor Id</label>
-                            <input type="text" class="form-control form-control-sm" id="modalProveedorId" placeholder="Id del Proveedor" required readonly>
+                            <label for="modalProveedorId">Clave</label>
+                            <input type="text" class="form-control form-control-sm" id="modalProveedorId" placeholder="Clave" required readonly>
                         </div>
                         <div class="form-group col-md-7">
-                            <label for="modalProveedor">Nombre Proveedor</label>
+                            <label for="modalProveedorNombre">Nombre</label>
                             <div class="input-group">
-                                <input type="search" class="form-control form-control-sm" id="modalProveedor" placeholder="Proveedor">
+                                <input type="search" class="form-control form-control-sm" id="modalProveedorNombre" placeholder="Nombre">
                                 <div class="input-group-append">
-                                    <button id="btnModalSearchProveedor" class="btn btn-outline-secondary btnBuscar" type="button" controller="Proveedores" showcols="nombreProveedor" setinputs="modalProveedorId=idProveedor,modalProveedor=nombreProveedor">Buscar</button>
+                                    <button id="btnModalSearchProveedor" class="btn btn-outline-secondary btnBuscar" type="button" controller="Proveedores" showcols="nombreProveedor" setinputs="modalProveedorId=idProveedor,modalProveedorNombre=nombreProveedor">Buscar</button>
                                 </div>
                             </div>
+                        </div>
+                    </div>
+                    <div class="row" style="padding-top: 3px;">
+                        <div class="form-group col-md-1"></div>
+                        <div class="form-group col-md-10">
+                            <label for="modalProveedorAlmacen">Almacen</label>
+                            <input type="text" class="form-control form-control-sm" id="modalProveedorAlmacen" placeholder="Almacén" required maxlength="15">
                         </div>
                     </div>
                 </div>

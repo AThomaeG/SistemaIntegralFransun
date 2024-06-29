@@ -17,5 +17,6 @@ namespace GF.NombreDelProyecto.Data.Models.Refacciones
         public string? Clasificacion { get; set; }
         public string? ProveedorId { get; set; }
         public string? ProveedorNombre { get; set; }
+        public string? ProveedorAlmacen{ get; set; }
     }
 }

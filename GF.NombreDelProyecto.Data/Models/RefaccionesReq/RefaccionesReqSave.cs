@@ -29,6 +29,7 @@ namespace GF.NombreDelProyecto.Data.Models.RefaccionesReq
         public string? Clasificacion { get; set; }        
         public decimal? Costo { get; set; }
         public string? ProveedorId { get; set; }
+        public string? ProveedorAlmacen { get; set; }
 
     }
 }
