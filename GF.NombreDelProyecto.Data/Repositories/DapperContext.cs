@@ -5,6 +5,7 @@ namespace GF.NombreDelProyecto.Data.Repositories
 {
     using GF.NombreDelProyecto.Data.Models.Actividades;
     using GF.NombreDelProyecto.Data.Models.Clientes;
+    using GF.NombreDelProyecto.Data.Models.Proveedores;
     using GF.NombreDelProyecto.Data.Models.Cotizaciones;
     using GF.NombreDelProyecto.Data.Models.Refacciones;
     using GF.NombreDelProyecto.Data.Models.Inventario;
@@ -138,6 +139,13 @@ namespace GF.NombreDelProyecto.Data.Repositories
         public Clientes Clientes
         {
             get { return _clientes ??= new Clientes(Connection); }
+        }
+
+        // Proveedores
+        private Proveedores _proveedores;
+        public Proveedores Proveedores
+        {
+            get { return _proveedores ??= new Proveedores(Connection); }
         }
 
         // Unidades
