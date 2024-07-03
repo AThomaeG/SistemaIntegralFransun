@@ -82,8 +82,11 @@ namespace GF.NombreDelProyecto.Data.Models.RefaccionesPed
                         @ItemId = request.ItemId,
                         @EsCore = request.EsCore,
                         @Cantidad = request.cantidad,
+                        @Clasificacion = request.clasificacion,
+                        @Costo = request.costo,
                         @Unidad = request.Unidad,
                         @PrecioU = request.precioU,
+                        @IDCliente = request.IDCliente,
                         @UserId = request.UserId,
                         @Error = 0
                     };
@@ -103,9 +106,12 @@ namespace GF.NombreDelProyecto.Data.Models.RefaccionesPed
                         @Estado = 1,
                         @ItemId = request.ItemId,
                         @EsCore = request.EsCore,
+                        @Clasificacion = request.clasificacion,
+                        @costo = request.costo,
                         @Cantidad = request.cantidad,
                         @Unidad = request.Unidad,
                         @PrecioU = request.precioU,
+                        @IDCliente = request.IDCliente,
                         @UserId = request.UserId,
                         @Error = 0
                     };

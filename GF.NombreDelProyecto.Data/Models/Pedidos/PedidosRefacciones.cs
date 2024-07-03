@@ -24,5 +24,10 @@ namespace GF.NombreDelProyecto.Data.Models.Pedidos
         public int? un_id { get; set; }
         public string? PedidoID { get; set; }
         public decimal? grantotal { get; set; }
+
+        public string? clasificacion { get; set; }     
+        public decimal? costo { get; set; }
+        public string? IDCliente { get; set; }
+        public string? ClienteNombre { get; set; }
     }
 }

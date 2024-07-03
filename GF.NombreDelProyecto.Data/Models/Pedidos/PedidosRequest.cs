@@ -9,8 +9,6 @@ namespace GF.NombreDelProyecto.Data.Models.Pedidos
     public class PedidosRequest
     {
         public string? PedidoID { get; set; }
-       // public string? ReqID { get; set; }
-       // public string? SucursalID { get; set; }
         public DateTime FechaPed { get; set; }
 
         public string? Tipo { get; set; }

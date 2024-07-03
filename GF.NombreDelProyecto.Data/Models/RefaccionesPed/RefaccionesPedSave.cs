@@ -25,5 +25,9 @@ namespace GF.NombreDelProyecto.Data.Models.RefaccionesPed
 
         public decimal? grantotal { get; set; }
         public int? UserId { get; set; }
+
+        public string? clasificacion { get; set; }
+        public decimal? costo { get; set; }
+        public string? IDCliente { get; set; }
     }
 }
