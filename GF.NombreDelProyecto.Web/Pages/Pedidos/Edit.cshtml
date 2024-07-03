@@ -19,8 +19,8 @@
 <script>
     var ControllerName = '@ControllerName';
     var json_refacciones_ped = @Json.Serialize(@Model.refaccionesPed);
-    var fieldForms = ['PedidoID', 'Un_id',  'opcion1', 'FechaPed', 'Colocado', 'FechaColocacion', 'Estado', 'MontoTotal', 'ProveedorID'];
-    var labelForms = ['Folio', 'Un_id',      'Tipo', 'Fecha Pedido', 'Colocado', 'Fecha Colocacion', 'Estado', 'Monto', 'Proveedor'];
+    var fieldForms = ['PedidoID', 'Un_id',  'opcion1', 'FechaPed', 'Colocado', 'FechaColocacion', 'Estado', 'MontoTotal', 'ProveedorID','ProveedorAlmacen'];
+    var labelForms = ['Folio', 'Un_id',      'Tipo', 'Fecha Pedido', 'Colocado', 'Fecha Colocacion', 'Estado', 'Monto', 'Proveedor','Prov Alm'];
 
     function OnStart() {
         let monto;
@@ -126,6 +126,10 @@
         let refaccion = '';
         let cantidad = 0;
         let unidad = '';
+        let clasificacion = '';
+        let costo = '';
+        let IDCliente = '';
+        let ClienteNombre = '';
         let precioUnit = 0;
         let refaccionNotas = '';
         modalActive = 'refaccionesModal';
@@ -136,6 +140,10 @@
         $('#modalCantidad').val(cantidad);
         $('#modalUnidad').val(unidad);
         $('#modalPrecioUnit').val(precioUnit);
+        $('#modalClasificacion').val(clasificacion);
+        $('#modalCosto').val(costo);
+        $('#modalIDCliente').val(IDCliente);
+        $('#modalClienteNombre').val(ClienteNombre);
        // $('#modalRefaccionNotas').val(refaccionNotas);
         $('#btnRefaccionesModal').trigger('click');
     }
@@ -154,6 +162,10 @@
                 $('#modalCantidad').val(refaccion_ped.cantidad);
                 $('#modalUnidad').val(refaccion_ped.unidad);
                 $('#modalPrecioUnit').val(refaccion_ped.precioU);
+                $('#modalClasificacion').val(refaccion_req.clasificacion);
+                $('#modalCosto').val(refaccion_req.costo);
+                $('#modalIDCliente').val(refaccion_req.IDCliente);
+                $('#modalClienteNombre').val(refaccion_req.ClienteNombre);
                 //$('#modalRefaccionNotas').val(refaccion.notas);
                 $('#btnRefaccionesModal').trigger('click');
                 return;
@@ -170,11 +182,16 @@
         let cantidad = parseFloat($('#modalCantidad').val().trim());
         let unidad = $('#modalUnidad').val().trim();
         let precioUnit = parseFloat($('#modalPrecioUnit').val().trim());
+        let clasificacion = $('#modalClasificacion').val().trim();
+        let costo = parseFloat($('#modalCosto').val().trim());
+        let IDCliente = $('#modalIDCliente').val().trim();
        // let refaccionNotas = $('#modalRefaccionNotas').val().trim();
+    
         if (isNaN(cantidad)) { cantidad = 0; }
         if (isNaN(precioUnit)) { precioUnit = 0; }
 
         // validar campos requisito
+     
         if (CodigoRefaccion == '') {
             alert('Debe seleccionar una Refacción del listado');
             return false;
@@ -199,7 +216,12 @@
             EsCore: 0,
             cantidad: cantidad,
             Unidad: unidad,
-            precioU: precioUnit
+            precioU: precioUnit,
+            clasificacion: clasificacion,
+            costo: costo,
+            IDCliente: IDCliente,
+         
+
         };
         gotoSaveModal(save_request, HandleSaveModalRefaccionPedResponse);
     }
@@ -661,12 +683,36 @@
                                 <input type="number" class="form-control form-control-sm" id="MontoTotal" placeholder="Monto" readonly asp-for="MontoTotal">
                                                                    
                             </div>
-                            <div class="form-group col-md-3">
-                                <label for="ProveedorID">Proveedor</label>
-
-                                <input type="text" class="form-control form-control-sm" id="ProveedorID" placeholder="Proveedor" readonly asp-for="ProveedorID">
-
+                            <div class="row">
+                                <div class="form-group col-md-1"></div><div class="form-group col-md-10">
+                                    <label class="labelH5" style="padding-top: 8px; font-size: 17px;">Proveedor</label>
+                                    <hr class="hrH5" style="margin-bottom: 2px;">
+                                </div>
                             </div>
+                            <div class="row" style="padding-top: 0px;">
+                                <div class="form-group col-md-1"></div>
+                                <div class="form-group col-md-3">
+                                    <label for="ProveedorId">Clave</label>
+                                    <input type="text" class="form-control form-control-sm" id="ProveedorId" placeholder="Clave" required readonly asp-for="ProveedorId">
+                                </div>
+                                <div class="form-group col-md-7">
+                                    <label for="ProveedorNombre">Nombre</label>
+                                    <div class="input-group">
+                                        <input type="search" class="form-control form-control-sm" id="ProveedorNombre" placeholder="Nombre" asp-for="ProveedorNombre">
+                                        <div class="input-group-append">
+                                            <button id="btnModalSearchProveedor" class="btn btn-outline-secondary btnBuscar" type="button" controller="Proveedores" showcols="nombreProveedor" setinputs="ProveedorId=idProveedor,ProveedorNombre=nombreProveedor">Buscar</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row" style="padding-top: 3px;">
+                            <div class="form-group col-md-1"></div>
+                            <div class="form-group col-md-10">
+                                <label for="ProveedorAlmacen">Almacén</label>
+                                <input type="text" class="form-control form-control-sm" id="ProveedorAlmacen" placeholder="Almacén" required maxlength="15" asp-for="ProveedorAlmacen">
+                            </div>
+                        </div>
                         </div>
 
                         <br>
@@ -980,6 +1026,42 @@
                         <div class="form-group col-md-10">
                             <label for="modalPrecioUnit">Precio Unitario</label>
                             <input type="number" class="form-control form-control-sm" id="modalPrecioUnit" placeholder="Precio Unitario" required onkeypress="OnlyFloat();">
+                        </div>
+                    </div>
+                    <div class="row" style="padding-top: 8px;">
+                        <div class="form-group col-md-1"></div>
+                        <div class="form-group col-md-10">
+                            <label for="modalCosto">Costo</label>
+                            <input type="number" class="form-control form-control-sm" id="modalCosto" placeholder="Costo" onkeypress="OnlyFloat();">
+                        </div>
+                    </div>
+                    <div class="row" style="padding-top: 8px;">
+                        <div class="form-group col-md-1"></div>
+                        <div class="form-group col-md-10">
+                            <label for="modalClasificacion">Clasificación</label>
+                            <input type="text" class="form-control form-control-sm" id="modalClasificacion" placeholder="Clasificación" required readonly>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="form-group col-md-1"></div><div class="form-group col-md-10">
+                            <label class="labelH5" style="padding-top: 8px; font-size: 17px;">Cliente</label>
+                            <hr class="hrH5" style="margin-bottom: 2px;">
+                        </div>
+                    </div>
+                    <div class="row" style="padding-top: 0px;">
+                        <div class="form-group col-md-1"></div>
+                        <div class="form-group col-md-3">
+                            <label for="modalIDCliente">Clave</label>
+                            <input type="text" class="form-control form-control-sm" id="modalIDCliente" placeholder="Clave" required readonly>
+                        </div>
+                        <div class="form-group col-md-7">
+                            <label for="modalClienteNombre">Nombre</label>
+                            <div class="input-group">
+                                <input type="search" class="form-control form-control-sm" id="modalClienteNombre" placeholder="Nombre">
+                                <div class="input-group-append">
+                                    <button id="btnModalSearchCliente" class="btn btn-outline-secondary btnBuscar" type="button" controller="Clientes" showcols="nombreCliente" setinputs="modalIDCliente=ClienteId,modalClienteNombre=nombreCliente">Buscar</button>
+                                </div>
+                            </div>
                         </div>
                     </div>
                     <!--

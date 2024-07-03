@@ -27,12 +27,18 @@ namespace GF.SistemaIntegralFransun.Web.Pages.Pedidos
         public string? FechaColocacion { get; set; }
         public decimal? MontoTotal { get; set; }
       
-        public string? ProveedorID { get; set; }
-       // public string? Fecha_Actualizacion { get; set; }
-       // public string? Fecha_Creacion { get; set; }
-      
-       //public CotizacionesActividades[]? actividades { get; set; }
-       public PedidosRefacciones[]? refaccionesPed { get; set; }
+        public string? ProveedorId { get; set; }
+        public string? ProveedorNombre { get; set; }
+        public string? ProveedorAlmacen { get; set; }
+
+
+
+
+        // public string? Fecha_Actualizacion { get; set; }
+        // public string? Fecha_Creacion { get; set; }
+
+        //public CotizacionesActividades[]? actividades { get; set; }
+        public PedidosRefacciones[]? refaccionesPed { get; set; }
        // public CotizacionesSeguimiento? seguimiento { get; set; }
 
         public async Task<IActionResult> OnGetAsync(string? PedidoID)
@@ -53,7 +59,12 @@ namespace GF.SistemaIntegralFransun.Web.Pages.Pedidos
             //this.FechaCubierto = requerimiento.FechaCubierto;
             this.MontoTotal = pedidos.MontoTotal;
           
-            this.ProveedorID = pedidos.ProveedorID.ToString();
+            this.ProveedorId = pedidos.ProveedorId.ToString();
+
+            this.ProveedorNombre = pedidos.ProveedorNombre;
+
+            this.ProveedorAlmacen = pedidos.ProveedorAlmacen;
+
             /*this.Fecha_Actualizacion = requerimiento.Fecha_Actualizacion;
             this.Fecha_Creacion = requerimiento.Fecha_Creacion;*/
     

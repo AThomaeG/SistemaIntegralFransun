@@ -43,7 +43,7 @@ namespace GF.NombreDelProyecto.Data.Models.Pedidos
 
             try
             {
-                string query = "select PedidoID, FechaPed , Tipo, Estado, Colocado,fechaColocacion,MontoTotal, ProveedorID from Req_Ped_MST WHERE Un_Id=2";
+                string query = "select PedidoID, FechaPed , Tipo, Estado, Colocado,fechaColocacion,MontoTotal, ProveedorID , ProveedorAlmacen from Req_Ped_MST WHERE Un_Id=2";
               
                 acciones = _connection.Query<PedidosResponse>(query).ToArray();
                
@@ -119,7 +119,8 @@ namespace GF.NombreDelProyecto.Data.Models.Pedidos
                        // @SucursalID = request.SucursalID,
                         @FechaPed = FechaPed,
                         @Tipo = request.Tipo,
-                        @ProveedorID = request.ProveedorId,
+                        @ProveedorId = request.ProveedorId,
+                        @ProveedorAlmacen =request.ProveedorAlmacen,
                         @UserId = request.UserId,
                         @Error = 0
                     };
@@ -146,7 +147,8 @@ namespace GF.NombreDelProyecto.Data.Models.Pedidos
                         @Colocado = request.Colocado,
                         @FechaColocacion = FechaColocacion,
                         @MontoTotal = request.MontoTotal,
-                        @ProveedorID = request.ProveedorId,
+                        @ProveedorId = request.ProveedorId,
+                        @ProveedorAlmacen = request.ProveedorAlmacen,
                         @UserId = request.UserId,
                         @Error = 0
                     };

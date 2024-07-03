@@ -20,6 +20,7 @@ namespace GF.NombreDelProyecto.Data.Models.Pedidos
         public DateTime FechaColocacion { get; set; }
         public decimal MontoTotal { get; set; }
         public string? ProveedorId { get; set; }
+        public string? ProveedorAlmacen { get; set; }
         public int? UserId { get; set; }
     }
 }
