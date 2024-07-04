@@ -204,5 +204,29 @@ namespace GF.NombreDelProyecto.Data.Models.Pedidos
 
             return resultado;
         }
+
+        public PedidosReporte[] GetReportePedido(PedidosGet filter)
+        {
+            PedidosReporte[] acciones = null;
+
+            try
+            {
+                string query = "EXEC sp_reporte_pedido '" + filter.PedidoID + "', 0";
+                acciones = _connection.Query<PedidosReporte>(query).ToArray();
+
+            }
+            catch (Exception exception)
+            {
+                //Console.WriteLine("Fallo el query");
+                throw exception;
+            }
+            finally
+            {
+                // Console.WriteLine("Finally del query");
+                //_connection?.Dispose();
+            }
+
+            return acciones;
+        }
     }
 }

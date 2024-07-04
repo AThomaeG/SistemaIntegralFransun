@@ -64,13 +64,26 @@ namespace GF.SistemaIntegralFransun.Web.Controllers
             return _context.Pedidos.GenerarPedidosAutomaticos();
         }
 
-        /*  [Route("api/Requerimientos/PDF")]
-          [HttpGet]
-          [HttpPost]
-          public RequerimientosResponse PDF(RequerimientosRequest request)
-          {
-              return _context.Requerimientos.PDF(request);
-          }*/
+        [Route("api/Pedidos/GetReportePedido")]
+        [HttpGet]
+        [HttpPost]
+        public DataResult<PedidosReporte[]> GetReportePedido(PedidosGet filter)
+        {
+            PedidosReporte[] acciones = null;
+            DataResult<PedidosReporte[]> response = null;
+
+            try
+            {
+                acciones = _context.Pedidos.GetReportePedido(filter);
+                response = DataResultHelper.Done(acciones);
+            }
+            catch (Exception exception)
+            {
+                response = DataResultHelper.Fail<PedidosReporte[]>(exception);
+            }
+
+            return response;
+        }
 
     }
 }
