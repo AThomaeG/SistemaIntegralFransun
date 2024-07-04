@@ -49,8 +49,8 @@ namespace GF.SistemaIntegralFransun.Web.Pages.Requerimientos
             this.FechaReq = requerimiento.FechaReq.ToString("yyyy-MM-dd");
             this.Estado = requerimiento.Estado; 
             this.Tipo = requerimiento.Tipo;
-           // this.Cubierto = requerimiento.Cubierto;
-           // this.FechaCubierto = requerimiento.FechaCubierto;
+            this.Cubierto = requerimiento.Cubierto.ToString();
+            this.FechaCubierto = requerimiento.FechaCubierto.ToString("yyyy-MM-dd");
             this.MontoTotal = requerimiento.MontoTotal;
             this.PedidoID = requerimiento.PedidoID;
             this.IDAsesor = requerimiento.IDAsesor;

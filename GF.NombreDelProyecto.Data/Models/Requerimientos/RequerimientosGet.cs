@@ -15,7 +15,7 @@ namespace GF.NombreDelProyecto.Data.Models.Requerimientos
         public string? Tipo { get; set; }
         public string? Estado { get; set; }
         public Boolean? Cubierto { get; set; }
-        public DateTime? FechaCubierto { get; set; }
+        public DateTime FechaCubierto { get; set; }
         public decimal? MontoTotal { get; set; }
         public string? PedidoID { get; set; }
         public string? IDAsesor { get; set; }
