@@ -19,6 +19,7 @@ namespace GF.NombreDelProyecto.Data.Models.Pedidos
         public int? LineNum { get; set; }
         public string? itemid { get; set; }
         public string? description { get; set; }
+        public string? Asesor { get; set; }
         public string? Clasificacion { get; set; }
         public decimal Cantidad { get; set; }
         public string? Unidad { get; set; }

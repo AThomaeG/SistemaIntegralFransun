@@ -304,6 +304,7 @@
                             'lineNum',
                             'itemid',
                             'description',
+                            'asesor',
                             'clasificacion',
                             'cantidad',
                             'unidad',
@@ -322,6 +323,7 @@
                             'LineNum',
                             'itemid',
                             'description',
+                            'Asesor',
                             'Clasificacion',
                             'Cantidad',
                             'Unidad',
@@ -363,7 +365,7 @@
                                         aColsD[i] == 'clasificacion' || aColsD[i] == 'cliente' || aColsD[i] == 'description' ||
                                         aColsD[i] == 'fechaPed' || aColsD[i] == 'itemid' || aColsD[i] == 'pedidoID' ||
                                         aColsD[i] == 'proveedor' || aColsD[i] == 'proveedorAlmacen' || aColsD[i] == 'tipo' ||
-                                        aColsD[i] == 'unidad'
+                                        aColsD[i] == 'unidad' || aColsD[i] == 'asesor'
                                     ) {
                                         if (val.indexOf(',') == -1) {
                                             val = '="' + val + '"';
