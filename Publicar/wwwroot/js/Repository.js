@@ -406,6 +406,10 @@ class PedidosController {
 	GenerarPedidosAutomaticos(request) {
 		return Requests('POST', this.Url + "/GenerarPedidosAutomaticos", request);
 	}
+
+	GetReportePedido(request) {
+		return Requests('POST', this.Url + "/GetReportePedido", request);
+	}
 }
 
 class ReposicionABController {
