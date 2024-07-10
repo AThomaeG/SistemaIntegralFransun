@@ -41,8 +41,11 @@ namespace GF.NombreDelProyecto.Data.Models.Pedidos
 
             try
             {
-                string query = "select PedidoID, FechaPed , Tipo, Estado, Colocado,fechaColocacion,MontoTotal, ProveedorID , ProveedorAlmacen from Req_Ped_MST WHERE Un_Id=2";
-              
+                //  string query = "select PedidoID, FechaPed , Tipo, Estado, Colocado,fechaColocacion,MontoTotal, T2.nombre as ProveedorNombre , ProveedorAlmacen from Req_Ped_MST T1 Join [USC-SDBM].[SEQUS_App].[dbo].[vw_GF_CatalogoProveedoresQS_CF] T2" +
+                //      " on T1.ProveedorID=T2.ProveedorID WHERE Un_Id=2";
+
+                string query = "EXEC sp_req_ped_mst_listado 2"; 
+               
                 acciones = _connection.Query<PedidosResponse>(query).ToArray();
                
             }
