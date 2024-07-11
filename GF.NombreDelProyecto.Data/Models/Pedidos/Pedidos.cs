@@ -214,7 +214,7 @@ namespace GF.NombreDelProyecto.Data.Models.Pedidos
 
             try
             {
-                string query = "EXEC sp_reporte_pedido '" + filter.PedidoID + "', 0";
+                string query = "EXEC sp_reporte_pedido_str '" + filter.PedidoID + "', 0";
                 acciones = _connection.Query<PedidosReporte>(query).ToArray();
 
             }

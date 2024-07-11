@@ -296,7 +296,8 @@
                     enableWindow();
                     if (response) {
                         let aColsD = [
-                            'pedidoID',
+                            'cadena'
+                          /*  'pedidoID',
                             'fechaPed',
                             'tipo',
                             'proveedor',
@@ -312,10 +313,11 @@
                             'total',
                             'cliente',
                             'margen',
-                            'valor_Total_del_Pedido',
+                            'valor_Total_del_Pedido' */
                         ];
                         let aColsH = [
-                            'PedidoID',
+                            'Cadena'
+                           /* 'PedidoID',
                             'fechaped',
                             'tipo',
                             'Proveedor',
@@ -331,31 +333,34 @@
                             'Total',
                             'cliente',
                             'Margen',
-                            'Valor_Total_del_Pedido',									
+                            'Valor_Total_del_Pedido'*/									
                         ];
 
                         // export csv
                         var csvFile = '';
-
+                        
                         // header
+                        
                         let pedidoID = '';
                         let data = [];
                         let ntop = aColsH.length;
-                        for (let i = 0; i < ntop; i++) {
-                            let val = aColsH[i];
-                            data.push(val);
+                       for (let i = 0; i < ntop; i++) {
+                          //let val = aColsH[i];
+                           // data.push(val);
                         }
-                        csvFile += data.join(',') + '\n';
-
+                        //csvFile += data.join(',') + '\n';
+                        
                         // data
                         if (response) {
                             for (let reg of response.data) {
                                 data = [];
-                                ntop = aColsD.length;
-                                for (i = 0; i < ntop; i++) {
-                                    let val = reg[aColsD[i]] + '';
-                                    val = val.replace(/"/g, '""');
-                                    if (pedidoID == '' && aColsD[i] == 'pedidoID') {
+                               // ntop = aColsD.length;
+                                //for (i = 0; i < ntop; i++) {
+                                let val = reg[aColsD[0]];
+                                   // let val = reg[aColsD[0]] + '';
+                                   // val = val.replace(/"/g, '""');
+                                   
+                                   /* if (pedidoID == '' && aColsD[i] == 'pedidoID') {
                                         pedidoID = '_'+val;
                                     }
                                     if (aColsD[i] == 'fechaPed') {
@@ -377,9 +382,10 @@
                                     else if (val.search(/("|,|\n)/g) >= 0) {
                                         val = '"' + val + '"';
                                     }
-
+                                    */
                                     data.push(val);
-                                }
+                                    console.info(val);
+                                //}
                                 csvFile += data.join(',') + '\n';
                             }
                         }
