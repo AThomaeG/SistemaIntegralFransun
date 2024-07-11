@@ -7,6 +7,7 @@
     var ControllerName = "Pedidos";
   //  var sucursal = new Sucursales();
     var estatus  = new Estatus();
+    var Pedi =' ';
     /*
     var claims = User.Identity as System.Security.Claims.ClaimsIdentity;
     var Id_Usuario = claims.FindFirst("Email").Value;
@@ -287,8 +288,9 @@
                     let request = {
                         controller: '@ControllerName',
                         PedidoID: row.pedidoID,
-                    };
+                       };
                     disableWindow();
+                    Pedi = '_'+row.pedidoID;
                     inntek_repository.Pedidos.GetReportePedido(request)
                         .then(this.HandleReportePedidoResponse);
                 },
@@ -393,7 +395,7 @@
                         var blob = new Blob(["\ufeff", csvFile], { type: 'text/csv;charset=utf-8;' });
                         // IE 10+
                         if (navigator.msSaveBlob) {
-                            navigator.msSaveBlob(blob, "reporte_pedido" + pedidoID + ".csv");
+                            navigator.msSaveBlob(blob, "reporte_pedido" + Pedi + ".csv");
                         } else {
                             var link = document.createElement("a");
                             // feature detection
@@ -401,7 +403,7 @@
                                 // Browsers that support HTML5 download attribute
                                 var url = URL.createObjectURL(blob);
                                 link.setAttribute("href", url);
-                                link.setAttribute("download", "reporte_pedido" + pedidoID + ".csv");
+                                link.setAttribute("download", "reporte_pedido" + Pedi + ".csv");
                                 link.style.visibility = 'hidden';
                                 document.body.appendChild(link);
                                 link.click();
