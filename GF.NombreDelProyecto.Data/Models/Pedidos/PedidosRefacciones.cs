@@ -29,5 +29,6 @@ namespace GF.NombreDelProyecto.Data.Models.Pedidos
         public decimal? costo { get; set; }
         public string? IDCliente { get; set; }
         public string? ClienteNombre { get; set; }
+        public string? Tipopago { get; set; }
     }
 }
