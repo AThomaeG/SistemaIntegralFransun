@@ -20,6 +20,7 @@ namespace GF.NombreDelProyecto.Data.Models.Requerimientos
         public decimal MontoTotal { get; set; }
         public string? IDAsesor { get; set; }
         public string? cliente { get; set; }
+        public string? Tipopago { get; set; }
 
 
     }

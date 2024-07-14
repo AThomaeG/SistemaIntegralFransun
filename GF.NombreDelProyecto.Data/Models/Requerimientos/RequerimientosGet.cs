@@ -21,5 +21,6 @@ namespace GF.NombreDelProyecto.Data.Models.Requerimientos
         public string? IDAsesor { get; set; }
         public string? IdCliente { get; set; }
         public string? Cliente { get; set; }
+        public string? Tipopago { get; set; }
     }
 }

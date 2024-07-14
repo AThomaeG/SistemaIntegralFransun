@@ -32,6 +32,7 @@ namespace GF.SistemaIntegralFransun.Web.Pages.Requerimientos
         public string? Fecha_Creacion { get; set; }
         public string? IdCliente { get; set; }
         public string? Cliente { get; set; }
+        public string? Tipopago { get; set; }
 
         //public CotizacionesActividades[]? actividades { get; set; }
         public RequerimientosRefacciones[]? refaccionesReq { get; set; }
@@ -58,6 +59,7 @@ namespace GF.SistemaIntegralFransun.Web.Pages.Requerimientos
             this.Fecha_Creacion = requerimiento.Fecha_Creacion;*/
             this.IdCliente = requerimiento.IdCliente;
             this.Cliente = requerimiento.Cliente;
+            this.Tipopago = requerimiento.Tipopago;
 
             // this.actividades = oCotizacion.GetActividades(this.Un_id, this.Nofolio);
             this.refaccionesReq = oRequerimiento.GetRefaccionesReq(this.Un_id, this.ReqID);

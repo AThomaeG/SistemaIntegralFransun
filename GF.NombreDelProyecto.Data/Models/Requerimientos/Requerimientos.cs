@@ -123,6 +123,7 @@ namespace GF.NombreDelProyecto.Data.Models.Requerimientos
                         @Tipo = request.Tipo,
                         @IDCliente = request.Codigo,
                         @AsesorID = request.IDAsesor,
+                        @Tipopago = request.Tipopago,
                         @UserId = request.UserId,
                         @Error = 0
                     };
@@ -139,6 +140,7 @@ namespace GF.NombreDelProyecto.Data.Models.Requerimientos
                         @FechaReq = request.FechaReq.ToString("yyyyMMdd") ?? null,
                         @Tipo = request.Tipo,
                         @IDCliente = request.Codigo,
+                        @Tipopago= request.Tipopago,
                         @AsesorID = request.IDAsesor,
                         @UserId = request.UserId,
                         @Error = 0
