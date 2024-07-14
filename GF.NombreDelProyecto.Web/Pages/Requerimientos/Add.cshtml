@@ -23,7 +23,7 @@
 }
 <script>
     var ControllerName = '@ControllerName';
-    var fieldForms = ['ReqID', 'Un_id', 'SucursalID', 'opcion1', 'FechaReq', 'PedidoID', 'Cubierto', 'FechaCubierto', 'Estado', 'MontoTotal', 'IDAsesor', 'Codigo','opcion1'];
+    var fieldForms = ['ReqID', 'Un_id', 'SucursalID', 'opcion1', 'FechaReq', 'PedidoID', 'Cubierto', 'FechaCubierto', 'Estado', 'MontoTotal', 'IDAsesor', 'Codigo','opcion11'];
     var labelForms = ['Folio', 'Un_id', 'Sucursal', 'Tipo', 'Fecha Requerida', 'Pedido', 'Cubierto', 'Fecha Cubierto', 'Estado', 'Monto', 'Asesor', 'Cliente','Tipopago'];
     var json_agentes = @Json.Serialize(json_agentes);
     var aAgentes = [];
@@ -317,10 +317,10 @@
                             </div>
                         </div>
                         <div class="form-group col-md-3">
-                            <input type="radio" id="opcion1" name="Tipopago" value="Crédito">
+                            <input type="radio" id="opcion11" name="Tipopago" value="Crédito">
                             <label for="opcion1">Crédito</label><br>
 
-                            <input type="radio" id="opcion2" name="Tipopago" value="Contado">
+                            <input type="radio" id="opcion12" name="Tipopago" value="Contado">
                             <label for="opcion2">Contado</label><br>
 
                         </div>

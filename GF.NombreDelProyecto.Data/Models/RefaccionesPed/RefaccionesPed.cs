@@ -87,6 +87,7 @@ namespace GF.NombreDelProyecto.Data.Models.RefaccionesPed
                         @Unidad = request.Unidad,
                         @PrecioU = request.precioU,
                         @IDCliente = request.IDCliente,
+                        @Tipopago = request.Tipopago,
                         @UserId = request.UserId,
                         @Error = 0
                     };
@@ -112,6 +113,7 @@ namespace GF.NombreDelProyecto.Data.Models.RefaccionesPed
                         @Unidad = request.Unidad,
                         @PrecioU = request.precioU,
                         @IDCliente = request.IDCliente,
+                        @Tipopago = request.Tipopago,
                         @UserId = request.UserId,
                         @Error = 0
                     };
