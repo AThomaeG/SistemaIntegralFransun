@@ -105,7 +105,7 @@
                     <input name="dateTo" title="Date to" v-model="filter.to" type="date" class="form-control border-0 shadow-none text-center" />
                 </div>
             </div>
-            <div class="col-12 col-sm-6 col-md-6 col-lg-6 col-xl-3">
+            <div class="col-12 col-sm-6 col-md-6 col-lg-6 col-xl-3" style="display:none;">
                 <div class="input-group shadow-sm">
                     <span class="input-group-text bg-white text-muted border-0">
                         Estatus:
@@ -233,15 +233,6 @@
                 }
             },
             watch: {
-
-                'filter.from': function (newVal, oldVal) {
-                    this.onLoadTable();
-                },
-
-                'filter.to': function (newVal, oldVal) {
-                    this.onLoadTable();
-                }
-
             },
             computed: {
 
@@ -258,6 +249,13 @@
                     if (optionSucursal !== 0) {
                         result = this.items.filter(e => [optionSucursal].includes(e.id_sucursal));
                     } */
+
+                    if (this.filter.from != '') {
+                        result = result.filter(e => e.fechaPed >= this.filter.from);
+                    }
+                    if (this.filter.to != '') {
+                        result = result.filter(e => e.fechaPed <= this.filter.to);
+                    }
 
                     const option = this.filter.selectedStatusOptionId;
                     if (option !== 0) {
