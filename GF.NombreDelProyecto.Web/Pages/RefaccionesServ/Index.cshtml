@@ -1,12 +1,14 @@
 ﻿@page
 @using GF.NombreDelProyecto.Data.Models.Sucursales;
 @using GF.NombreDelProyecto.Data.Models.Estatus;
+@using GF.NombreDelProyecto.Data.Models.Agentes;
 @model GF.SistemaIntegralFransun.Web.Pages.RefaccionesServ.IndexModel
 @{
     ViewData["Title"] = "Refacciones";
     var ControllerName = "RefaccionesServ";
     var sucursal = new Sucursales();
     var estatus  = new Estatus();
+    var agentes = new Agentes();
     /*
     var claims = User.Identity as System.Security.Claims.ClaimsIdentity;
     var Id_Usuario = claims.FindFirst("Email").Value;
@@ -85,6 +87,16 @@
                     </span>
                     <select name="sucursalOptions" title="Sucursal options" v-model="filter.selectedSucursalOptionId" class="form-select border-0 bg-white shadow-none">
                         <option v-for="sucursal in filter.sucursalOptions" v-bind:value="sucursal.id" v-text="sucursal.name"></option>
+                    </select>
+                </div>
+            </div>
+            <div class="col-12 col-sm-6 col-md-6 col-lg-6 col-xl-3">
+                <div class="input-group shadow-sm">
+                    <span class="input-group-text bg-white text-muted border-0">
+                        Asesor:
+                    </span>
+                    <select name="agenteOptions" title="Agente options" v-model="filter.selectedAgenteOptionId" class="form-select border-0 bg-white shadow-none">
+                        <option v-for="agente in filter.agenteOptions" v-bind:value="agente.id" v-text="agente.name"></option>
                     </select>
                 </div>
             </div>
@@ -196,6 +208,7 @@
     <script>
         var json_sucursales = @Json.Serialize(sucursal.GetListado());
         var json_estatus = @Json.Serialize(estatus.GetListado());
+        var json_agentes = @Json.Serialize(agentes.GetListado())
 
         const repository = new Repository();
 
@@ -221,6 +234,16 @@
                     );
                 }
 
+                let agenteOptions = [];
+                agenteOptions.push(
+                    { id: 0, name: 'Todos' },
+                );
+                for (let i in json_agentes) {
+                    agenteOptions.push(
+                        { id: json_agentes[i].id_agente, name: json_agentes[i].agente },
+                    );
+                }
+
                 let statusOptions = [];
                 statusOptions.push(
                     { id: 0, name: 'Todos' },
@@ -240,7 +263,9 @@
                         selectedStatusOptionId: 0,
                         statusOptions: statusOptions,
                         selectedSucursalOptionId: 0,
-                        sucursalOptions: sucursalOptions
+                        selectedAgenteOptionId: 0,
+                        sucursalOptions: sucursalOptions,
+                        agenteOptions:agenteOptions
                     },
                     items: [],
                     cardsVisible: false,
@@ -272,6 +297,12 @@
                     let result = this.items;
                     if (optionSucursal !== 0) {
                         result = this.items.filter(e => [optionSucursal].includes(e.id_sucursal));
+                    }
+
+                    const optionAgente = this.filter.selectedAgenteOptionId;
+                   // let result = this.items;
+                    if (optionAgente !== 0) {
+                        result = this.items.filter(e => [optionAgente].includes(e.id_agente));
                     }
 
                     const option = this.filter.selectedStatusOptionId;
