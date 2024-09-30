@@ -2,6 +2,7 @@
 @using GF.NombreDelProyecto.Data.Models.Sucursales;
 @using GF.NombreDelProyecto.Data.Models.Estatus;
 @using GF.NombreDelProyecto.Data.Models.Agentes;
+@using GF.NombreDelProyecto.Data.Models.ClientesF;
 @model GF.SistemaIntegralFransun.Web.Pages.RefaccionesServ.IndexModel
 @{
     ViewData["Title"] = "Refacciones";
@@ -9,6 +10,7 @@
     var sucursal = new Sucursales();
     var estatus  = new Estatus();
     var agentes = new Agentes();
+    var clientesF = new ClientesF();
     /*
     var claims = User.Identity as System.Security.Claims.ClaimsIdentity;
     var Id_Usuario = claims.FindFirst("Email").Value;
@@ -80,7 +82,7 @@
             </template>
         </div>
         <div class="row g-3 mb-3">
-            <div class="col-12 col-sm-6 col-md-6 col-lg-6 col-xl-3">
+            <div class="col-12 col-sm-3 col-md-3 col-lg-2 col-xl-2">
                 <div class="input-group shadow-sm">
                     <span class="input-group-text bg-white text-muted border-0">
                         Sucursal:
@@ -90,7 +92,7 @@
                     </select>
                 </div>
             </div>
-            <div class="col-12 col-sm-6 col-md-6 col-lg-6 col-xl-3">
+            <div class="col-12 col-sm-3 col-md-3 col-lg-2 col-xl-2">
                 <div class="input-group shadow-sm">
                     <span class="input-group-text bg-white text-muted border-0">
                         Asesor:
@@ -100,7 +102,18 @@
                     </select>
                 </div>
             </div>
-            <div class="col-12 col-sm-6 col-md-6 col-lg-6 col-xl-3">
+            <div class="col-12 col-sm-3 col-md-3 col-lg-2 col-xl-2">
+                <div class="input-group shadow-sm">
+                    <span class="input-group-text bg-white text-muted border-0">
+                        Cliente:
+                    </span>
+                    <select name="clienteFOptions" title="ClienteF options" v-model="filter.selectedClienteFOptionId" class="form-select border-0 bg-white shadow-none">
+                        <option v-for="clienteF in filter.clienteFOptions" v-bind:value="clienteF.id" v-text="clienteF.name"></option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="col-12 col-sm-3 col-md-3 col-lg-2 col-xl-2">
                 <div class="input-group shadow-sm">
                     <span class="input-group-text bg-white text-muted border-0">
                         Desde:
@@ -108,7 +121,7 @@
                     <input name="dateFrom" title="Date from" v-model="filter.from" type="date" class="form-control border-0 shadow-none text-center" />
                 </div>
             </div>
-            <div class="col-12 col-sm-6 col-md-6 col-lg-6 col-xl-3">
+            <div class="col-12 col-sm-3 col-md-3 col-lg-2 col-xl-2">
                 <div class="input-group shadow-sm">
                     <span class="input-group-text bg-white text-muted border-0">
                         Hasta:
@@ -116,7 +129,7 @@
                     <input name="dateTo" title="Date to" v-model="filter.to" type="date" class="form-control border-0 shadow-none text-center" />
                 </div>
             </div>
-            <div class="col-12 col-sm-6 col-md-6 col-lg-6 col-xl-3">
+            <div class="col-12 col-sm-3 col-md-3 col-lg-2 col-xl-2">
                 <div class="input-group shadow-sm">
                     <span class="input-group-text bg-white text-muted border-0">
                         Estatus:
@@ -208,7 +221,8 @@
     <script>
         var json_sucursales = @Json.Serialize(sucursal.GetListado());
         var json_estatus = @Json.Serialize(estatus.GetListado());
-        var json_agentes = @Json.Serialize(agentes.GetListado())
+        var json_agentes = @Json.Serialize(agentes.GetListado());
+        var json_clientesF = @Json.Serialize(clientesF.GetListado());
 
         const repository = new Repository();
 
@@ -219,6 +233,17 @@
                 }
             }
             return 'Estatus no encontrado';
+        }
+
+         function getNombreCliente(idCliente) {
+            for (let i in json_clientesF) {
+                if (idCliente == json_clientesF[i].idCliente) {
+                    return json_clientesF[i].nombre;}
+                if (idCliente == 0) {
+                    return 0;
+                }
+            }
+            return 'N/A';
         }
 
         /*  Generación de controladores */
@@ -244,6 +269,18 @@
                     );
                 }
 
+                let clienteFOptions = [];
+                clienteFOptions.push(
+                    { id: 0, name: 'Todos' },
+                );
+                for (let i in json_clientesF) {
+                   /* if (json_clientesF[i].id_asesor == "RLORENZA" ) { */
+                        clienteFOptions.push(
+                            { id: json_clientesF[i].idCliente, name: json_clientesF[i].nombre },
+                        );
+                   /* }*/
+                }
+
                 let statusOptions = [];
                 statusOptions.push(
                     { id: 0, name: 'Todos' },
@@ -264,8 +301,10 @@
                         statusOptions: statusOptions,
                         selectedSucursalOptionId: 0,
                         selectedAgenteOptionId: 0,
+                        selectedClienteFOptionId: 0,
                         sucursalOptions: sucursalOptions,
-                        agenteOptions:agenteOptions
+                        agenteOptions:agenteOptions,
+                        clienteFOptions:clienteFOptions
                     },
                     items: [],
                     cardsVisible: false,
@@ -303,10 +342,18 @@
                    // let result = this.items;
                     if (optionAgente !== 0) {
                         result = this.items.filter(e => [optionAgente].includes(e.id_agente));
+                    
+                    }
+
+                    const optionClienteF =  getNombreCliente(this.filter.selectedClienteFOptionId);
+                    // let result = this.items;
+                    if (optionClienteF !== 0) {
+                        result = this.items.filter(e => [optionClienteF].includes(e.cliente));
                     }
 
                     const option = this.filter.selectedStatusOptionId;
                     if (option !== 0) {
+                      
                         result = result.filter(e => [option].includes(e.id_estatus));
                     }
 

@@ -10,6 +10,7 @@ namespace GF.NombreDelProyecto.Data.Models.Clientes
     using Microsoft.Data.SqlClient;
     using System.Data;
     using System.Net;
+    using GF.NombreDelProyecto.Data.Models.Estatus;
 
     public class Clientes
     {
@@ -50,5 +51,30 @@ namespace GF.NombreDelProyecto.Data.Models.Clientes
 
             return acciones;
         }
+
+
+        public ClientesResponse[] GetListado()
+        {
+            ClientesResponse[] acciones = null;
+
+            try
+            {
+                string query = "EXEC GetClientesCotServ " ;
+                acciones = _connection.Query<ClientesResponse>(query).ToArray();
+            }
+            catch (Exception exception)
+            {
+                throw exception;
+            }
+            finally
+            {
+                //_connection?.Dispose();
+            }
+
+            return acciones;
+        }
+
+       
+
     }
 }

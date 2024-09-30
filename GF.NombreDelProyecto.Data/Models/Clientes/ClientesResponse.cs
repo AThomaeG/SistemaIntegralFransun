@@ -9,6 +9,7 @@ namespace GF.NombreDelProyecto.Data.Models.Clientes
 {
     public class ClientesResponse
     {
+        public string? id_asesor { get; set; }
         public string? idCliente { get; set; }
         public string? nombre { get; set; }
     }
