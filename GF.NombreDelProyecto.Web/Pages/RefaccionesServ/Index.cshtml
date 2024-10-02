@@ -97,7 +97,7 @@
                     <span class="input-group-text bg-white text-muted border-0">
                         Asesor:
                     </span>
-                    <select name="agenteOptions" title="Agente options" v-model="filter.selectedAgenteOptionId" class="form-select border-0 bg-white shadow-none">
+                    <select name="agenteOptions" id="agenteOptions" title="Agente options" v-model="filter.selectedAgenteOptionId" class="form-select border-0 bg-white shadow-none">
                         <option v-for="agente in filter.agenteOptions" v-bind:value="agente.id" v-text="agente.name"></option>
                     </select>
                 </div>
@@ -107,7 +107,7 @@
                     <span class="input-group-text bg-white text-muted border-0">
                         Cliente:
                     </span>
-                    <select name="clienteFOptions" title="ClienteF options" v-model="filter.selectedClienteFOptionId" class="form-select border-0 bg-white shadow-none">
+                    <select name="clienteFOptions" id="clienteFOptions" title="ClienteF options" v-model="filter.selectedClienteFOptionId" class="form-select border-0 bg-white shadow-none">
                         <option v-for="clienteF in filter.clienteFOptions" v-bind:value="clienteF.id" v-text="clienteF.name"></option>
                     </select>
                 </div>
@@ -320,7 +320,36 @@
 
                 'filter.to': function (newVal, oldVal) {
                     this.onLoadTable();
-                }
+                },
+
+                'filter.selectedAgenteOptionId': function (newVal, oldVal) {
+                    let oldSelClienteOption = '0';
+                    let agente_sel = $('#agenteOptions').val();
+                    $('#clienteFOptions').html('');
+                    let clienteFOptions = [];
+
+                    let sSelected = '';
+                    if (this.filter.selectedClienteFOptionId == '0' || agente_sel == '0') {
+                        sSelected = ' selected';
+                    }
+                    clienteFOptions.push(
+                        '<option value="0"' + sSelected + '>' + 'Todos' + '</option>',
+                    );
+                    for (let i in json_clientesF) {
+                        if (agente_sel == '0' || json_clientesF[i].id_asesor == agente_sel) {
+                            sSelected = '';
+                            if (this.filter.selectedClienteFOptionId == json_clientesF[i].idCliente && agente_sel != '0') {
+                                sSelected = ' selected';
+                                oldSelClienteOption = this.filter.selectedClienteFOptionId;
+                            }
+                            clienteFOptions.push(
+                                '<option value="' + json_clientesF[i].idCliente + '"' + sSelected + '>' + json_clientesF[i].nombre + '</option>',
+                            );
+                        }
+                    }
+                    $('#clienteFOptions').html(clienteFOptions.join(''));
+                    this.filter.selectedClienteFOptionId = oldSelClienteOption;
+                },
 
             },
             computed: {
@@ -335,25 +364,22 @@
                     const optionSucursal = this.filter.selectedSucursalOptionId;
                     let result = this.items;
                     if (optionSucursal !== 0) {
-                        result = this.items.filter(e => [optionSucursal].includes(e.id_sucursal));
+                        result = result.filter(e => [optionSucursal].includes(e.id_sucursal));
                     }
 
                     const optionAgente = this.filter.selectedAgenteOptionId;
-                   // let result = this.items;
                     if (optionAgente !== 0) {
-                        result = this.items.filter(e => [optionAgente].includes(e.id_agente));
+                        result = result.filter(e => [optionAgente].includes(e.id_agente));
                     
                     }
 
                     const optionClienteF =  getNombreCliente(this.filter.selectedClienteFOptionId);
-                    // let result = this.items;
                     if (optionClienteF !== 0) {
-                        result = this.items.filter(e => [optionClienteF].includes(e.cliente));
+                        result = result.filter(e => [optionClienteF].includes(e.cliente));
                     }
 
                     const option = this.filter.selectedStatusOptionId;
                     if (option !== 0) {
-                      
                         result = result.filter(e => [option].includes(e.id_estatus));
                     }
 
