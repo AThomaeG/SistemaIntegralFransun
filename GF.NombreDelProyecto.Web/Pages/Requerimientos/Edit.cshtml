@@ -237,6 +237,11 @@
             return false;
         }
 
+        if (proveedorID == '') {
+            alert('Debe seleccionar un proveedor , y si aplica, tambien la sucursal del proveedor');
+            return false;
+        }
+
         // mandar guardar
         let save_request = {
             controller: 'RefaccionesReq',
