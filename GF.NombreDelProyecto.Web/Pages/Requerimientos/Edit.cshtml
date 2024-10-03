@@ -236,8 +236,9 @@
             alert('El campo Precio Unitario debe tener un valor mayor a 0');
             return false;
         }
+        //alert(proveedorId);
 
-        if (proveedorId == '') {
+        if (proveedorId == '' || proveedorId == null || proveedorId == 'null') {
             alert('Debe seleccionar un proveedor , y si aplica, tambien la sucursal del proveedor');
             return false;
         }
