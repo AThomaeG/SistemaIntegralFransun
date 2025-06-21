@@ -85,5 +85,28 @@ namespace GF.SistemaIntegralFransun.Web.Controllers
             return response;
         }
 
+
+        public class Requestreportepedidos
+        {
+            public string fechaIni { get; set; }
+            public string fechaFin { get; set; }
+        }
+
+        [Route("api/Pedidos/Getreportedepedidos")]
+        [HttpPost]
+        public string[] Getreportedepedidos()   //[FromBody] requestreportepedidos request)
+        {
+      
+
+           // DateTime init = DateTime.Parse(request.fechaIni);
+           // DateTime fin = DateTime.Parse(request.fechaFin);
+
+            var response = _context.Pedidos.Reportedepedidos();
+            Console.WriteLine(response);
+            return response;
+        }
+
+
+
     }
 }

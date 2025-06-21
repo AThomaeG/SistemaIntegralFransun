@@ -208,6 +208,30 @@ namespace GF.NombreDelProyecto.Data.Models.Pedidos
             return resultado;
         }
 
+        public string[] Reportedepedidos()
+        {
+            string[] csvResult;
+
+            try
+            {
+                //var parameters = new { };
+                // csvResult = _connection
+                //     .Query<string>("SP_reporte_ped_U_P_str", commandType: CommandType.StoredProcedure).ToArray();
+
+                string query = "EXEC SP_reporte_ped_U_P_str 0";
+                csvResult = _connection.Query<String>(query).ToArray();
+
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("🔥 ERROR EN SP:");
+                Console.WriteLine(ex.ToString());
+                throw; // Puedes lanzar 500, o manejarlo con un mensaje más claro
+            }
+
+            return csvResult;
+        }
+
         public PedidosReporte[] GetReportePedido(PedidosGet filter)
         {
             PedidosReporte[] acciones = null;
