@@ -410,6 +410,10 @@ class PedidosController {
 	GetReportePedido(request) {
 		return Requests('POST', this.Url + "/GetReportePedido", request);
 	}
+
+	Getreportedepedidos(request) {
+		return Requests('POST', this.Url + "/Getreportedepedidos");
+	}
 }
 
 class ReposicionABController {
